@@ -65,6 +65,8 @@
   --c-grammar: #96670F;
   --c-trend: #2F6B4E;
   --c-vocab: #6D4C7D;
+  --c-speaking: #0F6B75;
+  --c-books: #7A3B2E;
   --shadow-sheet: 0 24px 60px rgba(6, 16, 32, .38);
   --display: "Bodoni Moda", "Hahmlet", Georgia, "Times New Roman", serif;
   --serif: "Hahmlet", Georgia, "Times New Roman", serif;
@@ -100,6 +102,8 @@
     --c-grammar: #DDB069;
     --c-trend: #7FB79A;
     --c-vocab: #C7A0D6;
+    --c-speaking: #7CC7CF;
+    --c-books: #E0A087;
     --shadow-sheet: 0 24px 60px rgba(0, 0, 0, .55);
   }
 }
@@ -266,7 +270,7 @@ a { color: inherit; }
 @media (max-width: 480px) {
   .brand-word { font-size: 16px; }
   .site-nav a { padding: 0 5px; }
-  .site-nav a[href="#about"] { display: none; }
+  .site-nav a[href="#about"], .site-nav a[href="#philosophy"] { display: none; }
 }
 
 .hero-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -290,6 +294,28 @@ a { color: inherit; }
 .toc-num { font-family: var(--display); font-style: italic; font-size: 15px; color: var(--hero-accent); }
 .toc-label { font-size: 14.5px; font-weight: 600; }
 .toc-en { font-family: var(--display); font-style: italic; font-size: 12.5px; color: var(--hero-quiet); }
+
+/* ---------- Today's Street English ---------- */
+.today-band { background: var(--band); border-bottom: 1px solid var(--rule); padding-block: clamp(30px, 4.6vw, 50px); }
+.today-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: stretch; }
+@media (min-width: 860px) { .today-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; } }
+.today-head { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.today-kicker { margin: 0; font-family: var(--display); font-style: italic; font-size: 13px; letter-spacing: .04em; color: var(--coral); }
+.today-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.24; color: var(--ink); }
+.today-date { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+.today-date .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); flex: none; }
+.today-note { margin: 12px 0 0; max-width: 34em; font-size: 14px; line-height: 1.68; color: var(--quiet); }
+.today-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: clamp(18px, 2.6vw, 26px); min-width: 0; }
+.today-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.today-expr { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 4.4vw, 38px); line-height: 1.15; color: var(--ink); }
+.today-vibe { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--slate); background: var(--paper-2); }
+.today-def { margin: 8px 0 0; font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.45; color: var(--slate); }
+.today-ko { margin: 4px 0 0; font-size: 15.5px; font-weight: 700; color: var(--coral); }
+.today-ex { margin: 12px 0 0; padding: 11px 14px; background: var(--paper-2); border-radius: 12px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.today-ex-k { display: block; margin-bottom: 3px; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--quiet); }
+.today-sound { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.today-sound b { margin-right: 6px; font-size: 11.5px; letter-spacing: .04em; color: var(--coral); }
+.today-src { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
 
 /* ---------- Chapters ---------- */
 .chapter { padding-block: clamp(54px, 8.4vw, 104px); }
@@ -474,6 +500,8 @@ a { color: inherit; }
 .cat-grammar { background: var(--c-grammar); }
 .cat-trend { background: var(--c-trend); }
 .cat-vocab { background: var(--c-vocab); }
+.cat-speaking { background: var(--c-speaking); }
+.cat-books { background: var(--c-books); }
 .mat-no { font-family: var(--display); font-style: italic; font-size: 14px; color: var(--faint); }
 .mat-title { display: block; font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.36; color: var(--ink); text-wrap: balance; }
 .mat-line { display: block; flex: 1 1 auto; font-size: 14px; line-height: 1.65; color: var(--quiet); }
@@ -691,6 +719,7 @@ a { color: inherit; }
       <span class="brand-word">Felix English</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#today">오늘의 영어</a>
       <a href="#about">소개</a>
       <a href="#philosophy">철학</a>
       <a href="#materials">자료실</a>
@@ -708,7 +737,7 @@ a { color: inherit; }
         <h1 class="hero-brand" id="hero-title">Felix <em>English</em></h1>
         <p class="hero-sub">Your Success, Our Mission</p>
         <p class="hero-slogan">영어를 공부하지 말고,<br>영어로 생각하세요.</p>
-        <p class="hero-lead">토익스피킹 · IELTS · 시제와 명사구 · 시사 트렌드까지. 레벨과 목표, 하루의 리듬에 맞춰 설계하는 100% 개인 맞춤 영어 수업.</p>
+        <p class="hero-lead">토익스피킹 · IELTS · OPIc · 시제와 명사구 · 시사 트렌드 · Real Street English까지. 레벨과 목표, 하루의 리듬에 맞춰 설계하는 100% 개인 맞춤 영어 수업.</p>
         <div class="hero-cta">
           <a class="btn btn-paper" href="#materials">
             수업·자료 둘러보기
@@ -738,6 +767,31 @@ a { color: inherit; }
           <a href="#community"><span class="toc-num">04</span><span class="toc-label">질문 · 리뷰</span><span class="toc-en">Q&amp;A</span></a>
         </nav>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
+  <section class="today-band" id="today" aria-labelledby="today-title">
+    <div class="wrap today-grid">
+      <!-- DAILY:START -->
+      <div class="today-head">
+        <p class="today-kicker">Today's Street English</p>
+        <h2 class="today-title" id="today-title">오늘의 길거리 영어</h2>
+        <p class="today-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-24">2026년 12월 24일 · 목요일</time></p>
+        <p class="today-note">매일 새 표현 하나를 올립니다. 교과서 문장이 아니라, 실제 살아 있는 영어입니다.</p>
+      </div>
+      <article class="today-card" aria-label="오늘의 길거리 영어 표현">
+        <div class="today-top">
+          <p class="today-expr" lang="en">I’m down.</p>
+          <span class="today-vibe">Casual</span>
+        </div>
+        <p class="today-def" lang="en">I’ll do it — count me in.</p>
+        <p class="today-ko">좋아, 난 끼어.</p>
+        <p class="today-ex"><em class="today-ex-k">EXAMPLE</em><span lang="en">Late-night movie? I’m down.</span></p>
+        <p class="today-sound"><b>SOUND CHECK</b><span lang="en">I’m down → “am-DOWN.” Two words, one beat — stress the last word.</span></p>
+        <p class="today-src">출처 · Felix English 『Real Street English』 Level 1 Beginner · Unit 01 Late-Night Texts &amp; Quick Plans — 자료실의 ‘Real Street English’ 카드에서 시리즈를 확인하고, 오픈카톡으로 자료를 요청할 수 있습니다.</p>
+      </article>
+      <!-- DAILY:END -->
     </div>
   </section>
 
@@ -937,8 +991,10 @@ a { color: inherit; }
           <button class="filter-tab" type="button" aria-pressed="false" data-filter="grammar">문법/시제 <span class="tab-n" aria-hidden="true"></span></button>
           <button class="filter-tab" type="button" aria-pressed="false" data-filter="trend">시사/트렌드 <span class="tab-n" aria-hidden="true"></span></button>
           <button class="filter-tab" type="button" aria-pressed="false" data-filter="vocab">어휘/단어 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="speaking">회화/스피킹 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="books">단행본 <span class="tab-n" aria-hidden="true"></span></button>
         </div>
-        <p class="mat-count" id="mat-count" role="status" aria-live="polite">11개의 자료</p>
+        <p class="mat-count" id="mat-count" role="status" aria-live="polite">33개의 자료</p>
       </div>
 
       <div class="mat-grid" id="mat-grid"></div>
@@ -974,64 +1030,8 @@ a { color: inherit; }
           </div>
           <div class="reviews" id="review-list" aria-live="polite">
             <div id="user-reviews" style="display:grid;gap:12px"></div>
-            <article class="review">
-              <div class="review-top">
-                <span class="stars" aria-label="별점 5점">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                </span>
-                <span class="review-field">토익스피킹</span>
-              </div>
-              <p class="review-text">“Part 2에서 사진을 한 문장으로 겹쳐 말하는 법을 배우고 나니 30초가 짧게 느껴져요. 분사구랑 관계대명사를 섞어 말하는 게 이제 자연스럽습니다.”</p>
-              <p class="review-by">김○○ · 직장인</p>
-            </article>
-            <article class="review">
-              <div class="review-top">
-                <span class="stars" aria-label="별점 5점">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                </span>
-                <span class="review-field">문법·시제</span>
-              </div>
-              <p class="review-text">“have p.p.를 10년 동안 공식으로만 외웠는데, 왜 지금까지 이어지는 말인지 상황으로 배우니 말이 입에서 먼저 나옵니다.”</p>
-              <p class="review-by">이○○ · 대학생</p>
-            </article>
-            <article class="review">
-              <div class="review-top">
-                <span class="stars" aria-label="별점 5점">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                </span>
-                <span class="review-field">회화·리스닝</span>
-              </div>
-              <p class="review-text">“받아쓰기가 시험이 아니라 모르는 소리를 찾는 도구라는 말이 제일 도움이 됐어요. comfortable 발음을 고치고 나니 원어민 말이 진짜 들리기 시작했습니다.”</p>
-              <p class="review-by">박○○ · 프리랜서</p>
-            </article>
-            <article class="review">
-              <div class="review-top">
-                <span class="stars" aria-label="별점 5점">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
-                </span>
-                <span class="review-field">비즈니스 영어</span>
-              </div>
-              <p class="review-text">“퇴근 후 Zoom으로 주 1회 90분 수업을 듣는데, 제 회사 회의 표현으로 교재를 직접 만들어 주셔서 다음 날 바로 써먹었습니다.”</p>
-              <p class="review-by">J○○ · 직장인</p>
-            </article>
           </div>
-          <p class="reviews-note">위 후기는 홈페이지 공개 전 예시 문구입니다. 실제 수강생 후기로 바로 교체·추가할 수 있고, 아래에 남긴 후기는 이 브라우저에 저장되어 바로 화면에 보입니다.</p>
+          <p class="reviews-note">아직 공개된 수강생 후기가 없습니다. 아래 ‘후기 남기기’에 남긴 글은 이 브라우저에만 저장되어 위 목록 맨 위에 바로 보입니다. 상담과 수업 문의는 카카오톡 오픈채팅으로 받습니다.</p>
         </div>
 
         <div class="qa-col">
@@ -1057,12 +1057,12 @@ a { color: inherit; }
 
           <details class="faq">
             <summary><span><span class="faq-q">Q.</span> 교재는 어떻게 준비되나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <div class="faq-a"><p>학생의 레벨·목표·라이프스타일에 맞춘 교재를 직접 제작합니다. 명사구 교재, 시제 정리, 토익스피킹 파트별 정리, IELTS Listening, 시사·트렌드 교재까지 모두 이 수업을 위해 만든 자료입니다.</p></div>
+            <div class="faq-a"><p>학생의 레벨·목표·라이프스타일에 맞춘 교재를 직접 제작합니다. 명사구 교재, 12시제 교재, 토익스피킹 파트 1–5, IELTS 4영역 모의고사, OPIc, 시사·트렌드 교재, Real Street English까지 모두 이 수업을 위해 만든 자료입니다.</p></div>
           </details>
 
           <details class="faq">
             <summary><span><span class="faq-q">Q.</span> 토익스피킹, IELTS, 회화 중 어떤 걸 배울 수 있나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <div class="faq-a"><p>목표에 맞게 고릅니다. 토익스피킹(파트 1–5 전략·템플릿·실전 모의고사), IELTS Listening, 문법·시제와 명사구, 시사·트렌드 토론, 실제 회화·비즈니스 영어까지 다룹니다.</p></div>
+            <div class="faq-a"><p>목표에 맞게 고릅니다. 토익스피킹(파트 1–5 전략·템플릿·실전 모의고사), IELTS Listening·Speaking·Reading &amp; Writing, OPIc, 문법·시제와 명사구, 시사·트렌드 토론, Real Street English·General English 회화, 비즈니스 영어까지 다룹니다.</p></div>
           </details>
 
           <details class="faq">
@@ -1157,6 +1157,7 @@ a { color: inherit; }
     <div class="foot-row">
       <p class="foot-brand">Felix English · Your Success, Our Mission</p>
       <nav class="foot-nav" aria-label="바닥글 메뉴">
+        <a href="#today">오늘의 영어</a>
         <a href="#about">강사 소개</a>
         <a href="#philosophy">4대 철학</a>
         <a href="#materials">자료실</a>
@@ -1164,7 +1165,7 @@ a { color: inherit; }
         <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡 문의</a>
         <a href="#top">맨 위로</a>
       </nav>
-      <p class="foot-copy">© 2026 Felix English · 안주현 (Felix)</p>
+      <p class="foot-copy">© 2026 Felix English · 안주현 (Felix) · 최근 업데이트 2026. 12. 24.</p>
     </div>
   </div>
 </footer>
@@ -1235,248 +1236,1360 @@ a { color: inherit; }
 
   /* ---------------- Materials data ---------------- */
   var MATERIALS = [
-    {
-      id: 'm1', cat: 'toeic', catLabel: '토익스피킹', no: 'M–01',
-      title: '토익스피킹 파트 1–5 종합 수업자료',
-      tagline: '파트별 핵심 포인트 · IM·IH·AL 레벨별 전략 · 실전 템플릿 · 실전문제 25문항 + Appendix A–E — 80쪽',
-      meta: ['80쪽', 'A4 PDF', '2026. 12. 19'],
-      desc: '토익스피킹 Part 1부터 Part 5까지, 파트마다 핵심 포인트(출제 유형·채점 기준·감점 요인) → IM·IH·AL 이상 레벨별 비교표와 등급업 전략 → 실전 템플릿 → 실전문제 5문항을 담았습니다. Part 2에는 같은 장면을 3개 등급으로 비교한 답변과 분사구·관계대명사 고득점 표현, 사진을 직접 넣은 실전 장면 5장이 들어 있습니다. 문제는 5–49쪽, 모범답안과 레벨별 코멘트는 뒤쪽 Appendix A–E(50–79쪽)에 분리해 두었습니다.',
-      bullets: [
-        'PART 1 문장 읽기 Q1–Q2 · PART 2 사진 묘사 Q3–Q4 · PART 3 질문에 답하기 Q5–Q7 · PART 4 제공된 정보 활용 Q8–Q10 · PART 5 의견 제시 Q11',
-        'Part 2 시작 문장은 반드시 “This is an indoor/outdoor scene taking place at/in ~” — 분사구·관계대명사로 80–95단어 고득점 문장까지, 같은 장면 3등급 답변 비교 수록',
-        '실전문제 파트별 5문항, 총 25문항 · Part 2 실전 장면 5장(사진 직접 삽입) · Part 4 표 5장 · Part 5 패러프레이즈 서론',
-        'Appendix A–E — 모범답안 & 레벨별 코멘트 (p. 50–79) · 목표 점수 0–200'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: 'PART 1 · Q1–Q2', v: '문장 읽기 — 핵심 포인트·레벨별 전략·템플릿·실전 지문 1–5 (p. 5–13)' },
-        { k: 'PART 2 · Q3–Q4', v: '사진 묘사 — 같은 장면 3등급 답변 비교, 분사구·관계대명사, 실전 장면 1–5 (p. 14–23)' },
-        { k: 'PART 3–5', v: '질문 답하기 · 정보 활용 · 의견 제시 — 파트별 실전문제 5문항, 총 25문항 (p. 24–49)' },
-        { k: 'APPENDIX', v: 'Appendix A–E 모범답안 & 레벨별 코멘트 (p. 50–79) · 마무리 (p. 80)' }
-      ],
-      videoNote: 'Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm2', cat: 'toeic', catLabel: '토익스피킹', no: 'M–02',
-      title: '토익스피킹 실전 모의고사 5회분',
-      tagline: 'Actual Test 1–5 · 문제집 40쪽 + 모범답안·해설집 29쪽',
-      meta: ['문제집 40쪽', '해설집 29쪽', 'A4 PDF'],
-      desc: 'Actual Test 1–5, 회차마다 Q1–Q11 전 문항을 실전과 같은 순서로 담았습니다. 문제집에는 답이 없고, 모범답안과 해설은 별책으로 분리했습니다. Part 2 사진 10장을 새로 제작해 고득점 문장 패턴을 익힐 수 있습니다.',
-      bullets: [
-        'Actual Test 1–5 — 회차별 Q1–Q11, 총 55문항',
-        'Part 2 사진 10장 — 분사구·관계대명사를 섞은 고득점 답안',
-        'Part 5 — 질문을 패러프레이즈한 서론 뒤에 이유 · 예시 · 마무리',
-        '문제집 40쪽 / 모범답안 해설집 29쪽 — A4 인쇄용'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: 'SETS', v: 'Actual Test 1–5 · 회차별 Q1–Q11 · Part 2 사진 10장' },
-        { k: 'PART 2', v: '“This is an outdoor scene taking place at ~” → 5–6문장 · 80–95단어 목표' },
-        { k: 'PART 5', v: '패러프레이즈 서론 → 이유 → 예시 → 마무리' },
-        { k: '활용', v: '문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점' }
-      ],
-      videoNote: '회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm3', cat: 'toeic', catLabel: '토익스피킹', no: 'M–03',
-      title: '토익스피킹 최신기출 파트별 정리',
-      tagline: 'Q1–Q11 구조와 최신 경향 · Part 1–5 전략 · 부록 14일 플랜 — 32쪽',
-      meta: ['32쪽', 'A4 PDF', '기출 경향 복원·재구성'],
-      desc: 'Q1–Q11 구조와 최신 경향을 파트별로 정리한 32쪽 교재입니다. Part 1 지문 3편, Part 2 사진 6장과 분사구·관계사 고득점 답안, Part 3 세트 A–C, Part 4 아젠다·표, Part 5 패러프레이즈 서론 5주제, 부록 14일 플랜까지 담았습니다.',
-      bullets: [
-        '2026 경향 요약 — Q1–Q11 구조와 배점 한눈에',
-        'Part 2 · “한 문장으로 겹쳐 말하기” — 분사구·관계사 고득점 답안, 사진 6장',
-        'Part 4 아젠다·표 정리 · Part 5 패러프레이즈 서론 5주제',
-        '부록 — 14일 학습 플랜'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: 'PART 1', v: '지문 3편 — 문장 읽기 억양·강세' },
-        { k: 'PART 2', v: '사진 6장 · 고득점 답안 · 한 문장으로 겹쳐 말하기' },
-        { k: 'PART 3–4', v: '세트 A–C · 아젠다와 표를 정보로 말하기' },
-        { k: 'APPENDIX', v: 'Part 5 패러프레이즈 서론 5주제 + 14일 플랜 · 표지에 복원·재구성 문제임을 표기' }
-      ],
-      videoNote: 'Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm4', cat: 'ielts', catLabel: 'IELTS', no: 'M–04',
-      title: 'IELTS Listening 실전 모의고사 6세트',
-      tagline: '1세트 + 2021–2026 기출 토픽 기반 5세트 · 240문항 · 문제집·해설집',
-      meta: ['240문항', '문제집 62쪽', '해설집 113쪽'],
-      desc: '실제 IELTS Listening과 같은 4파트 40문항 구성을 6세트(240문항) 담았습니다. 1세트는 레저 센터·자연보호구역·심리학과 연구 프로젝트·도시 열섬 강의, 5세트(Test 01–05)는 2021–2026년 기출 토픽을 바탕으로 시립도서관·커뮤니티 센터·하천 미세플라스틱 등 새 주제로 구성했습니다.',
-      bullets: [
-        '1세트 — 문제집 12쪽 + 정답·해설집 23쪽 · 파트별 MP3 4개(약 21분)',
-        '5세트(Test 01–05) — 문제집 50쪽 + 정답·해설집 90쪽 · 세트별 오디오 ZIP 5개(20 MP3, 약 83분)',
-        'Form·Table completion, Multiple choice, Matching, Note completion — 실전과 같은 순서',
-        '정답·스크립트·해설은 별책 — 문제집에는 답이 없습니다'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: '1세트 · Part 1–4', v: '레저 센터 회원 가입 문의 / 자연보호구역 방문객 안내 / 심리학과 연구 프로젝트 토론 / 도시 열섬 현상 대학 강의' },
-        { k: 'TEST 01 · Part 1–4', v: '시립도서관 회원 가입 문의 / 리버사이드 커뮤니티 센터 재개관 안내 / 하천 미세플라스틱 현장 조사 토론 / 초콜릿의 역사' },
-        { k: 'TEST 02–05', v: '2021–2026 기출 토픽을 바탕으로 한 40문항씩 4세트' },
-        { k: '해설집', v: '정답 · 스크립트 · 해설 · 단어 수 제한(ONE WORD ONLY)까지' }
-      ],
-      videoNote: 'Part 1–4 해설 강의 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm5', cat: 'ielts', catLabel: 'IELTS', no: 'M–05',
-      title: 'IELTS Listening 오디오 24트랙',
-      tagline: '6세트 240문항의 파트별 MP3 — 세트별 ZIP 묶음 포함 · 약 104분',
-      meta: ['24 MP3', '약 104분', 'ZIP 5개'],
-      desc: '1세트 파트별 MP3 4트랙(약 21분)과 Test 01–05 세트별 오디오 ZIP 5개(20트랙, 약 83분). 세트별 ZIP을 풀면 파트 1–4 MP3가 한 번에 들어 있어, 카카오톡에서도 음성녹음이 아닌 일반 파일로 저장됩니다.',
-      bullets: [
-        '1세트 — Felix_English_IELTS_Listening_Part1~4.mp3 · 약 21분',
-        'Test 01–05 — 세트별 Audio ZIP 5개 · 각 4트랙 · 총 20트랙 · 약 83분',
-        'ZIP을 내려받아 압축을 풀면 파트별 MP3가 들어 있습니다',
-        '문제집·해설집과 같은 회차·파트 번호로 맞춰져 있습니다'
-      ],
-      previewTitle: '트랙 구성',
-      preview: [
-        { k: '1세트', v: 'Part 1 · Part 2 · Part 3 · Part 4 — MP3 4트랙' },
-        { k: 'Test 01–05', v: '세트별 Audio ZIP 5개 — 각 4트랙, 총 20트랙' },
-        { k: '분량', v: '약 21분 + 약 83분 = 약 104분' },
-        { k: '받는 법', v: 'ZIP을 내려받아 압축을 풀면 파트별 MP3가 들어 있습니다' }
-      ],
-      videoNote: '오디오 트랙별 해설 영상이 준비 중입니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm6', cat: 'grammar', catLabel: '문법·시제', no: 'M–06',
-      title: '문법·시제 정리 슬라이드',
-      tagline: '12시제 + 조동사·가정법 1·2·3 — 21장 16:9 슬라이드',
-      meta: ['21장', '16:9 PDF', 'A4 버전 별도'],
-      desc: '12시제를 시점(과거·현재·미래) × 관점(단순·진행·완료·완료진행)으로 펼친 시제 지도부터 현재·과거·미래, 조동사(should·could·would)와 가정법 1·2·3, 흔한 실수와 확인 퀴즈까지 21장 슬라이드로 정리했습니다.',
-      bullets: [
-        '시제 지도 — 12시제 한눈에 보기 (시제 = 시점 + 관점)',
-        '현재 · 과거 · 미래 시제 + 흔한 실수 & Quick Check Quiz',
-        '조동사 should · could · would + 가정법 1 · 2 · 3',
-        '16:9 와이드 슬라이드 PDF · 수업용 A4 인쇄 버전 별도'
-      ],
-      previewTitle: '슬라이드 미리보기',
-      preview: [
-        { k: 'KEY IDEA', v: '시제 = 시점 + 관점 — “언제(과거·현재·미래)와 어떻게(단순·진행·완료·완료진행)의 두 축”' },
-        { k: '12 TENSES', v: 'Simple · Continuous · Perfect · Perfect Continuous × Past · Present · Future' },
-        { k: '예문', v: 'Mozart wrote over 600 pieces. / Jenny is driving now.' },
-        { k: 'SLIDES', v: '21장 · 16:9 · Classroom Edition 2026' }
-      ],
-      videoNote: '12시제·가정법 강의 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm7', cat: 'grammar', catLabel: '문법·시제', no: 'M–07',
-      title: '상황별 시제 Speaking Mock Test',
-      tagline: '16개 장면으로 말하는 시제 · 조동사 · 가정법 — 문제집 11쪽 · 해설집 10쪽',
-      meta: ['문제집 11쪽', '해설집 10쪽', '4개 모듈'],
-      desc: '문법 공식이 아니라 장면이 시제를 정합니다. 16개의 실제 상황에서 말하기 전에 시점과 관점을 먼저 고르고, 고른 문장을 소리 내어 말하는 훈련입니다. 해설집은 같은 장면을 Casual·Polite 두 태도로 비교하고, 왜 그 시제인지와 한국어 습관이 만드는 함정을 짚습니다.',
-      bullets: [
-        '4개 모듈 · 16개 상황 · 12시제 · 조동사 · 가정법 1·2·3',
-        'STEP 01 장면과 의도를 읽는다 → STEP 02 시점과 관점을 고른다 → STEP 03 소리 내어 말한다',
-        '해설집 — Casual & Polite 모범 답변 · 왜 이 시제인가 · 자주 하는 함정 · Quick Reference',
-        '문제집 11쪽 · 뉘앙스 해설집 10쪽'
-      ],
-      previewTitle: '장면 미리보기',
-      preview: [
-        { k: 'SCENE 01 · 네트워킹 파티', v: '“What do you do?” vs “What are you doing?” — 같은 “뭐 해요?”가 영어에서는 전혀 다른 시제' },
-        { k: 'MODEL', v: 'I work for Hanul Design. / Right now? I’m just replying to a few emails.' },
-        { k: 'WHY', v: '직업과 신분은 변하지 않는 사실 → 현재형(do) · 눈앞에서 벌어지는 일 → 현재진행형(am doing)' },
-        { k: 'TRAP', v: '한국어 직역과 형태 혼동에서 나오는 대표 오답을 소리 내어 고쳐 말하기' }
-      ],
-      videoNote: '상황별 모범답변 해설 영상이 준비 중입니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm8', cat: 'grammar', catLabel: '문법·시제', no: 'M–08',
-      title: '명사구 만들기 샘플 교재',
-      tagline: '세 가지 틀로 문장을 한 번에 이어 말하는 연습 — 8쪽',
-      meta: ['8쪽', 'A4 PDF', 'Theme 2개'],
-      desc: 'Theme 2개(제주 여행, 정신없는 하루)의 대화문마다 긴 명사구 6개씩을 담고, 단어·핵심 동사 표와 명사구 확장 연습, Level 1→4 숙제로 이어집니다. 짧게 끊어 말하던 문장을 한 번에 이어 말하는 훈련에 쓰는 샘플 교재입니다.',
-      bullets: [
-        'Theme 1 제주 여행 · Theme 2 정신없는 하루',
-        '대화문마다 긴 명사구 6개 · 단어·핵심 동사 표',
-        '명사구 확장 연습 — 명사 + (주어 + 동사) / (동사 -ing) / (동사 p.p.)',
-        '숙제 Level 1→4 — 한→영 확장 연습'
-      ],
-      previewTitle: '세 가지 틀 미리보기',
-      preview: [
-        { k: '틀 1', v: '명사 + (주어 + 동사) — the pizza that I ate yesterday' },
-        { k: '틀 2', v: '명사 + (동사 -ing) — the man standing by the door' },
-        { k: '틀 3', v: '명사 + (동사 p.p.) — the letter written yesterday' },
-        { k: 'THEMES', v: 'Theme 1 제주 여행 · Theme 2 정신없는 하루' }
-      ],
-      videoNote: '명사구 확장 연습 해설 영상이 준비 중입니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm9', cat: 'trend', catLabel: '시사·트렌드', no: 'M–09',
-      title: '시사·트렌드 수업교재 11주제',
-      tagline: 'Warm-up → Dictation → Case Study → Reading → Discussion — 75쪽 A4',
-      meta: ['75쪽', 'A4 PDF', 'Unit 01–11'],
-      desc: '11개의 시사·트렌드 주제를 같은 수업 흐름으로 정리한 교재입니다. 모든 Unit이 같은 뼈대를 가져 학생이 매번 같은 자리에서 같은 방식으로 말하게 되는 것이 이 교재의 목적입니다. Appendix I에는 Modal + have p.p. 문법 기준, Appendix II에는 정답·받아쓰기 스크립트·해설(교사용)과 수업 기록표가 들어 있습니다.',
-      bullets: [
-        'UNIT 01 효돌 AI 돌봄 로봇 · 02 캄보디아 스캠 컴파운드 · 03 쿠팡 개인정보 유출 · 04 새벽배송 · 05 아침 식사 · 06 Z세대와 한국 직장 · 07 현금 없는 사회 · 08 연세대 부정행위 사건 · 09 노쇼 · 10 수능날 · 11 AI 스마트 안경 시험 부정행위',
-        'Appendix I — Grammar Spotlight · Modal Verb + have p.p.',
-        'Appendix II — Answer Key & Scripts(교사용) · 수업 기록표',
-        '표지·목차·북마크 연동 75쪽 A4'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: 'UNIT 11', v: 'AI Smart Glasses Exam Scandal — 의혹과 온라인 마녀사냥' },
-        { k: 'UNIT 01', v: 'Hyodol: An AI Companion for a Senior Living Alone — 홀로 사는 노인과 AI 돌봄 로봇' },
-        { k: 'DISCUSSION', v: '“무엇이 달라졌을까”, “무엇을 했어야 했을까” — Modal + have p.p.' },
-        { k: 'CLASS FLOW', v: 'Warm-up → Dictation → Case Study → Reading → Vocabulary & Comprehension → Discussion' }
-      ],
-      videoNote: 'Unit별 받아쓰기·토론 해설 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm10', cat: 'trend', catLabel: '시사·트렌드', no: 'M–10',
-      title: '시사·트렌드 듣기 오디오 — Unit 11',
-      tagline: 'AI 스마트 안경 시험 부정행위 — 받아쓰기 뉴스 72초 · 2인 대화 59초',
-      meta: ['MP3 2편', '약 2분', '2026. 12. 18'],
-      desc: 'Unit 11 본문을 그대로 담은 1인 앵커 받아쓰기 뉴스와, 핵심 어휘·shouldn’t have / could have 표현을 녹인 남녀 2인 대화 오디오입니다. 받아쓰기로 모르는 소리를 진단하고, 대화로 Modal + have p.p.를 말해 보는 수업 자료입니다.',
-      bullets: [
-        'Felix_English_Unit11_Dictation_News.mp3 — 1인 앵커 받아쓰기 · 72초',
-        'Felix_English_Unit11_Dialogue.mp3 — 남녀 2인 대화 · 59초',
-        '표현 — should(n’t) have p.p. · could have p.p.',
-        '스크립트와 정답은 ‘시사·트렌드 수업교재 11주제’ Appendix II에 있습니다'
-      ],
-      previewTitle: '트랙 미리보기',
-      preview: [
-        { k: '받아쓰기 뉴스', v: 'Unit 11 본문 그대로 · 약 72초 · 모르는 소리 찾기' },
-        { k: '2인 대화', v: '핵심 어휘와 should’ve / could’ve를 대화로 · 약 59초' },
-        { k: '연결 자료', v: '시사·트렌드 수업교재 11주제 Appendix II 스크립트' }
-      ],
-      videoNote: 'Unit 11 받아쓰기 풀이 영상이 준비 중입니다.',
-      videoStatus: '준비 중'
-    },
-    {
-      id: 'm11', cat: 'vocab', catLabel: '어휘·단어', no: 'M–11',
-      title: '생활영어 필수단어장 400',
-      tagline: '동사 100(3단변화) · 명사 100 · 형용사 100 · 부사 100 — 영영 뜻풀이 + 예문 + 실전 100문항 + Appendix',
-      meta: ['53쪽', 'A4 PDF', '2026. 12. 19'],
-      desc: '생활영어에 바로 쓰는 필수 단어 400개를 품사별로 100개씩 담았습니다. 동사 100개는 불규칙 61개·규칙 39개의 3단변화를 함께 실었고, 모든 단어에 영영사전식 뜻풀이(EN)와 생활영어 예문(EX)을 달았습니다. 파트마다 100단어 WORD CHECKLIST와 실전 연습문제 25문항(총 100문항)을 넣었고, 정답과 해설은 뒤쪽 Appendix(49–52쪽)에 분리해 두었습니다.',
-      bullets: [
-        'Part 01 Essential Verbs 100 — 3단변화(불규칙 61 · 규칙 39) · 실전 25문항',
-        'Part 02 Essential Nouns 100 · Part 03 Essential Adjectives 100 · Part 04 Essential Adverbs 100 — 각 실전 25문항',
-        '단어 카드 — 표제어 · 3단변화 배지 · 핵심 한글 뜻 + EN 영영사전식 뜻풀이 + EX 생활영어 예문',
-        '파트마다 100단어 WORD CHECKLIST · 실전 연습문제 총 100문항 · Appendix 정답 및 해설(p. 49–52)'
-      ],
-      previewTitle: '구성 미리보기',
-      preview: [
-        { k: 'PART 01 · VERBS 100', v: '동사 100 — 3단변화(V1–V2–V3) · 실전 25문항 (p. 5–15)' },
-        { k: 'PART 02–04', v: '명사 100 (p. 16–26) · 형용사 100 (p. 27–37) · 부사 100 (p. 38–48)' },
-        { k: 'WORD CARD', v: '표제어 + 3단변화 배지 + 핵심 한글 뜻 / EN 뜻풀이 / EX 생활영어 예문' },
-        { k: 'APPENDIX', v: '실전 연습문제 정답 및 해설 100문항 (p. 49–52) · 마치며 (p. 53)' }
-      ],
-      videoNote: '품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.',
-      videoStatus: '준비 중'
-    }
-  ];
+  {
+    "id": "m1",
+    "cat": "toeic",
+    "catLabel": "토익스피킹",
+    "no": "M–01",
+    "title": "토익스피킹 파트 1–5 종합 수업자료",
+    "tagline": "파트별 전략 · 레벨별 비교표 · 실전 템플릿 · 실전 25문항(사진 5장) + Appendix 모범답안 — 105쪽",
+    "meta": [
+      "105쪽",
+      "A4 PDF",
+      "2026. 12. 21"
+    ],
+    "desc": "토익스피킹 Part 1부터 Part 5까지, 파트마다 핵심 포인트(출제 유형·채점 기준·감점 요인) → IM·IH·AL 레벨별 전략 → 실전 템플릿 → 실전문제 5문항을 담았습니다. Part 2에는 같은 장면을 3개 등급으로 비교한 답변과 분사구·관계대명사 고득점 표현, 사진을 직접 넣은 실전 장면 5장이 들어 있습니다. 문제와 모범답안·레벨별 코멘트는 뒤쪽 Appendix로 분리했습니다. 본문 10pt · 소제목 12pt · 대제목 15pt, 양측정렬 A4.",
+    "bullets": [
+      "PART 1 문장 읽기 · PART 2 사진 묘사 · PART 3 질문에 답하기 · PART 4 제공된 정보 활용 · PART 5 의견 제시",
+      "Part 2 시작 문장 “This is an indoor/outdoor scene taking place at/in ~” — 분사구·관계대명사로 80–95단어 고득점 문장까지",
+      "실전 25문항(파트별 5문항) · Part 2 실전 장면 사진 5장 · Part 5 패러프레이즈 서론",
+      "Appendix — 모범답안 & 레벨별 코멘트 분리 수록 · 목표 점수 0–200 · 105쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 1–2",
+        "v": "문장 읽기 · 사진 묘사 — 같은 장면 3등급 답변 비교, 실전 장면 사진 5장"
+      },
+      {
+        "k": "PART 3–5",
+        "v": "질문 답하기 · 정보 활용 · 의견 제시 — 파트별 실전문제 5문항, 총 25문항"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "모범답안 & 레벨별 코멘트를 문제와 분리해 수록"
+      },
+      {
+        "k": "판형",
+        "v": "A4 양측정렬 · 본문 10pt / 소제목 12pt / 대제목 15pt"
+      }
+    ],
+    "videoNote": "Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m2",
+    "cat": "toeic",
+    "catLabel": "토익스피킹",
+    "no": "M–02",
+    "title": "토익스피킹 실전 모의고사 5회분",
+    "tagline": "Actual Test 1–5 · 문제집 40쪽 + 모범답안·해설집 29쪽",
+    "meta": [
+      "문제집 40쪽",
+      "해설집 29쪽",
+      "A4 PDF"
+    ],
+    "desc": "Actual Test 1–5, 회차마다 Q1–Q11 전 문항을 실전과 같은 순서로 담았습니다. 문제집에는 답이 없고, 모범답안과 해설은 별책으로 분리했습니다. Part 2 사진 10장을 새로 제작해 고득점 문장 패턴을 익힐 수 있습니다.",
+    "bullets": [
+      "Actual Test 1–5 — 회차별 Q1–Q11, 총 55문항",
+      "Part 2 사진 10장 — 분사구·관계대명사를 섞은 고득점 답안",
+      "Part 5 — 질문을 패러프레이즈한 서론 뒤에 이유 · 예시 · 마무리",
+      "문제집 40쪽 / 모범답안 해설집 29쪽 — A4 인쇄용"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SETS",
+        "v": "Actual Test 1–5 · 회차별 Q1–Q11 · Part 2 사진 10장"
+      },
+      {
+        "k": "PART 2",
+        "v": "“This is an outdoor scene taking place at ~” → 5–6문장 · 80–95단어 목표"
+      },
+      {
+        "k": "PART 5",
+        "v": "패러프레이즈 서론 → 이유 → 예시 → 마무리"
+      },
+      {
+        "k": "활용",
+        "v": "문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점"
+      }
+    ],
+    "videoNote": "회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m3",
+    "cat": "toeic",
+    "catLabel": "토익스피킹",
+    "no": "M–03",
+    "title": "토익스피킹 실전 모의고사 Vol.2 5회분",
+    "tagline": "새 Actual Test 5회분 · 문제집 42쪽 + 해설집 31쪽 · 비인물 실사 사진 10장",
+    "meta": [
+      "문제집 42쪽",
+      "해설집 31쪽",
+      "A4 PDF"
+    ],
+    "desc": "토익스피킹 실전 모의고사 두 번째 5회분입니다. 문제집에는 답이 없고 모범답안·해설은 별책으로 분리했습니다. Part 2 사진은 사람이 등장하지 않는 실사 사진 10장으로 새로 만들었고, Part 5는 질문을 패러프레이즈한 서론 뒤에 이유·예시·마무리로 답하는 구조를 연습합니다.",
+    "bullets": [
+      "Actual Test 1–5 — 회차별 Q1–Q11, 총 55문항",
+      "Part 2 비인물 실사 사진 10장 — 분사구·관계대명사 고득점 답안",
+      "Part 5 — 질문을 패러프레이즈한 서론 → 이유 → 예시 → 마무리",
+      "문제집 42쪽 / 해설집 31쪽 — A4 인쇄용"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SETS",
+        "v": "Actual Test 1–5 · Q1–Q11 · Part 2 사진 10장"
+      },
+      {
+        "k": "PART 2",
+        "v": "비인물 실사 사진으로 장면 묘사 — 80–95단어 목표"
+      },
+      {
+        "k": "PART 5",
+        "v": "패러프레이즈 서론 → 이유 → 예시 → 마무리"
+      },
+      {
+        "k": "활용",
+        "v": "문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점"
+      }
+    ],
+    "videoNote": "회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m4",
+    "cat": "toeic",
+    "catLabel": "토익스피킹",
+    "no": "M–04",
+    "title": "토익스피킹 최신기출 파트별 정리",
+    "tagline": "Q1–Q11 구조와 최신 경향 · Part 1–5 전략 · 부록 14일 플랜 — 31쪽",
+    "meta": [
+      "31쪽",
+      "A4 PDF",
+      "기출 경향 복원·재구성"
+    ],
+    "desc": "Q1–Q11 구조와 최신 경향을 파트별로 정리한 31쪽 교재입니다. Part 1 지문 3편, Part 2 사진 6장과 분사구·관계사 고득점 답안, Part 3 세트 A–C, Part 4 아젠다·표, Part 5 패러프레이즈 서론 5주제, 부록 14일 플랜까지 담았습니다.",
+    "bullets": [
+      "2026 경향 요약 — Q1–Q11 구조와 배점 한눈에",
+      "Part 2 · “한 문장으로 겹쳐 말하기” — 분사구·관계사 고득점 답안, 사진 6장",
+      "Part 4 아젠다·표 정리 · Part 5 패러프레이즈 서론 5주제",
+      "부록 — 14일 학습 플랜"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 1",
+        "v": "지문 3편 — 문장 읽기 억양·강세"
+      },
+      {
+        "k": "PART 2",
+        "v": "사진 6장 · 고득점 답안 · 한 문장으로 겹쳐 말하기"
+      },
+      {
+        "k": "PART 3–4",
+        "v": "세트 A–C · 아젠다와 표를 정보로 말하기"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "Part 5 패러프레이즈 서론 5주제 + 14일 플랜 · 표지에 복원·재구성 문제임을 표기"
+      }
+    ],
+    "videoNote": "Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m5",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–05",
+    "title": "IELTS Listening 실전 모의고사 Vol.1 — 6세트",
+    "tagline": "1세트 + 2021–2026 기출 토픽 기반 5세트 · 240문항 · 문제집·해설집 + 오디오",
+    "meta": [
+      "240문항",
+      "1세트 12·23쪽",
+      "5회분 51·94쪽"
+    ],
+    "desc": "실제 IELTS Listening과 같은 4파트 40문항 구성을 6세트(240문항) 담았습니다. 1세트는 레저 센터·자연보호구역·심리학과 연구 프로젝트·도시 열섬 강의, 5세트(Test 01–05)는 2021–2026년 기출 토픽을 바탕으로 시립도서관·커뮤니티 센터·하천 미세플라스틱 등 새 주제로 구성했습니다.",
+    "bullets": [
+      "1세트 — 문제집 12쪽 + 정답·해설집 23쪽 · 파트별 MP3 4개(약 21분)",
+      "5회분(Test 01–05) — 문제집 51쪽 + 정답·해설집 94쪽 · 세트별 오디오 ZIP 5개(20 MP3, 약 83분)",
+      "Form·Table completion, Multiple choice, Matching, Note completion — 실전과 같은 순서",
+      "정답·스크립트·해설은 별책 — 문제집에는 답이 없습니다"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "1세트 · Part 1–4",
+        "v": "레저 센터 회원 가입 문의 / 자연보호구역 방문객 안내 / 심리학과 연구 프로젝트 토론 / 도시 열섬 현상 대학 강의"
+      },
+      {
+        "k": "TEST 01 · Part 1–4",
+        "v": "시립도서관 회원 가입 문의 / 리버사이드 커뮤니티 센터 재개관 안내 / 하천 미세플라스틱 현장 조사 토론 / 초콜릿의 역사"
+      },
+      {
+        "k": "TEST 02–05",
+        "v": "2021–2026 기출 토픽을 바탕으로 한 40문항씩 4세트"
+      },
+      {
+        "k": "해설집",
+        "v": "정답 · 스크립트 · 해설 · 단어 수 제한(ONE WORD ONLY)까지"
+      }
+    ],
+    "videoNote": "Part 1–4 해설 강의 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m6",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–06",
+    "title": "IELTS Listening Vol.2 5회분",
+    "tagline": "새 20주제 · 200문항 · 문제집 54쪽 + 해설집 114쪽 + 세트별 오디오 ZIP 5개(약 81분)",
+    "meta": [
+      "200문항",
+      "문제집 54쪽",
+      "해설집 114쪽"
+    ],
+    "desc": "새 20주제로 만든 200문항 5세트입니다. Vol.1과 주제가 겹치지 않으며, 세트마다 4파트 40문항을 실전과 같은 순서로 담았습니다. 오디오는 세트별 ZIP 5개(20트랙, 약 80분 51초)로 묶었고, 정답·스크립트·해설은 별책입니다.",
+    "bullets": [
+      "Test 01–05 — 세트별 40문항, 총 200문항",
+      "새 20주제 — Vol.1과 주제 중복 없음",
+      "세트별 Audio ZIP 5개 — 20트랙, 약 80분 51초",
+      "문제집 54쪽 / 정답·해설집 114쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "TEST 01–05",
+        "v": "세트별 Part 1–4 · 40문항 · 총 200문항"
+      },
+      {
+        "k": "주제",
+        "v": "새 20주제 — Vol.1과 겹치지 않게 구성"
+      },
+      {
+        "k": "오디오",
+        "v": "세트별 Audio ZIP 5개 — 각 4트랙 · 20트랙 · 약 80분 51초"
+      },
+      {
+        "k": "해설집",
+        "v": "정답 · 스크립트 · 해설 수록 (114쪽)"
+      }
+    ],
+    "videoNote": "회차별 해설 강의 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m7",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–07",
+    "title": "IELTS Academic Listening Vol.3 5회분",
+    "tagline": "200문항 · Vol.1·2와 주제 중복 0 · 문제집 54쪽 + 해설집 113쪽 + 오디오 ZIP 5개(74분 21초)",
+    "meta": [
+      "200문항",
+      "문제집 54쪽",
+      "해설집 113쪽"
+    ],
+    "desc": "Academic 모듈 기준으로 만든 5회분 200문항입니다. Vol.1·2와 주제가 겹치지 않으며, 세트별 오디오 ZIP 5개(20트랙, 약 74분 21초)가 함께 있습니다. 문제집에는 답이 없고, 정답·스크립트·해설은 해설집 113쪽에 분리했습니다.",
+    "bullets": [
+      "Test 01–05 — 40문항씩 5세트, 총 200문항",
+      "Vol.1·2와 주제 중복 0",
+      "세트별 Audio ZIP 5개 — 20트랙, 약 74분 21초",
+      "문제집 54쪽 / 해설집 113쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "TEST 01–05",
+        "v": "Academic Listening 5세트 · 세트별 오디오 ZIP · 20트랙"
+      },
+      {
+        "k": "분량",
+        "v": "200문항 · 약 74분 21초"
+      },
+      {
+        "k": "주제",
+        "v": "Vol.1·2와 주제 중복 0"
+      },
+      {
+        "k": "해설집",
+        "v": "정답 · 스크립트 · 해설 113쪽"
+      }
+    ],
+    "videoNote": "회차별 해설 강의 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m8",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–08",
+    "title": "IELTS Academic Speaking 5회분",
+    "tagline": "Part 1 47문항 · Part 2 Cue Card 5개 · Part 3 40문항 — 문제집 24쪽 + 해설집 41쪽",
+    "meta": [
+      "문제집 24쪽",
+      "해설집 41쪽",
+      "2026. 12. 23"
+    ],
+    "desc": "실제 시험과 같은 Part 1 → Part 2(Cue Card) → Part 3(심화 질문) 순서로 5회분을 담았습니다. Part 3의 첫 세트는 Part 2 주제에서 바로 이어지도록 구성했습니다.",
+    "bullets": [
+      "Test 01–05 — Part 1 47문항 · Part 2 Cue Card 5개 · Part 3 40문항",
+      "Part 1 → Part 2(Cue Card) → Part 3 순서, 실전과 동일",
+      "Part 3 첫 세트가 Part 2 주제에서 바로 이어짐",
+      "문제집 24쪽 / 해설집 41쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 1",
+        "v": "47문항 — 짧은 질문·답변"
+      },
+      {
+        "k": "PART 2",
+        "v": "Cue Card 5개 — 주제별 말하기"
+      },
+      {
+        "k": "PART 3",
+        "v": "40문항 — Part 2 주제에서 이어지는 심화 질문"
+      },
+      {
+        "k": "해설집",
+        "v": "41쪽 — 모범답안과 코멘트"
+      }
+    ],
+    "videoNote": "파트별 모범답안 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m9",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–09",
+    "title": "IELTS Academic Reading & Writing 5회분",
+    "tagline": "Reading 지문 15편·200문항 · Writing Task 1 그래픽 5종·Task 2 5개 · Band 8.0+ 모범답안 10편 — 문제집 96쪽 + 해설집 67쪽",
+    "meta": [
+      "문제집 96쪽",
+      "해설집 67쪽",
+      "A4 PDF"
+    ],
+    "desc": "IELTS Academic Reading과 Writing을 5회분으로 묶었습니다. Reading은 지문 15편 200문항, Writing은 Task 1 그래픽 5종과 Task 2 프롬프트 5개, Band 8.0+ 모범답안 10편을 담았습니다.",
+    "bullets": [
+      "Reading — 지문 15편 · 200문항",
+      "Writing Task 1 — 그래픽 5종 · Task 2 — 프롬프트 5개",
+      "Band 8.0+ 모범답안 10편",
+      "문제집 96쪽 / 해설집 67쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "READING",
+        "v": "지문 15편 · 200문항 (5회분)"
+      },
+      {
+        "k": "WRITING T1",
+        "v": "그래픽 5종 — Task 1"
+      },
+      {
+        "k": "WRITING T2",
+        "v": "프롬프트 5개 — Task 2 에세이"
+      },
+      {
+        "k": "MODEL",
+        "v": "Band 8.0+ 모범답안 10편 · 해설집 67쪽"
+      }
+    ],
+    "videoNote": "지문·에세이 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m10",
+    "cat": "ielts",
+    "catLabel": "IELTS",
+    "no": "M–10",
+    "title": "IELTS Speaking Part 1·2 16주제",
+    "tagline": "16주제 · Part 1 질문 80개 · Cue Card 16개 — 54쪽",
+    "meta": [
+      "54쪽",
+      "A4 PDF",
+      "16 Units"
+    ],
+    "desc": "원본의 16주제를 Unit 01–16으로 정리한 교재입니다. Part 1 질문 80개와 Cue Card 16개를 주제별로 묶었습니다.",
+    "bullets": [
+      "Unit 01–16 — 16주제",
+      "Part 1 질문 80개 · Cue Card 16개",
+      "주제별 묶음 정리 — 54쪽 A4",
+      "같은 16주제를 IELTS 티를 걷어낸 General English Speaking 16주제로도 쓸 수 있습니다"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNITS",
+        "v": "Unit 01–16 — 16주제"
+      },
+      {
+        "k": "PART 1",
+        "v": "질문 80개"
+      },
+      {
+        "k": "PART 2",
+        "v": "Cue Card 16개"
+      },
+      {
+        "k": "분량",
+        "v": "54쪽 A4"
+      }
+    ],
+    "videoNote": "주제별 모범답안 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m11",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–11",
+    "title": "12시제 완결형 교재 12권",
+    "tagline": "시제마다 한 권 · 각 11쪽 · 총 132쪽 — 표지·목차·머리말·Stage 1~4·Appendix 정답지",
+    "meta": [
+      "12권",
+      "각 11쪽",
+      "총 132쪽"
+    ],
+    "desc": "현재·과거·미래의 12시제를 시제마다 독립한 한 권으로 만든 교재입니다. 각 권은 표지·목차·머리말에 이어 Stage 1~4(타임라인·형태·빈출 실수·Speaking Mock·영작)와 Appendix 정답지로 끝납니다.",
+    "bullets": [
+      "현재 4권 · 과거 4권 · 미래 4권 — 총 12권",
+      "각 권 11쪽 — 표지 · 목차 · 머리말 · Stage 1~4 · Appendix 정답지",
+      "SVG 타임라인 · 형태 · 빈출 실수 · Speaking Mock · 영작",
+      "12권 모음 ZIP으로 한 번에 받을 수 있습니다"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "현재 4권",
+        "v": "Simple · Continuous · Perfect · Perfect Continuous"
+      },
+      {
+        "k": "과거 4권",
+        "v": "Past — 같은 4가지 관점"
+      },
+      {
+        "k": "미래 4권",
+        "v": "Future — 같은 4가지 관점"
+      },
+      {
+        "k": "한 권 구성",
+        "v": "표지 → 목차 → 머리말 → Stage 1~4 → Appendix 정답지 (11쪽)"
+      }
+    ],
+    "videoNote": "시제별 Speaking Mock 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m12",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–12",
+    "title": "문법·시제 정리 교재 (세로 A4)",
+    "tagline": "12시제 + 조동사·가정법 1·2·3 — 23쪽 세로 A4",
+    "meta": [
+      "23쪽",
+      "세로 A4",
+      "2026. 12. 21"
+    ],
+    "desc": "가로 슬라이드로 만든 시제 정리를 세로 A4로 다시 조판한 교재입니다. 12시제를 시점×관점으로 펼친 지도부터 조동사·가정법 1·2·3까지 담았습니다.",
+    "bullets": [
+      "시제 지도 — 12시제 한눈에 보기 (시점 × 관점)",
+      "현재 · 과거 · 미래 시제 + 흔한 실수",
+      "조동사 should · could · would + 가정법 1 · 2 · 3",
+      "세로 A4 23쪽 · 본문 10pt / 소제목 12pt / 대제목 15pt"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "KEY IDEA",
+        "v": "시제 = 시점 + 관점 — “언제와 어떻게의 두 축”"
+      },
+      {
+        "k": "12 TENSES",
+        "v": "Simple · Continuous · Perfect · Perfect Continuous × Past · Present · Future"
+      },
+      {
+        "k": "MODALS",
+        "v": "should · could · would · 가정법 1·2·3"
+      },
+      {
+        "k": "분량",
+        "v": "세로 A4 23쪽"
+      }
+    ],
+    "videoNote": "12시제·가정법 강의 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m13",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–13",
+    "title": "상황별 시제 Speaking Mock Test",
+    "tagline": "16개 장면으로 말하는 시제 · 조동사 · 가정법 — 문제집 14쪽 · 해설집 14쪽",
+    "meta": [
+      "문제집 14쪽",
+      "해설집 14쪽",
+      "4개 모듈"
+    ],
+    "desc": "문법 공식이 아니라 장면이 시제를 정합니다. 16개의 실제 상황에서 말하기 전에 시점과 관점을 먼저 고르고, 고른 문장을 소리 내어 말하는 훈련입니다. 해설집은 같은 장면을 Casual·Polite 두 태도로 비교하고, 왜 그 시제인지와 한국어 습관이 만드는 함정을 짚습니다.",
+    "bullets": [
+      "4개 모듈 · 16개 상황 · 12시제 · 조동사 · 가정법 1·2·3",
+      "STEP 01 장면과 의도를 읽는다 → STEP 02 시점과 관점을 고른다 → STEP 03 소리 내어 말한다",
+      "해설집 — Casual & Polite 모범 답변 · 왜 이 시제인가 · 자주 하는 함정 · Quick Reference",
+      "문제집 14쪽 · 뉘앙스 해설집 14쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SCENE 01 · 네트워킹 파티",
+        "v": "“What do you do?” vs “What are you doing?” — 같은 “뭐 해요?”가 영어에서는 전혀 다른 시제"
+      },
+      {
+        "k": "MODEL",
+        "v": "I work for Hanul Design. / Right now? I’m just replying to a few emails."
+      },
+      {
+        "k": "WHY",
+        "v": "직업과 신분은 변하지 않는 사실 → 현재형(do) · 눈앞에서 벌어지는 일 → 현재진행형(am doing)"
+      },
+      {
+        "k": "TRAP",
+        "v": "한국어 직역과 형태 혼동에서 나오는 대표 오답을 소리 내어 고쳐 말하기"
+      }
+    ],
+    "videoNote": "상황별 모범답변 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m14",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–14",
+    "title": "문법·시제 정리 슬라이드",
+    "tagline": "12시제 + 조동사·가정법 1·2·3 — 21장 16:9 슬라이드 + 가로 A4 21쪽",
+    "meta": [
+      "21장",
+      "16:9 PDF",
+      "가로 A4 21쪽"
+    ],
+    "desc": "12시제를 시점(과거·현재·미래) × 관점(단순·진행·완료·완료진행)으로 펼친 시제 지도부터 현재·과거·미래, 조동사(should·could·would)와 가정법 1·2·3, 흔한 실수와 확인 퀴즈까지 21장 슬라이드로 정리했습니다.",
+    "bullets": [
+      "시제 지도 — 12시제 한눈에 보기 (시제 = 시점 + 관점)",
+      "현재 · 과거 · 미래 시제 + 흔한 실수 & Quick Check Quiz",
+      "조동사 should · could · would + 가정법 1 · 2 · 3",
+      "16:9 와이드 슬라이드 PDF · 수업용 가로 A4 21쪽 별도"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "KEY IDEA",
+        "v": "시제 = 시점 + 관점 — “언제(과거·현재·미래)와 어떻게(단순·진행·완료·완료진행)의 두 축”"
+      },
+      {
+        "k": "12 TENSES",
+        "v": "Simple · Continuous · Perfect · Perfect Continuous × Past · Present · Future"
+      },
+      {
+        "k": "예문",
+        "v": "Mozart wrote over 600 pieces. / Jenny is driving now."
+      },
+      {
+        "k": "SLIDES",
+        "v": "21장 · 16:9 · Classroom Edition 2026"
+      }
+    ],
+    "videoNote": "12시제·가정법 강의 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m15",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–15",
+    "title": "명사구 만들기 샘플 교재",
+    "tagline": "세 가지 틀로 문장을 한 번에 이어 말하는 연습 — 8쪽",
+    "meta": [
+      "8쪽",
+      "A4 PDF",
+      "Theme 2개"
+    ],
+    "desc": "Theme 2개(제주 여행, 정신없는 하루)의 대화문마다 긴 명사구 6개씩을 담고, 단어·핵심 동사 표와 명사구 확장 연습, Level 1→4 숙제로 이어집니다. 짧게 끊어 말하던 문장을 한 번에 이어 말하는 훈련에 쓰는 샘플 교재입니다.",
+    "bullets": [
+      "Theme 1 제주 여행 · Theme 2 정신없는 하루",
+      "대화문마다 긴 명사구 6개 · 단어·핵심 동사 표",
+      "명사구 확장 연습 — 명사 + (주어 + 동사) / (동사 -ing) / (동사 p.p.)",
+      "숙제 Level 1→4 — 한→영 확장 연습"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "틀 1",
+        "v": "명사 + (주어 + 동사) — the pizza that I ate yesterday"
+      },
+      {
+        "k": "틀 2",
+        "v": "명사 + (동사 -ing) — the man standing by the door"
+      },
+      {
+        "k": "틀 3",
+        "v": "명사 + (동사 p.p.) — the letter written yesterday"
+      },
+      {
+        "k": "THEMES",
+        "v": "Theme 1 제주 여행 · Theme 2 정신없는 하루"
+      }
+    ],
+    "videoNote": "명사구 확장 연습 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m16",
+    "cat": "grammar",
+    "catLabel": "문법·시제",
+    "no": "M–16",
+    "title": "Modal + Have + P.P. 스피킹 워크북",
+    "tagline": "5가지 상황 · A/B/C 스타터 50개 · D 질문 15개 + Appendix — 15쪽",
+    "meta": [
+      "15쪽",
+      "A4 PDF",
+      "2026. 12. 21"
+    ],
+    "desc": "지난 일을 되짚어 말하는 Modal + have p.p. 표현을 말하기로 익히는 워크북입니다. 5가지 상황에서 A·B·C 스타터 50개와 D 질문 15개, Appendix로 구성했습니다.",
+    "bullets": [
+      "5가지 상황 — 지난 일을 되짚어 말하기",
+      "A/B/C 스타터 50개 · D 질문 15개",
+      "Appendix 수록",
+      "15쪽 A4 · 본문 10pt / 소제목 12pt / 대제목 15pt"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SITUATIONS",
+        "v": "5가지 상황"
+      },
+      {
+        "k": "STARTERS",
+        "v": "A · B · C 스타터 50개"
+      },
+      {
+        "k": "QUESTIONS",
+        "v": "D 질문 15개"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "정리 수록 · 15쪽"
+      }
+    ],
+    "videoNote": "상황별 모범답변 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m17",
+    "cat": "trend",
+    "catLabel": "시사·트렌드",
+    "no": "M–17",
+    "title": "시사·트렌드 수업교재 27주제",
+    "tagline": "27주제 · 6개 Part · 201쪽 A4 — Warm-up → Dictation → Case Study → Reading → Discussion",
+    "meta": [
+      "201쪽",
+      "A4 PDF",
+      "27주제 · 6 Part"
+    ],
+    "desc": "기존 11주제와 새로 만든 16주제를 6개 Part로 재편한 통합 교재입니다. 모든 Unit이 같은 수업 흐름을 써서 학생이 매번 같은 자리에서 같은 방식으로 말하게 됩니다.",
+    "bullets": [
+      "27주제 · 6개 Part · 201쪽",
+      "Unit 흐름 — Warm-up → Dictation → Case Study → Reading → Vocabulary & Comprehension → Discussion",
+      "기존 11주제 + 신규 16주제",
+      "11주제 통합 교재(75쪽)와 신규 16주제 개별 PDF 16종(148쪽)도 따로 있습니다"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 구성",
+        "v": "6개 Part · 27주제"
+      },
+      {
+        "k": "UNIT 흐름",
+        "v": "Warm-up → Dictation → Case Study → Reading → Discussion"
+      },
+      {
+        "k": "분량",
+        "v": "201쪽 A4"
+      },
+      {
+        "k": "관련 자료",
+        "v": "11주제 통합 교재 75쪽 · 신규 16주제 개별 PDF 16종(148쪽)"
+      }
+    ],
+    "videoNote": "Unit별 받아쓰기·토론 해설 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m18",
+    "cat": "trend",
+    "catLabel": "시사·트렌드",
+    "no": "M–18",
+    "title": "시사·트렌드 수업교재 11주제",
+    "tagline": "Warm-up → Dictation → Case Study → Reading → Discussion — 75쪽 A4",
+    "meta": [
+      "75쪽",
+      "A4 PDF",
+      "Unit 01–11"
+    ],
+    "desc": "11개의 시사·트렌드 주제를 같은 수업 흐름으로 정리한 교재입니다. 모든 Unit이 같은 뼈대를 가져 학생이 매번 같은 자리에서 같은 방식으로 말하게 되는 것이 이 교재의 목적입니다. Appendix I에는 Modal + have p.p. 문법 기준, Appendix II에는 정답·받아쓰기 스크립트·해설(교사용)과 수업 기록표가 들어 있습니다.",
+    "bullets": [
+      "UNIT 01 효돌 AI 돌봄 로봇 · 02 캄보디아 스캠 컴파운드 · 03 쿠팡 개인정보 유출 · 04 새벽배송 · 05 아침 식사 · 06 Z세대와 한국 직장 · 07 현금 없는 사회 · 08 연세대 부정행위 사건 · 09 노쇼 · 10 수능날 · 11 AI 스마트 안경 시험 부정행위",
+      "Appendix I — Grammar Spotlight · Modal Verb + have p.p.",
+      "Appendix II — Answer Key & Scripts(교사용) · 수업 기록표",
+      "표지·목차·북마크 연동 75쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNIT 11",
+        "v": "AI Smart Glasses Exam Scandal — 의혹과 온라인 마녀사냥"
+      },
+      {
+        "k": "UNIT 01",
+        "v": "Hyodol: An AI Companion for a Senior Living Alone — 홀로 사는 노인과 AI 돌봄 로봇"
+      },
+      {
+        "k": "DISCUSSION",
+        "v": "“무엇이 달라졌을까”, “무엇을 했어야 했을까” — Modal + have p.p."
+      },
+      {
+        "k": "CLASS FLOW",
+        "v": "Warm-up → Dictation → Case Study → Reading → Vocabulary & Comprehension → Discussion"
+      }
+    ],
+    "videoNote": "Unit별 받아쓰기·토론 해설 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m19",
+    "cat": "trend",
+    "catLabel": "시사·트렌드",
+    "no": "M–19",
+    "title": "AI Smart Glasses Exam Scandal 영어 대화",
+    "tagline": "27주제 교재의 한국어 대화 3장면을 영어 11턴으로 — PDF 5쪽 + 오디오 129초",
+    "meta": [
+      "5쪽",
+      "MP3 129초",
+      "2026. 12. 23"
+    ],
+    "desc": "27주제 교재 pp.79–81의 수진·민우 한국어 대화 3장면을 영어 11턴으로 옮긴 대화 교재입니다. Key Expressions, Role-Play Checklist와 함께 들을 수 있는 오디오(129.27초, 인트로 없이 첫 대사로 바로 시작)가 있습니다.",
+    "bullets": [
+      "영어 대화 11턴 — 수진·민우 대화 3장면",
+      "Key Expressions · Role-Play Checklist",
+      "오디오 129.27초 — 인트로·씬 안내·아웃트로 없이 첫 대사로 바로 시작",
+      "PDF 5쪽 A4 · 오디오 ZIP"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SCENE",
+        "v": "수진 · 민우 대화 3장면 → 영어 11턴"
+      },
+      {
+        "k": "KEY EXPRESSIONS",
+        "v": "핵심 표현 정리"
+      },
+      {
+        "k": "ROLE-PLAY",
+        "v": "Role-Play Checklist"
+      },
+      {
+        "k": "AUDIO",
+        "v": "MP3 129초 — 첫 대사로 바로 시작"
+      }
+    ],
+    "videoNote": "대화 표현 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m20",
+    "cat": "vocab",
+    "catLabel": "어휘·단어",
+    "no": "M–20",
+    "title": "생활영어 필수단어장 400",
+    "tagline": "동사 100(3단변화) · 명사 100 · 형용사 100 · 부사 100 — 영영 뜻풀이 + 예문 + 실전 100문항 + Appendix",
+    "meta": [
+      "54쪽",
+      "A4 PDF",
+      "2026. 12. 19"
+    ],
+    "desc": "생활영어에 바로 쓰는 필수 단어 400개를 품사별로 100개씩 담았습니다. 동사 100개는 불규칙 61개·규칙 39개의 3단변화를 함께 실었고, 모든 단어에 영영사전식 뜻풀이(EN)와 생활영어 예문(EX)을 달았습니다. 파트마다 100단어 WORD CHECKLIST와 실전 연습문제 25문항(총 100문항)을 넣었고, 정답과 해설은 뒤쪽 Appendix에 분리해 두었습니다.",
+    "bullets": [
+      "Part 01 Essential Verbs 100 — 3단변화(불규칙 61 · 규칙 39) · 실전 25문항",
+      "Part 02 Essential Nouns 100 · Part 03 Essential Adjectives 100 · Part 04 Essential Adverbs 100 — 각 실전 25문항",
+      "단어 카드 — 표제어 · 3단변화 배지 · 핵심 한글 뜻 + EN 영영사전식 뜻풀이 + EX 생활영어 예문",
+      "파트마다 100단어 WORD CHECKLIST · 실전 연습문제 총 100문항 · Appendix 정답 및 해설"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 01 · VERBS 100",
+        "v": "동사 100 — 3단변화(V1–V2–V3) · 실전 25문항"
+      },
+      {
+        "k": "PART 02–04",
+        "v": "명사 100 · 형용사 100 · 부사 100 — 각 실전 25문항"
+      },
+      {
+        "k": "WORD CARD",
+        "v": "표제어 + 3단변화 배지 + 핵심 한글 뜻 / EN 뜻풀이 / EX 생활영어 예문"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "실전 연습문제 정답 및 해설 100문항 · 마치며 (54쪽)"
+      }
+    ],
+    "videoNote": "품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m21",
+    "cat": "vocab",
+    "catLabel": "어휘·단어",
+    "no": "M–21",
+    "title": "중급 필수단어장 400",
+    "tagline": "CEFR B1–B2 · 동사·명사·형용사·부사 각 100 · 영영 뜻풀이 + 예문 + 실전 100문항 — 54쪽",
+    "meta": [
+      "54쪽",
+      "A4 PDF",
+      "400단어"
+    ],
+    "desc": "CEFR B1–B2 수준의 필수 단어 400개를 품사별 100개씩 담았습니다. 생활영어 400과 표제어가 겹치지 않으며, 모든 단어에 영영사전식 뜻풀이와 예문, 핵심 한글 뜻을 달았습니다. 파트마다 WORD CHECKLIST와 실전 연습문제 25문항(총 100문항), Appendix 정답·해설이 들어 있습니다.",
+    "bullets": [
+      "Part 01–04 — 동사 · 명사 · 형용사 · 부사 각 100단어, 총 400",
+      "생활영어 400과 표제어 중복 0",
+      "동사 3단변화 — 불규칙 29개 · 규칙 71개, 발음·혼동 주의 note 31개",
+      "파트별 실전 25문항 × 4 = 100문항 · Appendix 정답 및 해설 · 54쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 01 · VERBS 100",
+        "v": "3단변화 · 실전 25문항"
+      },
+      {
+        "k": "PART 02–04",
+        "v": "명사 100 · 형용사 100 · 부사 100 — 각 실전 25문항"
+      },
+      {
+        "k": "기초와의 관계",
+        "v": "생활영어 필수단어장 400과 표제어 중복 0"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "실전 연습문제 정답 및 해설 100문항 · 마치며 (54쪽)"
+      }
+    ],
+    "videoNote": "품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m22",
+    "cat": "vocab",
+    "catLabel": "어휘·단어",
+    "no": "M–22",
+    "title": "고급 필수단어장 400",
+    "tagline": "CEFR C1–C2 · 동사·명사·형용사·부사 각 100 · 영영 뜻풀이 + 예문 + 실전 연습 — 54쪽",
+    "meta": [
+      "54쪽",
+      "A4 PDF",
+      "400단어"
+    ],
+    "desc": "CEFR C1–C2 수준의 고급 필수 단어 400개를 품사별 100개씩 담았습니다. 생활영어 400·중급 400과 표제어가 겹치지 않으며, 영영사전식 뜻풀이와 예문, 핵심 한글 뜻을 함께 실었습니다. 세 단어장 모두 같은 형식으로 통일해 두었습니다.",
+    "bullets": [
+      "Part 01–04 — 동사 · 명사 · 형용사 · 부사 각 100단어, 총 400",
+      "CEFR C1–C2 · 생활영어 400·중급 400과 표제어 중복 0",
+      "단어 카드 — 영영사전식 뜻풀이 + 예문 + 핵심 한글 뜻",
+      "54쪽 A4 · 머리말 · Preface와 Author Felix Ahn 서명 · 북마크 23개"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 01–04",
+        "v": "동사 100 · 명사 100 · 형용사 100 · 부사 100"
+      },
+      {
+        "k": "LEVEL",
+        "v": "CEFR C1–C2"
+      },
+      {
+        "k": "단어 카드",
+        "v": "영영사전식 뜻풀이 + 예문 + 핵심 한글 뜻"
+      },
+      {
+        "k": "분량",
+        "v": "54쪽 A4 · 머리말 · 서명 · 북마크 23개"
+      }
+    ],
+    "videoNote": "품사별 단어 학습법 영상이 순차 공개됩니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m23",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–23",
+    "title": "Real Street English · Level 1 Beginner",
+    "tagline": "10유닛 · 길거리 표현 60개 · 실제 대화 10편 · 34쪽 A4",
+    "meta": [
+      "34쪽",
+      "10 Units",
+      "표현 60개"
+    ],
+    "desc": "밤늦은 문자·커피·약속 같은 실제 장면에서 쓰는 길거리 표현을 유닛마다 6개씩 담았습니다. 표현마다 영영 뜻풀이·한글 뜻·말하기 예문 2개, 교과서식 문장을 길거리 문장으로 바꾸는 Don’t Say → Say This 3쌍, 13–14턴 대화, Apply It Now 연습, 3줄 미니 롤플레이가 이어집니다.",
+    "bullets": [
+      "10유닛 × 표현 6개 = 60개 — 영영 뜻풀이 · 한글 뜻 · 말하기 예문 2개",
+      "각 유닛 3쪽 — A The Street Expressions / B Real Scene in Action / C Apply It Now!",
+      "DON’T SAY → SAY THIS 3쌍 · 13–14턴 대화 · 3줄 미니 롤플레이 + Twist",
+      "34쪽 A4 · 10유닛 · Level 1 Beginner"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNIT 01",
+        "v": "Late-Night Texts & Quick Plans — 밤늦은 문자, 즉석 약속"
+      },
+      {
+        "k": "표현 6개",
+        "v": "I’m down · Rain check · Count me in · Hit me up · On my way · Running late"
+      },
+      {
+        "k": "SOUND CHECK",
+        "v": "I’m down → “am-DOWN.” Two words, one beat — stress the last word."
+      },
+      {
+        "k": "UNIT 10",
+        "v": "Weekends, Weather & Going Out"
+      }
+    ],
+    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m24",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–24",
+    "title": "Real Street English · Level 2 Intermediate",
+    "tagline": "10유닛 · 길거리 표현 60개 · Street Nuance 20개 · 35쪽 A4",
+    "meta": [
+      "35쪽",
+      "10 Units",
+      "표현 60개"
+    ],
+    "desc": "Level 1과 같은 형식으로, 한 단계 더 넓은 장면에서 쓰는 길거리 표현 60개를 담았습니다. 유닛마다 표현 6개, Don’t Say → Say This 3쌍, 13–14턴 대화와 Street Nuance 뉘앙스 노트 2개, React & Apply 4문항, 3줄 미니 롤플레이, Real-Life Rewrite 3문항으로 끝납니다. A–Z Street Expression Index와 7-Day Street Challenge가 뒤에 붙습니다.",
+    "bullets": [
+      "10유닛 × 표현 6개 = 60개 — EN-EN 뜻풀이 · 한글 뜻 · Vibe 태그 · 말하기 예문 2개",
+      "유닛마다 대화 13–14턴 · Street Nuance 2개 · React & Apply 4문항 · 3줄 미니 롤플레이",
+      "Real-Life Rewrite 3문항 · A–Z Street Expression Index 60개",
+      "35쪽 A4 · 10유닛 · 45개 북마크 · 7-Day Street Challenge"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNIT 01",
+        "v": "Street Expressions 60개 — A–Z Index 수록"
+      },
+      {
+        "k": "STRUCTURE",
+        "v": "A The Street Expressions · B Real Scene in Action · C Apply It Now!"
+      },
+      {
+        "k": "NOTE",
+        "v": "Street Nuance — 왜 이 표현을 쓰는지 짚는 뉘앙스 노트 20개"
+      },
+      {
+        "k": "CHALLENGE",
+        "v": "7-Day Street Challenge — 7일 말하기 미션"
+      }
+    ],
+    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m25",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–25",
+    "title": "Real Street English · Level 3 Advanced",
+    "tagline": "10유닛 · 길거리 표현 60개 · Register 태그 6종 · 38쪽 A4",
+    "meta": [
+      "38쪽",
+      "10 Units",
+      "표현 60개"
+    ],
+    "desc": "길거리 표현을 상황·태도까지 구분해 말하는 Advanced 편입니다. 표현마다 Blunt · Sarcastic · Witty · Street · Savvy · Bold 여섯 가지 Register 태그가 붙고, 대화 뒤 Subtext Decode로 말 속 뜻을 짚습니다. Fire Back 4문항, 3줄 미니 롤플레이, Tone Shift Drill 3문항과 Suggested Lines 70개 모범 답안이 이어집니다.",
+    "bullets": [
+      "10유닛 × 표현 6개 = 60개 — Register 태그 Blunt · Sarcastic · Witty · Street · Savvy · Bold",
+      "각 유닛 3쪽 — A Street Expressions / B Real Scene in Action / C Apply It Now!",
+      "대화 140턴 · Subtext Decode 20개 · Fire Back 40문항 · Tone Shift Drill 30문항",
+      "38쪽 A4 · Quick Index 60개 · Suggested Lines 70개 (p.36–37)"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNIT 01–10",
+        "v": "10유닛 · 표현 60개 · 대화 140턴"
+      },
+      {
+        "k": "SUBTEXT",
+        "v": "Subtext Decode — 말 속 뜻 20개"
+      },
+      {
+        "k": "DRILL",
+        "v": "Fire Back 40문항 · 3줄 미니 롤플레이 10개 · Tone Shift Drill 30문항"
+      },
+      {
+        "k": "INDEX",
+        "v": "Quick Index 60개 (p.35) · Suggested Lines 70개 (p.36–37)"
+      }
+    ],
+    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m26",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–26",
+    "title": "What Would You Do? 길거리 영어 10세트",
+    "tagline": "상황에 어떻게 답할까 — 10세트 · 78쪽 A4",
+    "meta": [
+      "78쪽",
+      "A4 PDF",
+      "10세트"
+    ],
+    "desc": "길거리에서 실제로 마주치는 상황을 10개 세트로 묶고, 그 자리에서 어떻게 말할지 연습하는 회화 교재입니다. 한국어 대사도 실제 한국인이 하는 말투로 다듬었습니다.",
+    "bullets": [
+      "10세트 — 실제로 마주칠 수 있는 상황",
+      "한국어 대사 구어체 다듬기 완료",
+      "상황 → 반응 → 말하기 흐름 연습",
+      "78쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SETS",
+        "v": "10세트 · 상황별 회화"
+      },
+      {
+        "k": "국문",
+        "v": "한국어 대사 구어체 정리"
+      },
+      {
+        "k": "연습",
+        "v": "상황을 읽고 바로 말해 보기"
+      },
+      {
+        "k": "분량",
+        "v": "78쪽 A4"
+      }
+    ],
+    "videoNote": "세트별 대화 시범 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m27",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–27",
+    "title": "Where Has Anthony Gone — Past Modals",
+    "tagline": "22줄 스크립트 + 한국어 대역 · 과거 조동사 4종 · 빈칸 받아쓰기 36 · 영작 10 — 15쪽",
+    "meta": [
+      "15쪽",
+      "A4 PDF",
+      "2026. 12. 20"
+    ],
+    "desc": "앤서니가 사라진 이야기를 22줄 스크립트와 한국어 대역으로 따라가며 과거 조동사 4종을 익히는 교재입니다. 빈칸 받아쓰기 36문항, 영작 10문항과 Appendix가 들어 있습니다.",
+    "bullets": [
+      "22줄 스크립트 + 한국어 대역",
+      "과거 조동사 4종 정리",
+      "빈칸 받아쓰기 36문항 · 영작 10문항",
+      "Appendix 수록 · 15쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "SCRIPT",
+        "v": "22줄 스크립트 + 한국어 대역"
+      },
+      {
+        "k": "GRAMMAR",
+        "v": "과거 조동사 4종"
+      },
+      {
+        "k": "PRACTICE",
+        "v": "빈칸 받아쓰기 36 · 영작 10"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "정리 수록 · 15쪽"
+      }
+    ],
+    "videoNote": "스크립트 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m28",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–28",
+    "title": "패러프레이징 교재",
+    "tagline": "Part I 가이드 5쪽 · 4유형 40문항 · Appendix 모범답안 80개 — 42쪽 A4",
+    "meta": [
+      "42쪽",
+      "A4 PDF",
+      "40문항"
+    ],
+    "desc": "같은 뜻을 다른 문장으로 바꿔 말하는 힘을 기르는 교재입니다. Part I 5쪽 가이드 뒤에 4유형 40문항, Appendix에 모범답안 80개를 실었습니다. 토익스피킹·숙제 표기를 걷어낸 통합판입니다.",
+    "bullets": [
+      "Part I — 패러프레이징 가이드 5쪽",
+      "4유형 40문항",
+      "Appendix — 모범답안 80개",
+      "42쪽 A4 · 통합판"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART I",
+        "v": "가이드 5쪽"
+      },
+      {
+        "k": "PART II",
+        "v": "4유형 40문항"
+      },
+      {
+        "k": "APPENDIX",
+        "v": "모범답안 80개"
+      },
+      {
+        "k": "분량",
+        "v": "42쪽 A4"
+      }
+    ],
+    "videoNote": "유형별 모범답안 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m29",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–29",
+    "title": "General English Speaking 16주제",
+    "tagline": "IELTS 티를 걷어낸 회화 개편판 · 16주제 — 54쪽 A4",
+    "meta": [
+      "54쪽",
+      "A4 PDF",
+      "16주제"
+    ],
+    "desc": "IELTS Speaking Part 1·2 16주제 교재를 시험 준비가 아닌 일반 회화용으로 다시 만든 개편판입니다. 16주제를 회화 수업에 바로 쓸 수 있는 질문과 말하기 주제로 정리했습니다.",
+    "bullets": [
+      "16주제 — 일반 회화용",
+      "IELTS 시험 티를 걷어낸 개편판",
+      "주제별 질문과 말하기 주제",
+      "54쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "UNITS",
+        "v": "16주제"
+      },
+      {
+        "k": "개편",
+        "v": "IELTS 티를 걷어내고 회화용으로 정리"
+      },
+      {
+        "k": "활용",
+        "v": "주제별 질문으로 말하기 연습"
+      },
+      {
+        "k": "분량",
+        "v": "54쪽 A4"
+      }
+    ],
+    "videoNote": "주제별 모범답안 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m30",
+    "cat": "speaking",
+    "catLabel": "회화·스피킹",
+    "no": "M–30",
+    "title": "OPIc 3종 — 레벨별 전략 · 롤플레이 · 실전 모의고사 5회분",
+    "tagline": "전략·공부법 41쪽 · 롤플레이 공략법 79쪽 · 실전 모의고사 문제집 47쪽 + 해설집 89쪽",
+    "meta": [
+      "전략 41쪽",
+      "롤플레이 79쪽",
+      "모의고사 5회분"
+    ],
+    "desc": "OPIc을 준비하는 세 권입니다. 레벨별 전략·공부법 41쪽, 롤플레이 공략법 79쪽, 실전 모의고사 5회분(문제집 47쪽 + 해설집 89쪽)으로 구성됩니다. 세 권 모두 본문 10pt · 소제목 12pt · 대제목 15pt로 맞췄습니다.",
+    "bullets": [
+      "레벨별 전략 · 공부법 — 41쪽",
+      "롤플레이 공략법 — 79쪽",
+      "실전 모의고사 5회분 — 문제집 47쪽 + 해설집 89쪽",
+      "세 권 모두 10/12/15pt 재조판"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "STRATEGY",
+        "v": "레벨별 전략 · 공부법 41쪽"
+      },
+      {
+        "k": "ROLE-PLAY",
+        "v": "롤플레이 공략법 79쪽"
+      },
+      {
+        "k": "MOCK TEST",
+        "v": "실전 모의고사 5회분 — 문제집 47쪽 + 해설집 89쪽"
+      },
+      {
+        "k": "판형",
+        "v": "A4 · 10/12/15pt"
+      }
+    ],
+    "videoNote": "OPIc 유형별 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m31",
+    "cat": "books",
+    "catLabel": "단행본",
+    "no": "M–31",
+    "title": "World Raw English — A4 에디션",
+    "tagline": "브리즈번 01–15 · 도하 16–30 · 30유닛 · Quick Index 150개 — 105쪽 A4",
+    "meta": [
+      "105쪽",
+      "A4 PDF",
+      "2026. 12. 22"
+    ],
+    "desc": "호주 브리즈번 유학 시절과 카타르 도하에서의 6년을 30유닛에 담은 원고입니다. 브리즈번 01–15, 도하 16–30으로 나뉘며 Quick Index 150개와 지역별 Glossary가 들어 있습니다.",
+    "bullets": [
+      "30유닛 — 브리즈번 01–15 · 도하 16–30",
+      "Quick Index 150개",
+      "지역별 Glossary",
+      "105쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "PART 1",
+        "v": "Brisbane 01–15"
+      },
+      {
+        "k": "PART 2",
+        "v": "Doha 16–30"
+      },
+      {
+        "k": "INDEX",
+        "v": "Quick Index 150개 · 지역별 Glossary"
+      },
+      {
+        "k": "분량",
+        "v": "105쪽 A4"
+      }
+    ],
+    "videoNote": "유닛별 표현 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m32",
+    "cat": "books",
+    "catLabel": "단행본",
+    "no": "M–32",
+    "title": "World Raw English — Book Edition",
+    "tagline": "신국판 152×225mm · 30장 × 표현 10개 = 300개 · Dialogue Notes · 판권지 — 170쪽",
+    "meta": [
+      "170쪽",
+      "신국판",
+      "표현 300개"
+    ],
+    "desc": "A4 에디션을 단행본 판형으로 다시 만든 Book Edition입니다. 신국판 152×225mm, 30장 × 표현 10개 = 300개, Dialogue Notes와 판권지까지 갖췄습니다.",
+    "bullets": [
+      "신국판 152×225mm — 170쪽",
+      "30장 × 표현 10개 = 300개",
+      "Dialogue Notes",
+      "판권지 수록"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "판형",
+        "v": "신국판 152×225mm · 170쪽"
+      },
+      {
+        "k": "구성",
+        "v": "30장 × 표현 10개 = 300개"
+      },
+      {
+        "k": "NOTES",
+        "v": "Dialogue Notes"
+      },
+      {
+        "k": "부록",
+        "v": "판권지"
+      }
+    ],
+    "videoNote": "유닛별 표현 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  },
+  {
+    "id": "m33",
+    "cat": "books",
+    "catLabel": "단행본",
+    "no": "M–33",
+    "title": "Classic Slang & Idioms 2026",
+    "tagline": "표현 188개 · 2026 대체 표현 10 · USE WITH CARE 9 · 시나리오 22편 — 신국판 107쪽",
+    "meta": [
+      "107쪽",
+      "신국판",
+      "표현 188개"
+    ],
+    "desc": "2026년 기준으로 다시 고른 클래식 슬랭과 이디엄 188개(LIVE 134 · CLASSIC 45 · VINTAGE 9)를 담은 단행본입니다. 2026 대체 표현 10개, USE WITH CARE 9개, 시나리오 22편, 6쪽 2단 사전, 저자 노트와 판권지가 들어 있습니다.",
+    "bullets": [
+      "표현 188개 — LIVE 134 · CLASSIC 45 · VINTAGE 9",
+      "2026 대체 표현 10개 · USE WITH CARE 9개",
+      "시나리오 22편 · 6쪽 2단 사전",
+      "저자 노트 · 판권지 · 신국판 152×225mm 107쪽"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "EXPRESSIONS",
+        "v": "188개 — LIVE 134 · CLASSIC 45 · VINTAGE 9"
+      },
+      {
+        "k": "2026",
+        "v": "2026 대체 표현 10개 · USE WITH CARE 9개"
+      },
+      {
+        "k": "SCENES",
+        "v": "시나리오 22편"
+      },
+      {
+        "k": "DICTIONARY",
+        "v": "6쪽 2단 사전 · 저자 노트 · 판권지 (107쪽)"
+      }
+    ],
+    "videoNote": "표현별 해설 영상이 준비 중입니다.",
+    "videoStatus": "준비 중"
+  }
+];
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -1673,7 +2786,7 @@ a { color: inherit; }
   }
 
   /* ---------------- 자료 요청 → 질문 폼 자동 채움 ---------------- */
-  var CAT_TO_FIELD = { toeic: '토익스피킹', ielts: 'IELTS', grammar: '문법·시제', trend: '시사·트렌드', vocab: '어휘·단어' };
+  var CAT_TO_FIELD = { toeic: '토익스피킹', ielts: 'IELTS', grammar: '문법·시제', trend: '시사·트렌드', vocab: '어휘·단어', speaking: '회화·비즈니스', books: '기타' };
   var reqBtn = doc.getElementById('mat-req-btn');
   var askBtn = doc.getElementById('ask-btn');
 
