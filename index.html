@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B365D">
+<meta name="description" content="Felix English — 토익스피킹 · IELTS · 문법·시제 · 시사 트렌드. 레벨과 목표, 하루의 리듬에 맞춰 설계하는 100% 개인 맞춤 영어 수업.">
+<title>Felix English 공식 홈페이지</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Felix English">
+<style>
+/* ==========================================================================
+   FELIX ENGLISH — LOOK
+   What this page could be off the phone:
+   1. A split-flap airline departure board — charcoal steel, amber letters
+      (his seven years inside an airline's head office).
+   2. A green chalkboard grammar room — slate green and chalk white.
+   3. A small printed prospectus for a private language studio — thick warm
+      ivory stock, deep navy ink (#1B365D), slate-blue secondary ink (#3B6E9C),
+      one coral accent (#B24A2E) and a touch of amber.
+   Chosen: the prospectus. It is the paper his students already hold: every
+   Felix English handout carries this navy, slate and coral. The site simply
+   walks in wearing the brand's own paper.
+   Ground: warm ivory #F6F1E7 (dark mode: midnight navy #0B1726, paper #12253C).
+   How things sit: a full-bleed navy cover as the hero; numbered chapters
+   (01–04) separated by hairline rules that open into two-column editorial
+   spreads on wide screens and one steady column on phones; the material
+   library is laid out as a catalogue of numbered index cards; the footer is
+   the navy back cover. No photographs and no faces — type, rules and layout
+   carry the page.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --ground: #F6F1E7;
+  --band: #EFE8DA;
+  --paper: #FFFCF6;
+  --paper-2: #F0E9DB;
+  --ink: #1B365D;
+  --on-ink: #FFFCF6;
+  --text: #1C2B40;
+  --quiet: #566980;
+  --faint: #5C6B7D;
+  --slate: #35648F;
+  --coral: #A8442A;
+  --amber: #8E6214;
+  --green: #2F6B4E;
+  --rule: rgba(27, 54, 93, .15);
+  --rule-strong: rgba(27, 54, 93, .32);
+  --focus: #2A67A8;
+  --head-bg: rgba(246, 241, 231, .97);
+  --hero-1: #1B365D;
+  --hero-2: #112642;
+  --hero-text: #F8F3E9;
+  --hero-quiet: rgba(248, 243, 233, .76);
+  --hero-accent: #E8916F;
+  --c-toeic: #A8442A;
+  --c-ielts: #35648F;
+  --c-grammar: #96670F;
+  --c-trend: #2F6B4E;
+  --c-vocab: #6D4C7D;
+  --shadow-sheet: 0 24px 60px rgba(6, 16, 32, .38);
+  --display: "Bodoni Moda", "Hahmlet", Georgia, "Times New Roman", serif;
+  --serif: "Hahmlet", Georgia, "Times New Roman", serif;
+  --sans: "Pretendard", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0B1726;
+    --band: #0E2034;
+    --paper: #12253C;
+    --paper-2: #1A314D;
+    --ink: #F4EFE5;
+    --on-ink: #0B1726;
+    --text: #DDE6F0;
+    --quiet: #A3B5C8;
+    --faint: #8A9CB0;
+    --slate: #8FB6D9;
+    --coral: #E89478;
+    --amber: #DDB069;
+    --green: #7FB79A;
+    --rule: rgba(226, 238, 250, .13);
+    --rule-strong: rgba(226, 238, 250, .28);
+    --focus: #9CC4E8;
+    --head-bg: rgba(11, 23, 38, .95);
+    --hero-1: #16314F;
+    --hero-2: #0A192C;
+    --hero-text: #F6F1E7;
+    --hero-quiet: rgba(246, 241, 231, .74);
+    --hero-accent: #E89478;
+    --c-toeic: #E89478;
+    --c-ielts: #8FB6D9;
+    --c-grammar: #DDB069;
+    --c-trend: #7FB79A;
+    --c-vocab: #C7A0D6;
+    --shadow-sheet: 0 24px 60px rgba(0, 0, 0, .55);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body.modal-open { overflow: hidden; }
+[hidden] { display: none !important; }
+img, svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hero :focus-visible, .site-foot :focus-visible { outline-color: #F3C9B8; }
+
+.wrap { width: calc(100% - 32px); max-width: 1120px; margin-inline: auto; }
+@media (min-width: 720px) { .wrap { width: calc(100% - 56px); } }
+#main > section[id], #main > * [id] { scroll-margin-top: 76px; }
+
+.skip {
+  position: absolute; left: 12px; top: -100px; z-index: 100;
+  background: var(--ink); color: var(--on-ink);
+  padding: 12px 16px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  transition: top 140ms ease-out;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 21px; border-radius: 999px;
+  font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.1;
+  text-decoration: none; white-space: nowrap;
+  transition: transform 120ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out, opacity 160ms ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-paper { background: var(--hero-text); color: #1B365D; }
+.btn-ghost { background: transparent; color: var(--hero-text); box-shadow: inset 0 0 0 1px rgba(248, 243, 233, .46); }
+.btn-ink { background: var(--ink); color: var(--on-ink); }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.btn-kakao { background: #FEE500; color: #191600; box-shadow: inset 0 0 0 1px rgba(27, 54, 93, .16); }
+.btn-kakao:hover { background: #F3D900; }
+.inlink { color: var(--slate); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.site-head {
+  position: sticky; top: 0; z-index: 40;
+  padding-top: env(safe-area-inset-top);
+  background: var(--head-bg);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  backdrop-filter: saturate(1.2) blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.head-inner { display: flex; align-items: center; gap: 12px; min-height: 58px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: var(--ink); flex: none; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  background: var(--ink); color: var(--on-ink);
+  display: grid; place-items: center; padding-bottom: 2px;
+  font-family: var(--display); font-style: italic; font-weight: 600; font-size: 20px; line-height: 1;
+}
+.brand-word { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
+.site-nav {
+  margin-left: auto; min-width: 0;
+  display: flex; align-items: center; gap: clamp(2px, 1.6vw, 16px);
+  overflow-x: auto; scrollbar-width: none;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet); text-decoration: none; white-space: nowrap;
+  transition: color 140ms ease-out;
+}
+.site-nav a:hover { color: var(--ink); }
+.head-cta { display: none; }
+@media (min-width: 820px) {
+  .head-cta {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px;
+    border-radius: 999px; background: var(--ink); color: var(--on-ink);
+    font-size: 13.5px; font-weight: 700; text-decoration: none; white-space: nowrap; flex: none;
+    transition: transform 120ms ease-out;
+  }
+  .head-cta:active { transform: scale(.97); }
+}
+
+/* ---------- Hero (the cover) ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(155deg, var(--hero-1) 0%, var(--hero-2) 100%);
+  color: var(--hero-text);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 100% 72px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 88%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), transparent 88%);
+}
+.hero-inner {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px;
+  padding-block: clamp(42px, 7.4vw, 92px) clamp(34px, 5.6vw, 62px);
+}
+@media (min-width: 960px) {
+  .hero-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 56px; }
+}
+.hero-copy { min-width: 0; }
+.hero-brand {
+  margin: 0;
+  font-family: var(--display); font-weight: 500; letter-spacing: -.025em;
+  font-size: clamp(54px, 13vw, 104px); line-height: .94;
+  text-wrap: balance;
+}
+.hero-brand em { font-style: italic; font-weight: 400; }
+.hero-sub {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0 0;
+  font-family: var(--display); font-size: 12.5px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--hero-quiet);
+}
+.hero-sub::before { content: ""; width: 30px; height: 1px; background: currentColor; opacity: .7; flex: none; }
+.hero-slogan {
+  margin: 24px 0 0; max-width: 16em;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(27px, 5.2vw, 46px); line-height: 1.38; letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.hero-lead {
+  margin: 18px 0 0; max-width: 34em;
+  font-size: clamp(15px, 1.5vw, 16.5px); line-height: 1.78; color: var(--hero-quiet);
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.hero-cta .btn-kakao { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; }
+@media (max-width: 460px) {
+  .hero-cta .btn { flex: 1 1 100%; }
+}
+.hero-facts {
+  display: flex; flex-wrap: wrap; list-style: none; margin: 26px 0 0; padding: 0;
+  font-size: 13.5px; font-weight: 500; color: var(--hero-quiet);
+}
+.hero-facts li { display: inline-flex; align-items: center; }
+.hero-facts li + li::before { content: "·"; margin: 0 9px; opacity: .55; }
+@media (max-width: 600px) {
+  .hero-facts { column-gap: 14px; row-gap: 4px; }
+  .hero-facts li + li::before { content: none; }
+}
+
+@media (max-width: 480px) {
+  .brand-word { font-size: 16px; }
+  .site-nav a { padding: 0 5px; }
+  .site-nav a[href="#about"] { display: none; }
+}
+
+.hero-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.wave { position: relative; display: flex; align-items: center; gap: 4px; height: clamp(74px, 15vw, 132px); }
+.wave::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(248, 243, 233, .16); }
+.wave i {
+  flex: 1 1 0; min-width: 2px; border-radius: 99px; background: rgba(248, 243, 233, .32);
+  transform-origin: center; animation: wave 3.8s ease-in-out infinite;
+}
+.wave i.hot { background: var(--hero-accent); }
+@keyframes wave { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1); } }
+
+.hero-toc { border-top: 1px solid rgba(248, 243, 233, .22); padding-top: 13px; }
+.toc-title { margin: 0 0 4px; font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .14em; color: var(--hero-quiet); }
+.hero-toc a {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: baseline; gap: 10px;
+  min-height: 44px; padding: 9px 0; text-decoration: none; color: var(--hero-text);
+  border-bottom: 1px solid rgba(248, 243, 233, .12);
+}
+.hero-toc a:last-child { border-bottom: 0; padding-bottom: 0; }
+.toc-num { font-family: var(--display); font-style: italic; font-size: 15px; color: var(--hero-accent); }
+.toc-label { font-size: 14.5px; font-weight: 600; }
+.toc-en { font-family: var(--display); font-style: italic; font-size: 12.5px; color: var(--hero-quiet); }
+
+/* ---------- Chapters ---------- */
+.chapter { padding-block: clamp(54px, 8.4vw, 104px); }
+.chapter.alt { background: var(--band); border-block: 1px solid var(--rule); }
+.chapter-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: start;
+  padding-bottom: 20px; margin-bottom: clamp(26px, 4vw, 40px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.chapter-no {
+  margin: 0; font-family: var(--display); font-style: italic; font-weight: 500;
+  font-size: clamp(38px, 6vw, 62px); line-height: .92; color: var(--coral);
+}
+.chapter-title {
+  margin: 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(25px, 3.8vw, 38px); line-height: 1.22; letter-spacing: -.01em;
+  color: var(--ink); text-wrap: balance;
+}
+.chapter-title .en {
+  display: block; margin-top: 5px;
+  font-family: var(--display); font-style: italic; font-weight: 400;
+  font-size: .45em; letter-spacing: .01em; color: var(--slate);
+}
+.chapter-desc {
+  grid-column: 2; margin: 6px 0 0; max-width: 62ch;
+  font-size: 15.5px; line-height: 1.75; color: var(--quiet);
+}
+@media (max-width: 560px) {
+  .chapter-head { gap: 4px 12px; }
+  .chapter-desc { grid-column: 1 / -1; }
+}
+
+/* ---------- 01 About ---------- */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 4vw, 48px); }
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+}
+.id-card {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 18px;
+  padding: clamp(22px, 3vw, 30px);
+}
+@media (min-width: 900px) { .id-card { position: sticky; top: 84px; } }
+.id-role { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; color: var(--coral); }
+.id-name {
+  margin: 8px 0 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(32px, 5vw, 42px); line-height: 1.1; color: var(--ink);
+}
+.id-name .latin { margin-left: 6px; font-family: var(--display); font-style: italic; font-weight: 500; font-size: .62em; color: var(--slate); }
+.id-quote {
+  margin: 18px 0 20px; padding-top: 18px; border-top: 1px solid var(--rule);
+  font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.62; color: var(--ink);
+}
+.id-facts { margin: 0; display: grid; gap: 12px; }
+.id-facts div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+.id-facts dt { font-size: 12.5px; font-weight: 700; color: var(--quiet); padding-top: 2px; }
+.id-facts dd { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--text); }
+
+.about-main { min-width: 0; }
+.about-lead {
+  margin: 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(22px, 3.2vw, 31px); line-height: 1.42; letter-spacing: -.01em;
+  color: var(--ink); text-wrap: balance;
+}
+.about-lead em { font-style: normal; color: var(--coral); }
+.about-p { margin: 16px 0 0; font-size: 15.5px; line-height: 1.82; color: var(--text); }
+.format-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+@media (max-width: 540px) { .format-grid { grid-template-columns: minmax(0, 1fr); } }
+.format-cell { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 15px 16px; min-width: 0; }
+.format-cell h3 { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--coral); }
+.format-cell p { margin: 5px 0 0; font-size: 14.5px; line-height: 1.58; color: var(--text); }
+.rec { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.rec h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); }
+.rec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rec li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.55; }
+.rec li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--slate); }
+.rec .note { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+
+/* ---------- 02 Four pillars ---------- */
+.pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 800px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pillar {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden;
+}
+.pillar-head {
+  appearance: none; border: 0; background: transparent; cursor: pointer; text-align: left;
+  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px;
+  align-items: start; padding: clamp(18px, 2.4vw, 24px);
+  transition: background-color 160ms ease-out, transform 120ms ease-out;
+}
+.pillar-head:hover { background: var(--paper-2); }
+.pillar-head:active { transform: scale(.995); }
+.pillar-no { grid-column: 1; grid-row: 1; font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(30px, 3.8vw, 38px); line-height: 1; color: var(--coral); }
+.pillar-main { display: contents; }
+.pillar-title { grid-column: 2; grid-row: 1; }
+.pillar-title { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(18.5px, 2.3vw, 22px); line-height: 1.36; color: var(--ink); }
+.pillar-sum { display: block; grid-column: 1 / -1; grid-row: 2; margin-top: 7px; font-size: 14.5px; line-height: 1.66; color: var(--quiet); }
+.pillar-toggle {
+  grid-column: 3; grid-row: 1; align-self: start;
+  display: inline-flex; align-items: center; gap: 5px; padding-top: 5px;
+  font-size: 12px; font-weight: 700; color: var(--coral); white-space: nowrap;
+}
+.pillar-toggle svg { width: 16px; height: 16px; transition: transform 180ms ease-out; }
+.pillar-head[aria-expanded="true"] .pillar-toggle svg { transform: rotate(45deg); }
+@media (max-width: 600px) {
+  .pillar-head { grid-template-columns: auto minmax(0, 1fr) 24px; gap: 10px; }
+  .pillar-toggle-text { display: none; }
+  .pillar-toggle { padding-top: 3px; }
+  .pillar-no { font-size: 27px; }
+}
+.pillar-body { padding: 0 clamp(18px, 2.4vw, 24px) clamp(20px, 2.4vw, 24px); }
+.pillar-body > p {
+  margin: 0; padding-top: 14px; border-top: 1px solid var(--rule);
+  font-size: 14.5px; line-height: 1.78; color: var(--text);
+}
+.pillar-body > p + p { margin-top: 10px; padding-top: 0; border-top: 0; }
+.frames { display: grid; gap: 8px; margin-top: 14px; }
+.frame {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1px 10px;
+  background: var(--paper-2); border-radius: 12px; padding: 11px 14px;
+}
+.frame-n { grid-row: span 2; font-family: var(--display); font-style: italic; font-size: 14px; color: var(--slate); padding-top: 1px; }
+.frame-f { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.frame-ex { font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+.frame-ex b { font-weight: 700; color: var(--coral); }
+.compare { display: grid; gap: 8px; margin-top: 14px; }
+@media (min-width: 560px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.compare-item { background: var(--paper-2); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.compare-tag { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--slate); }
+.compare-ex { margin: 4px 0 0; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.compare-note { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+.dict { margin-top: 14px; background: var(--paper-2); border-radius: 12px; padding: 13px 15px; }
+.dict-word { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
+.dict-def { margin: 4px 0 0; font-family: var(--display); font-style: italic; font-size: 15px; line-height: 1.5; color: var(--slate); }
+.dict-say { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.65; color: var(--text); }
+.reasons { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+.reasons li { display: flex; gap: 8px; font-size: 14px; line-height: 1.62; color: var(--text); }
+.reasons .n { flex: none; width: 18px; font-family: var(--display); font-style: italic; color: var(--coral); }
+.pillar-tip { margin-top: 12px; font-size: 13px; line-height: 1.62; color: var(--quiet); }
+
+/* ---------- 03 Materials ---------- */
+.mat-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 18px; }
+.filter-tabs {
+  display: flex; gap: 6px; min-width: 0; max-width: 100%;
+  overflow-x: auto; padding: 2px; margin: -2px; scrollbar-width: none;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+@media (max-width: 620px) {
+  .filter-tabs { flex-wrap: wrap; overflow: visible; }
+  .mat-controls { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+.filter-tab {
+  appearance: none; border: 0; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px;
+  border-radius: 999px; background: var(--paper); color: var(--quiet);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+.filter-tab:active { transform: scale(.97); }
+.filter-tab[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+.tab-n { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 13px; opacity: .72; }
+.mat-count { margin: 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
+
+.mat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) { .mat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.mat-card {
+  appearance: none; cursor: pointer; text-align: left; width: 100%; min-width: 0; height: 100%;
+  display: flex; flex-direction: column; gap: 11px;
+  background: var(--paper); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 16px; padding: 19px 19px 16px;
+  transition: transform 160ms ease-out, border-color 160ms ease-out;
+}
+.mat-card:hover { transform: translateY(-2px); border-color: var(--rule-strong); }
+.mat-card:active { transform: scale(.985); }
+.mat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mat-cat { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--quiet); }
+.cat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.cat-toeic { background: var(--c-toeic); }
+.cat-ielts { background: var(--c-ielts); }
+.cat-grammar { background: var(--c-grammar); }
+.cat-trend { background: var(--c-trend); }
+.cat-vocab { background: var(--c-vocab); }
+.mat-no { font-family: var(--display); font-style: italic; font-size: 14px; color: var(--faint); }
+.mat-title { display: block; font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.36; color: var(--ink); text-wrap: balance; }
+.mat-line { display: block; flex: 1 1 auto; font-size: 14px; line-height: 1.65; color: var(--quiet); }
+.mat-meta { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 12.5px; color: var(--quiet); }
+.mat-meta span { display: inline-flex; align-items: center; }
+.mat-meta span + span::before { content: "·"; margin: 0 7px; color: var(--faint); }
+.mat-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--coral); }
+.mat-more svg { width: 16px; height: 16px; }
+.mat-note { margin: 18px 0 0; font-size: 13px; line-height: 1.68; color: var(--quiet); }
+
+/* ---------- Material modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(8, 18, 32, .58);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+@media (min-width: 720px) { .modal { align-items: center; padding: 24px; } }
+.modal-sheet {
+  width: 100%; max-width: 660px; max-height: min(88svh, 880px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); color: var(--text);
+  border-radius: 22px 22px 0 0;
+  padding: 20px clamp(18px, 4vw, 30px) calc(24px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-sheet);
+  animation: sheet-up 220ms cubic-bezier(.2, .7, .2, 1);
+}
+@media (min-width: 720px) {
+  .modal-sheet { border-radius: 22px; padding-bottom: 28px; animation: sheet-in 200ms cubic-bezier(.2, .7, .2, 1); }
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+@keyframes sheet-in { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal-cat { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.modal-cat .sep { color: var(--faint); }
+.modal-close {
+  appearance: none; border: 0; cursor: pointer;
+  width: 44px; height: 44px; margin: -8px -8px -8px 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--paper-2); color: var(--ink);
+  transition: transform 120ms ease-out;
+}
+.modal-close:active { transform: scale(.94); }
+.modal-close svg { width: 20px; height: 20px; }
+.modal-title { margin: 8px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(23px, 3.4vw, 29px); line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.modal-meta li { font-size: 12.5px; font-weight: 600; color: var(--quiet); background: var(--paper-2); border-radius: 999px; padding: 5px 11px; }
+.modal-desc { margin: 16px 0 0; font-size: 15px; line-height: 1.78; color: var(--text); }
+.modal h3 { margin: 22px 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--coral); }
+.modal-bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.modal-bullets li { position: relative; padding-left: 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+.modal-bullets li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+.preview { margin: 0; background: var(--paper-2); border-radius: 12px; padding: 4px 15px; }
+.pv-row { display: grid; grid-template-columns: minmax(88px, 126px) minmax(0, 1fr); gap: 3px 14px; padding: 11px 0; }
+.pv-row + .pv-row { border-top: 1px solid var(--rule); }
+.pv-k { font-family: var(--display); font-style: italic; font-size: 13px; line-height: 1.45; color: var(--slate); }
+.pv-v { font-size: 14px; line-height: 1.62; color: var(--text); }
+@media (max-width: 480px) { .pv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0; } }
+.mat-actions { display: grid; gap: 8px; margin-top: 20px; }
+.act-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+  background: var(--paper-2); border-radius: 14px; padding: 13px 15px;
+}
+.act-copy { min-width: 0; flex: 1 1 190px; }
+.act-t { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.act-s { margin: 3px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+.act-status { flex: none; font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); border-radius: 999px; padding: 7px 12px; }
+.act-row .btn { min-height: 44px; padding: 0 17px; font-size: 14px; }
+.act-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; min-width: 0; }
+.act-btns .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; }
+.modal-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+
+/* ---------- 04 Q&A & Reviews ---------- */
+.qa-contact {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  margin: 0 0 26px; padding: 16px 18px;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 16px;
+}
+.qa-contact-copy { min-width: 0; flex: 1 1 260px; }
+.qa-contact-t { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
+.qa-contact-s { margin: 4px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+.qa-contact .btn { flex: none; white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; }
+@media (max-width: 560px) {
+  .qa-contact .btn { flex: 1 1 100%; }
+}
+.qa-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+@media (min-width: 920px) { .qa-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 46px; } }
+.qa-col { min-width: 0; }
+.sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.sub-head h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.5vw, 24px); color: var(--ink); }
+.sub-head .en { font-family: var(--display); font-style: italic; font-size: 13px; color: var(--slate); white-space: nowrap; }
+.reviews { display: grid; gap: 12px; }
+.review { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 17px 18px 15px; min-width: 0; }
+.review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stars { display: inline-flex; gap: 2px; color: var(--coral); }
+.stars svg { width: 15px; height: 15px; }
+.stars svg.off { opacity: .28; }
+.review-field { font-size: 12px; font-weight: 700; color: var(--slate); background: var(--paper-2); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.review-text { margin: 10px 0 0; font-size: 15px; line-height: 1.72; color: var(--text); }
+.review-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.review-by { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
+.review-foot .review-by { margin: 0; }
+.badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--paper-2); font-size: 11px; font-weight: 700; color: var(--coral); }
+.post-del {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px;
+  font-size: 12.5px; font-weight: 600; color: var(--quiet); flex: none;
+}
+.post-del:active { transform: scale(.96); }
+.post-del svg { width: 14px; height: 14px; }
+.reviews-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+
+.faq { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
+.faq + .faq { margin-top: 8px; }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 12px 15px;
+  font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq-q { font-family: var(--display); font-style: italic; color: var(--coral); margin-right: 4px; }
+.faq summary > svg { width: 18px; height: 18px; flex: none; color: var(--coral); transition: transform 180ms ease-out; }
+.faq[open] summary > svg { transform: rotate(45deg); }
+.faq-a { padding: 0 15px 15px; font-size: 14px; line-height: 1.78; color: var(--text); }
+.faq-a p { margin: 0; }
+.faq-a p + p { margin-top: 8px; }
+
+.form-card {
+  margin-top: 28px; background: var(--paper); border: 1px solid var(--rule); border-radius: 20px;
+  padding: clamp(18px, 3vw, 30px);
+}
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-2); }
+.seg-btn {
+  appearance: none; border: 0; cursor: pointer; border-radius: 999px; min-height: 44px; padding: 0 16px;
+  background: transparent; color: var(--quiet); font-size: 13.5px; font-weight: 700;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+.seg-btn:active { transform: scale(.97); }
+.seg-btn[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+@media (min-width: 620px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-label { font-size: 13px; font-weight: 700; color: var(--quiet); }
+.field-label em { font-style: normal; font-weight: 500; color: var(--faint); margin-left: 4px; }
+.field input, .field select, .field textarea {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px;
+  border: 0; border-radius: 12px; background: var(--paper-2); color: var(--text);
+  font-size: 15px; line-height: 1.5; padding: 12px 14px;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 160ms ease-out;
+}
+.field textarea { min-height: 122px; resize: vertical; display: block; }
+.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--slate); }
+.select-wrap { position: relative; }
+.select-wrap svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--quiet); pointer-events: none; }
+.rating-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 14px; }
+.stars-input { display: inline-flex; gap: 0; margin-left: -10px; }
+.stars-input input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.stars-input label {
+  width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  color: var(--faint); opacity: .5; border-radius: 50%;
+  transition: transform 120ms ease-out, color 140ms ease-out, opacity 140ms ease-out;
+}
+.stars-input label svg { width: 24px; height: 24px; }
+.stars-input label.on { color: var(--coral); opacity: 1; }
+.stars-input label:active { transform: scale(.9); }
+.stars-input input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+.form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.counter { font-size: 12.5px; color: var(--faint); }
+.form-msg { margin: 10px 0 0; min-height: 1.4em; font-size: 13.5px; font-weight: 600; color: var(--green); }
+.form-msg.err { color: var(--coral); }
+.form-note { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.68; color: var(--quiet); }
+.form-app { margin: 14px 0 0; }
+.form-app .btn { white-space: normal; text-align: center; line-height: 1.35; padding-block: 8px; }
+.user-questions { margin-top: 22px; }
+.user-questions h4 { margin: 0 0 10px; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); }
+.q-empty { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+.q-list { display: grid; gap: 10px; }
+.q-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 15px 16px 12px; min-width: 0; }
+.q-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.q-mark { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--coral); }
+.q-text { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+
+/* ---------- Footer (back cover) ---------- */
+.site-foot {
+  background: linear-gradient(160deg, var(--hero-1) 0%, var(--hero-2) 100%);
+  color: var(--hero-text);
+  padding-block: clamp(40px, 6vw, 68px) calc(clamp(26px, 4vw, 36px) + env(safe-area-inset-bottom));
+}
+.foot-big { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 4.4vw, 42px); line-height: 1.32; letter-spacing: -.01em; text-wrap: balance; }
+.foot-big em { font-family: var(--display); font-style: italic; font-weight: 400; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(248, 243, 233, .18); }
+.foot-brand { margin: 0; font-family: var(--display); font-size: 13.5px; letter-spacing: .04em; color: var(--hero-quiet); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.foot-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--hero-text); text-decoration: none; }
+.foot-copy { margin: 0; font-size: 12.5px; color: var(--hero-quiet); }
+
+.foot-install { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.foot-install p { margin: 0; flex: 1 1 280px; font-size: 13px; line-height: 1.65; color: var(--hero-quiet); }
+.foot-install .btn { min-height: 44px; padding: 0 18px; font-size: 13.5px; white-space: normal; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .wave i { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Felix English — 맨 위로">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-word">Felix English</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#philosophy">철학</a>
+      <a href="#materials">자료실</a>
+      <a href="#community">질문·리뷰</a>
+    </nav>
+    <a class="head-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅으로 문의하기">수업 문의</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-brand" id="hero-title">Felix <em>English</em></h1>
+        <p class="hero-sub">Your Success, Our Mission</p>
+        <p class="hero-slogan">영어를 공부하지 말고,<br>영어로 생각하세요.</p>
+        <p class="hero-lead">토익스피킹 · IELTS · 시제와 명사구 · 시사 트렌드까지. 레벨과 목표, 하루의 리듬에 맞춰 설계하는 100% 개인 맞춤 영어 수업.</p>
+        <div class="hero-cta">
+          <a class="btn btn-paper" href="#materials">
+            수업·자료 둘러보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h3A7.5 7.5 0 0 1 21 11.5Z"/></svg>
+            카카오톡 오픈채팅으로 문의하기
+          </a>
+        </div>
+        <ul class="hero-facts" aria-label="수업 요약">
+          <li>회당 90–120분</li>
+          <li>주 1–2회</li>
+          <li>온·오프라인</li>
+          <li>개인 1:1 · 소그룹</li>
+          <li>100% 맞춤 교재</li>
+        </ul>
+      </div>
+
+      <div class="hero-side">
+        <div class="wave" id="hero-wave" aria-hidden="true"></div>
+        <nav class="hero-toc" aria-label="홈페이지 차례">
+          <p class="toc-title">차례</p>
+          <a href="#about"><span class="toc-num">01</span><span class="toc-label">강사 소개</span><span class="toc-en">About Felix</span></a>
+          <a href="#philosophy"><span class="toc-num">02</span><span class="toc-label">4대 수업 철학</span><span class="toc-en">Four Pillars</span></a>
+          <a href="#materials"><span class="toc-num">03</span><span class="toc-label">강의 업데이트 · 자료실</span><span class="toc-en">Materials</span></a>
+          <a href="#community"><span class="toc-num">04</span><span class="toc-label">질문 · 리뷰</span><span class="toc-en">Q&amp;A</span></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 ABOUT ============ -->
+  <section class="chapter" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <header class="chapter-head">
+        <p class="chapter-no" aria-hidden="true">01</p>
+        <h2 class="chapter-title" id="about-title">강사 소개 <span class="en">About Felix</span></h2>
+        <p class="chapter-desc">문법 문제집을 달달 외워서가 아니라, 독자적인 방식으로 영어를 '언어'로 익힌 사람. 그 경험을 그대로 수업에 담았습니다.</p>
+      </header>
+
+      <div class="about-grid">
+        <aside class="id-card" aria-label="강사 프로필">
+          <p class="id-role">Felix English 대표 강사</p>
+          <p class="id-name">안주현 <span class="latin">Felix</span></p>
+          <blockquote class="id-quote">“교과서 영어가 아닌,<br>실제 살아 있는 영어.”</blockquote>
+          <dl class="id-facts">
+            <div><dt>학력</dt><dd>University of Queensland · 비즈니스 석사</dd></div>
+            <div><dt>경력</dt><dd>외국계 5성급 항공사 본사 7년 — 실제 글로벌 실무 영어</dd></div>
+            <div><dt>출발</dt><dd>20살까지 영어의 '영' 자도 몰랐던 사람이 독자적 방식으로 영어를 '언어'로 체득</dd></div>
+            <div><dt>교재</dt><dd>학생별 맞춤 교재 직접 제작</dd></div>
+          </dl>
+        </aside>
+
+        <div class="about-main">
+          <p class="about-lead">20살까지, 영어의 <em>'영' 자도</em> 몰랐습니다.</p>
+          <p class="about-p">영어를 문제집으로 외우지 않고 소리·상황·맥락으로, 독자적인 방식으로 익혀 영어를 '언어'로 만들었습니다. 그 경험을 University of Queensland 비즈니스 석사 과정과 외국계 5성급 항공사 본사에서 7년간 맡은 실제 글로벌 실무에 그대로 썼고, 해외 석사와 실무를 문법 공부 없이 해냈습니다.</p>
+          <p class="about-p">지금은 그 방식 그대로 학생들의 말문을 엽니다. 회당 90–120분, 주 1–2회. 온라인과 오프라인을 함께 쓰고, 개인·소그룹 모두 레벨·목표·라이프스타일에 맞춘 100% 맞춤 커리큘럼과 직접 만든 교재로 수업합니다.</p>
+
+          <div class="format-grid">
+            <div class="format-cell">
+              <h3>온라인</h3>
+              <p>Zoom · Google Meet — 직장인·자영업자·육아 중인 분들께 권합니다.</p>
+            </div>
+            <div class="format-cell">
+              <h3>오프라인</h3>
+              <p>스터디카페 · 카페, 요청 시 방문 — 실제 대화 중심, 말이 트일 때까지 즉각 피드백.</p>
+            </div>
+            <div class="format-cell">
+              <h3>시간</h3>
+              <p>회당 90–120분 집중 수업, 주 1–2회 유연 조율.</p>
+            </div>
+            <div class="format-cell">
+              <h3>인원 · 교재</h3>
+              <p>개인 1:1 · 소그룹 / 레벨·목표·라이프스타일에 맞춘 100% 맞춤 커리큘럼, 학생별 교재 직접 제작.</p>
+            </div>
+          </div>
+
+          <div class="rec">
+            <h3>이런 분께 권합니다</h3>
+            <ul>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <span>영어로 말할 때 자신감이 없는 분</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <span>공부는 했지만 실전에서 안 되는 분</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <span>시험보다 실제 회화·비즈니스 영어가 필요한 분</span>
+              </li>
+            </ul>
+            <p class="note">“내 상황에 맞게 수업이 짜이는 영어 수업.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 FOUR PILLARS ============ -->
+  <section class="chapter alt" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="wrap">
+      <header class="chapter-head">
+        <p class="chapter-no" aria-hidden="true">02</p>
+        <h2 class="chapter-title" id="philosophy-title">Felix English 4대 수업 철학 <span class="en">Four Pillars</span></h2>
+        <p class="chapter-desc">말하기는 소리를 익히는 일입니다. 글과 문법, 지필평가 중심의 학습으로는 스피킹이 되기 어렵습니다. 말하기에 정말 필요한 문법이 무엇인지, 문법을 ‘공부’가 아니라 ‘언어’로 느끼게 하는 네 개의 기둥입니다.</p>
+      </header>
+
+      <div class="pillars">
+        <article class="pillar">
+          <button class="pillar-head" type="button" aria-expanded="true" aria-controls="pillar-1" id="pillar-btn-1">
+            <span class="pillar-no" aria-hidden="true">01</span>
+            <span class="pillar-main">
+              <span class="pillar-title">시제 — 그 언어의 문화</span>
+              <span class="pillar-sum">“have 다음에 p.p.가 온다”는 공식이 아닙니다. 왜 그 시제를 쓰는지, 그 상황의 문화·뉘앙스·억양을 함께 익힙니다.</span>
+            </span>
+            <span class="pillar-toggle" aria-hidden="true"><span class="pillar-toggle-text">접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="pillar-body" id="pillar-1" role="region" aria-labelledby="pillar-btn-1">
+            <p>시제에는 억양·뉘앙스·상황별 센스가 다 들어 있습니다. 모든 상황은 시제가 알려 주고, 시제는 그 언어의 문화입니다.</p>
+            <div class="compare">
+              <div class="compare-item">
+                <span class="compare-tag">지난 일을 사실로만</span>
+                <p class="compare-ex">I ate breakfast.</p>
+                <p class="compare-note">어제 아침에 먹었다는 사실 하나.</p>
+              </div>
+              <div class="compare-item">
+                <span class="compare-tag">지금까지 이어진 결과</span>
+                <p class="compare-ex">I have eaten breakfast.</p>
+                <p class="compare-note">지금 배가 부르다는 현재 상태까지 닿아 있음.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <button class="pillar-head" type="button" aria-expanded="false" aria-controls="pillar-2" id="pillar-btn-2">
+            <span class="pillar-no" aria-hidden="true">02</span>
+            <span class="pillar-main">
+              <span class="pillar-title">명사구 늘리기 — 세 가지 틀</span>
+              <span class="pillar-sum">주어·목적어 자리에 명사 하나만 쓰면 문장이 끊깁니다. 세 가지 틀에 주동사의 시제만 정확히 얹으면 깊은 대화가 됩니다.</span>
+            </span>
+            <span class="pillar-toggle" aria-hidden="true"><span class="pillar-toggle-text">예시 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="pillar-body" id="pillar-2" role="region" aria-labelledby="pillar-btn-2" hidden>
+            <p>실제 대화는 <strong>I like pizza that I ate yesterday.</strong>처럼 정보를 겹쳐 한 번에 이어 말합니다. 방법은 세 가지면 충분합니다.</p>
+            <div class="frames">
+              <div class="frame">
+                <span class="frame-n">틀 1</span>
+                <span class="frame-f">명사 + (주어 + 동사)</span>
+                <span class="frame-ex">the pizza <b>I ate yesterday</b></span>
+              </div>
+              <div class="frame">
+                <span class="frame-n">틀 2</span>
+                <span class="frame-f">명사 + (동사 -ing)</span>
+                <span class="frame-ex">the man <b>standing by the door</b></span>
+              </div>
+              <div class="frame">
+                <span class="frame-n">틀 3</span>
+                <span class="frame-f">명사 + (동사 p.p.)</span>
+                <span class="frame-ex">the letter <b>written yesterday</b></span>
+              </div>
+            </div>
+            <p class="pillar-tip">I like pizza. I ate it yesterday. → <strong>I like pizza that I ate yesterday.</strong> 여기에 문장 주동사의 시제만 정확히 말하면 됩니다.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <button class="pillar-head" type="button" aria-expanded="false" aria-controls="pillar-3" id="pillar-btn-3">
+            <span class="pillar-no" aria-hidden="true">03</span>
+            <span class="pillar-main">
+              <span class="pillar-title">영영사전 — 영어로 설명하는 힘</span>
+              <span class="pillar-sum">한글과 1:1로 외우면 단어가 생각나지 않는 순간 말을 멈추게 됩니다. 영영 풀이로 보면 단어를 몰라도 풀어서 설명할 수 있는 힘이 생깁니다.</span>
+            </span>
+            <span class="pillar-toggle" aria-hidden="true"><span class="pillar-toggle-text">예시 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="pillar-body" id="pillar-3" role="region" aria-labelledby="pillar-btn-3" hidden>
+            <p>사전의 글은 문법적으로 완벽해서, 읽다 보면 문법 용어를 몰라도 올바른 문장 구조가 자연스럽게 몸에 붙습니다. 한국 사람이 한국어를 하면서 한국어 문법은 잘 모르는 것처럼요.</p>
+            <div class="dict">
+              <p class="dict-word">comfortable</p>
+              <p class="dict-def">producing a pleasant feeling of relaxation</p>
+              <p class="dict-say">→ “a chair that gives me a pleasant feeling of relaxation” — 단어를 몰라도 풀어서 설명할 수 있는 힘.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <button class="pillar-head" type="button" aria-expanded="false" aria-controls="pillar-4" id="pillar-btn-4">
+            <span class="pillar-no" aria-hidden="true">04</span>
+            <span class="pillar-main">
+              <span class="pillar-title">받아쓰기 — 모르는 소리 찾기</span>
+              <span class="pillar-sum">받아쓰기는 실력을 재는 시험이 아니라, 내가 어떤 소리를 모르는지 찾는 진단 도구입니다.</span>
+            </span>
+            <span class="pillar-toggle" aria-hidden="true"><span class="pillar-toggle-text">예시 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          </button>
+          <div class="pillar-body" id="pillar-4" role="region" aria-labelledby="pillar-btn-4" hidden>
+            <p>안 들리는 이유는 셋뿐입니다.</p>
+            <ol class="reasons">
+              <li><span class="n">1</span><span>단어를 모를 때</span></li>
+              <li><span class="n">2</span><span>단어는 아는데 소리를 잘못 알고 있을 때</span></li>
+              <li><span class="n">3</span><span>연음으로 소리가 바뀔 때</span></li>
+            </ol>
+            <p class="pillar-tip"><strong>comfortable</strong>을 '컴포테이블'로 알고 있으면 뜻을 알아도 들리지 않고, 원어민도 알아듣지 못합니다. 철자를 몰라도 소리는 정확히 내야 합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 MATERIALS ============ -->
+  <section class="chapter" id="materials" aria-labelledby="materials-title">
+    <div class="wrap">
+      <header class="chapter-head">
+        <p class="chapter-no" aria-hidden="true">03</p>
+        <h2 class="chapter-title" id="materials-title">강의 업데이트 &amp; 수업자료실 <span class="en">Lectures &amp; Materials</span></h2>
+        <p class="chapter-desc">수업에 바로 쓰고 있는 최신 커리큘럼과 자료입니다. 카테고리를 눌러 골라 보고, 카드를 누르면 구성과 미리보기가 열립니다.</p>
+      </header>
+
+      <div class="mat-controls">
+        <div class="filter-tabs" role="group" aria-label="자료 분류">
+          <button class="filter-tab" type="button" aria-pressed="true" data-filter="all">전체 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="toeic">토익스피킹 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="ielts">IELTS <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="grammar">문법/시제 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="trend">시사/트렌드 <span class="tab-n" aria-hidden="true"></span></button>
+          <button class="filter-tab" type="button" aria-pressed="false" data-filter="vocab">어휘/단어 <span class="tab-n" aria-hidden="true"></span></button>
+        </div>
+        <p class="mat-count" id="mat-count" role="status" aria-live="polite">11개의 자료</p>
+      </div>
+
+      <div class="mat-grid" id="mat-grid"></div>
+      <p class="mat-note">자료 카드를 눌러 구성을 확인한 뒤 ‘오픈카톡으로 자료 요청하기’를 누르면 카카오톡 오픈채팅으로 바로 연결됩니다. ‘질문 폼에 채우기’를 누르면 아래 ‘질문 · 후기 남기기’ 폼에 요청 내용이 자동으로 채워집니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 Q&A & REVIEWS ============ -->
+  <section class="chapter alt" id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <header class="chapter-head">
+        <p class="chapter-no" aria-hidden="true">04</p>
+        <h2 class="chapter-title" id="community-title">수강생 질문 &amp; 리뷰 <span class="en">Q&amp;A &amp; Reviews</span></h2>
+        <p class="chapter-desc">수업 상담·자료 요청은 카카오톡 오픈채팅으로 바로 받고, 자주 묻는 질문과 수강 후기, 가벼운 질문·후기 메모를 한곳에 모았습니다.</p>
+      </header>
+
+      <div class="qa-contact">
+        <div class="qa-contact-copy">
+          <p class="qa-contact-t">수업·자료 문의는 카카오톡 오픈채팅으로</p>
+          <p class="qa-contact-s">상담, 일정 조율, 자료 요청을 실시간으로 답변드립니다. 새 창에서 카카오톡 오픈채팅이 열립니다.</p>
+        </div>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h3A7.5 7.5 0 0 1 21 11.5Z"/></svg>
+          카카오톡 오픈채팅으로 문의하기
+        </a>
+      </div>
+
+      <div class="qa-grid">
+        <div class="qa-col">
+          <div class="sub-head">
+            <h3>수강생 후기</h3>
+            <span class="en">Reviews</span>
+          </div>
+          <div class="reviews" id="review-list" aria-live="polite">
+            <div id="user-reviews" style="display:grid;gap:12px"></div>
+            <article class="review">
+              <div class="review-top">
+                <span class="stars" aria-label="별점 5점">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                </span>
+                <span class="review-field">토익스피킹</span>
+              </div>
+              <p class="review-text">“Part 2에서 사진을 한 문장으로 겹쳐 말하는 법을 배우고 나니 30초가 짧게 느껴져요. 분사구랑 관계대명사를 섞어 말하는 게 이제 자연스럽습니다.”</p>
+              <p class="review-by">김○○ · 직장인</p>
+            </article>
+            <article class="review">
+              <div class="review-top">
+                <span class="stars" aria-label="별점 5점">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                </span>
+                <span class="review-field">문법·시제</span>
+              </div>
+              <p class="review-text">“have p.p.를 10년 동안 공식으로만 외웠는데, 왜 지금까지 이어지는 말인지 상황으로 배우니 말이 입에서 먼저 나옵니다.”</p>
+              <p class="review-by">이○○ · 대학생</p>
+            </article>
+            <article class="review">
+              <div class="review-top">
+                <span class="stars" aria-label="별점 5점">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                </span>
+                <span class="review-field">회화·리스닝</span>
+              </div>
+              <p class="review-text">“받아쓰기가 시험이 아니라 모르는 소리를 찾는 도구라는 말이 제일 도움이 됐어요. comfortable 발음을 고치고 나니 원어민 말이 진짜 들리기 시작했습니다.”</p>
+              <p class="review-by">박○○ · 프리랜서</p>
+            </article>
+            <article class="review">
+              <div class="review-top">
+                <span class="stars" aria-label="별점 5점">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+                </span>
+                <span class="review-field">비즈니스 영어</span>
+              </div>
+              <p class="review-text">“퇴근 후 Zoom으로 주 1회 90분 수업을 듣는데, 제 회사 회의 표현으로 교재를 직접 만들어 주셔서 다음 날 바로 써먹었습니다.”</p>
+              <p class="review-by">J○○ · 직장인</p>
+            </article>
+          </div>
+          <p class="reviews-note">위 후기는 홈페이지 공개 전 예시 문구입니다. 실제 수강생 후기로 바로 교체·추가할 수 있고, 아래에 남긴 후기는 이 브라우저에 저장되어 바로 화면에 보입니다.</p>
+        </div>
+
+        <div class="qa-col">
+          <div class="sub-head">
+            <h3>자주 묻는 질문</h3>
+            <span class="en">FAQ</span>
+          </div>
+
+          <details class="faq" open>
+            <summary><span><span class="faq-q">Q.</span> 수업은 온라인과 오프라인 중 어떤 걸로 듣나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>둘 다 됩니다. 온라인은 Zoom·Google Meet, 오프라인은 스터디카페·카페, 요청 시 방문 수업도 가능합니다. 직장인·자영업자·육아 중이신 분께는 온라인을 권합니다.</p></div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-q">Q.</span> 영어를 거의 못해도 시작할 수 있나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>네. 20살까지 영어의 '영' 자도 몰랐던 강사가 독자적인 방식으로 영어를 '언어'로 익힌 경험을 바탕으로, 레벨과 목표에 맞춘 100% 맞춤 커리큘럼으로 시작합니다.</p></div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-q">Q.</span> 수업은 얼마나 자주, 얼마나 길게 하나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>회당 90–120분 집중 수업이고, 주 1–2회로 유연하게 조율합니다. 개인 1:1과 소그룹 모두 가능합니다.</p></div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-q">Q.</span> 교재는 어떻게 준비되나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>학생의 레벨·목표·라이프스타일에 맞춘 교재를 직접 제작합니다. 명사구 교재, 시제 정리, 토익스피킹 파트별 정리, IELTS Listening, 시사·트렌드 교재까지 모두 이 수업을 위해 만든 자료입니다.</p></div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-q">Q.</span> 토익스피킹, IELTS, 회화 중 어떤 걸 배울 수 있나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>목표에 맞게 고릅니다. 토익스피킹(파트 1–5 전략·템플릿·실전 모의고사), IELTS Listening, 문법·시제와 명사구, 시사·트렌드 토론, 실제 회화·비즈니스 영어까지 다룹니다.</p></div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-q">Q.</span> 상담이나 수업 문의는 어떻게 하나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="faq-a"><p>위의 <a class="inlink" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">‘카카오톡 오픈채팅으로 문의하기’</a> 버튼을 누르면 카카오톡 오픈채팅으로 바로 연결됩니다. 아래 ‘질문·후기 남기기’에서 ‘질문 남기기’를 눌러 남기는 글은 이 브라우저에만 저장되어 ‘방문자가 남긴 질문’에 바로 보입니다.</p></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="form-card" id="write">
+        <div class="sub-head">
+          <h3>질문 · 후기 남기기</h3>
+          <span class="en">Leave a note</span>
+        </div>
+
+        <div class="seg" role="group" aria-label="글 종류 선택">
+          <button class="seg-btn" type="button" data-type="review" aria-pressed="true">후기 남기기</button>
+          <button class="seg-btn" type="button" data-type="question" aria-pressed="false">질문 남기기</button>
+        </div>
+
+        <form id="post-form" novalidate>
+          <div class="form-grid">
+            <label class="field" for="f-name">
+              <span class="field-label">닉네임 <em>선택</em></span>
+              <input id="f-name" name="name" type="text" maxlength="24" autocomplete="off" placeholder="비우면 ‘익명’으로 표시돼요">
+            </label>
+            <span class="field">
+              <label class="field-label" for="f-field">관심 분야</label>
+              <span class="select-wrap">
+                <select id="f-field" name="field">
+                  <option value="토익스피킹">토익스피킹</option>
+                  <option value="IELTS">IELTS</option>
+                  <option value="문법·시제">문법·시제</option>
+                  <option value="어휘·단어">어휘·단어</option>
+                  <option value="시사·트렌드">시사·트렌드</option>
+                  <option value="회화·비즈니스">회화·비즈니스</option>
+                  <option value="기타">기타</option>
+                </select>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </span>
+          </div>
+
+          <div class="rating-row" id="rating-row">
+            <span class="field-label" id="rating-label">별점</span>
+            <div class="stars-input" id="stars-input" role="radiogroup" aria-labelledby="rating-label" data-rating="5">
+              <input type="radio" name="rating" id="star-1" value="1"><label for="star-1" aria-label="1점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></label>
+              <input type="radio" name="rating" id="star-2" value="2"><label for="star-2" aria-label="2점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></label>
+              <input type="radio" name="rating" id="star-3" value="3"><label for="star-3" aria-label="3점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></label>
+              <input type="radio" name="rating" id="star-4" value="4"><label for="star-4" aria-label="4점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></label>
+              <input type="radio" name="rating" id="star-5" value="5" checked><label for="star-5" aria-label="5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></label>
+            </div>
+          </div>
+
+          <label class="field" for="f-text" style="margin-top:12px">
+            <span class="field-label">내용</span>
+            <textarea id="f-text" name="text" required maxlength="500" rows="4" placeholder="수업에 궁금한 점이나 수강 후기를 남겨 주세요."></textarea>
+          </label>
+
+          <div class="form-foot">
+            <span class="counter" id="f-count">0 / 500</span>
+            <button class="btn btn-ink" type="submit">등록하기</button>
+          </div>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="form-note">남긴 글은 이 브라우저의 저장 공간(<code>localStorage</code>)에 남는 체험용 메모라 다른 기기나 다른 방문자에게는 보이지 않습니다. 답장이 필요한 문의·자료 요청은 <a class="inlink" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅으로 문의하기</a>를 이용해 주세요.</p>
+        <p class="form-app">
+          <button class="btn btn-line" type="button" id="ask-btn">
+            질문 남기기 — 바로 작성하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </p>
+
+        <div class="user-questions" id="user-questions">
+          <h4>방문자가 남긴 질문</h4>
+          <p class="q-empty" id="q-empty">아직 남겨진 질문이 없어요. 첫 질문을 남겨 보세요.</p>
+          <div class="q-list" id="q-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-big">Felix English, <em>your dream starts here.</em></p>
+    <div class="foot-install">
+      <p>이 사이트를 홈 화면에 추가하면 앱처럼 열립니다. Android Chrome: 메뉴 ⋮ → ‘앱 설치’ 또는 ‘홈 화면에 추가’ · iPhone Safari: 공유 → ‘홈 화면에 추가’.</p>
+      <button class="btn btn-ghost" type="button" id="install-btn" hidden>홈 화면에 앱으로 설치</button>
+    </div>
+    <div class="foot-row">
+      <p class="foot-brand">Felix English · Your Success, Our Mission</p>
+      <nav class="foot-nav" aria-label="바닥글 메뉴">
+        <a href="#about">강사 소개</a>
+        <a href="#philosophy">4대 철학</a>
+        <a href="#materials">자료실</a>
+        <a href="#community">질문·리뷰</a>
+        <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡 문의</a>
+        <a href="#top">맨 위로</a>
+      </nav>
+      <p class="foot-copy">© 2026 Felix English · 안주현 (Felix)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MATERIAL MODAL ============ -->
+<div class="modal" id="mat-modal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-sheet" tabindex="-1">
+    <div class="modal-head">
+      <span class="modal-cat" id="modal-cat"></span>
+      <button class="modal-close" type="button" id="modal-close" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <ul class="modal-meta" id="modal-meta"></ul>
+    <p class="modal-desc" id="modal-desc"></p>
+
+    <div class="mat-actions">
+      <div class="act-row">
+        <div class="act-copy">
+          <p class="act-t">무료 자료 PDF</p>
+          <p class="act-s">‘오픈카톡으로 자료 요청하기’는 카카오톡 오픈채팅으로 바로 연결되고, ‘질문 폼에 채우기’는 아래 ‘질문·후기 남기기’ 폼에 요청 내용을 미리 채워 둡니다.</p>
+        </div>
+        <div class="act-btns">
+          <a class="btn btn-kakao" id="mat-kakao-btn" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h3A7.5 7.5 0 0 1 21 11.5Z"/></svg>오픈카톡으로 자료 요청하기</a>
+          <button class="btn btn-line" type="button" id="mat-req-btn">질문 폼에 채우기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="act-row">
+        <div class="act-copy">
+          <p class="act-t">해설 강의 영상</p>
+          <p class="act-s" id="modal-video-note">자료별 풀이 영상은 업데이트되는 대로 열립니다.</p>
+        </div>
+        <span class="act-status" id="modal-video-status">준비 중</span>
+      </div>
+    </div>
+
+    <h3>담은 내용</h3>
+    <ul class="modal-bullets" id="modal-bullets"></ul>
+
+    <h3 id="modal-preview-title">미리보기</h3>
+    <div class="preview" id="modal-preview"></div>
+
+    <p class="modal-note">‘오픈카톡으로 자료 요청하기’를 누르면 카카오톡 오픈채팅이 새 창으로 열려 바로 요청할 수 있습니다. ‘질문 폼에 채우기’를 누르면 아래 ‘질문·후기 남기기’ 폼에 요청 내용이 자동으로 채워지고, 등록한 글은 이 브라우저에만 저장됩니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+
+  /* ---------------- Hero sound wave ---------------- */
+  (function buildWave() {
+    var host = doc.getElementById('hero-wave');
+    if (!host) return;
+    var heights = [10, 16, 12, 22, 15, 28, 20, 36, 26, 46, 38, 58, 50, 72, 64, 86, 78, 96, 88, 100, 76, 88, 68, 82, 62, 74, 56, 68, 48, 60, 44, 56, 40, 50, 36, 44];
+    var hot = { 17: 1, 18: 1, 19: 1 };
+    var html = '';
+    for (var i = 0; i < heights.length; i++) {
+      var delay = ((i * 137) % 1600) / 1000;
+      var dur = 2.8 + ((i * 53) % 160) / 100;
+      html += '<i' + (hot[i] ? ' class="hot"' : '') + ' style="height:' + heights[i] + '%;animation-delay:-' + delay + 's;animation-duration:' + dur + 's"></i>';
+    }
+    host.innerHTML = html;
+  })();
+
+  /* ---------------- Materials data ---------------- */
+  var MATERIALS = [
+    {
+      id: 'm1', cat: 'toeic', catLabel: '토익스피킹', no: 'M–01',
+      title: '토익스피킹 파트 1–5 종합 수업자료',
+      tagline: '파트별 핵심 포인트 · IM·IH·AL 레벨별 전략 · 실전 템플릿 · 실전문제 25문항 + Appendix A–E — 80쪽',
+      meta: ['80쪽', 'A4 PDF', '2026. 12. 19'],
+      desc: '토익스피킹 Part 1부터 Part 5까지, 파트마다 핵심 포인트(출제 유형·채점 기준·감점 요인) → IM·IH·AL 이상 레벨별 비교표와 등급업 전략 → 실전 템플릿 → 실전문제 5문항을 담았습니다. Part 2에는 같은 장면을 3개 등급으로 비교한 답변과 분사구·관계대명사 고득점 표현, 사진을 직접 넣은 실전 장면 5장이 들어 있습니다. 문제는 5–49쪽, 모범답안과 레벨별 코멘트는 뒤쪽 Appendix A–E(50–79쪽)에 분리해 두었습니다.',
+      bullets: [
+        'PART 1 문장 읽기 Q1–Q2 · PART 2 사진 묘사 Q3–Q4 · PART 3 질문에 답하기 Q5–Q7 · PART 4 제공된 정보 활용 Q8–Q10 · PART 5 의견 제시 Q11',
+        'Part 2 시작 문장은 반드시 “This is an indoor/outdoor scene taking place at/in ~” — 분사구·관계대명사로 80–95단어 고득점 문장까지, 같은 장면 3등급 답변 비교 수록',
+        '실전문제 파트별 5문항, 총 25문항 · Part 2 실전 장면 5장(사진 직접 삽입) · Part 4 표 5장 · Part 5 패러프레이즈 서론',
+        'Appendix A–E — 모범답안 & 레벨별 코멘트 (p. 50–79) · 목표 점수 0–200'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: 'PART 1 · Q1–Q2', v: '문장 읽기 — 핵심 포인트·레벨별 전략·템플릿·실전 지문 1–5 (p. 5–13)' },
+        { k: 'PART 2 · Q3–Q4', v: '사진 묘사 — 같은 장면 3등급 답변 비교, 분사구·관계대명사, 실전 장면 1–5 (p. 14–23)' },
+        { k: 'PART 3–5', v: '질문 답하기 · 정보 활용 · 의견 제시 — 파트별 실전문제 5문항, 총 25문항 (p. 24–49)' },
+        { k: 'APPENDIX', v: 'Appendix A–E 모범답안 & 레벨별 코멘트 (p. 50–79) · 마무리 (p. 80)' }
+      ],
+      videoNote: 'Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm2', cat: 'toeic', catLabel: '토익스피킹', no: 'M–02',
+      title: '토익스피킹 실전 모의고사 5회분',
+      tagline: 'Actual Test 1–5 · 문제집 40쪽 + 모범답안·해설집 29쪽',
+      meta: ['문제집 40쪽', '해설집 29쪽', 'A4 PDF'],
+      desc: 'Actual Test 1–5, 회차마다 Q1–Q11 전 문항을 실전과 같은 순서로 담았습니다. 문제집에는 답이 없고, 모범답안과 해설은 별책으로 분리했습니다. Part 2 사진 10장을 새로 제작해 고득점 문장 패턴을 익힐 수 있습니다.',
+      bullets: [
+        'Actual Test 1–5 — 회차별 Q1–Q11, 총 55문항',
+        'Part 2 사진 10장 — 분사구·관계대명사를 섞은 고득점 답안',
+        'Part 5 — 질문을 패러프레이즈한 서론 뒤에 이유 · 예시 · 마무리',
+        '문제집 40쪽 / 모범답안 해설집 29쪽 — A4 인쇄용'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: 'SETS', v: 'Actual Test 1–5 · 회차별 Q1–Q11 · Part 2 사진 10장' },
+        { k: 'PART 2', v: '“This is an outdoor scene taking place at ~” → 5–6문장 · 80–95단어 목표' },
+        { k: 'PART 5', v: '패러프레이즈 서론 → 이유 → 예시 → 마무리' },
+        { k: '활용', v: '문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점' }
+      ],
+      videoNote: '회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm3', cat: 'toeic', catLabel: '토익스피킹', no: 'M–03',
+      title: '토익스피킹 최신기출 파트별 정리',
+      tagline: 'Q1–Q11 구조와 최신 경향 · Part 1–5 전략 · 부록 14일 플랜 — 32쪽',
+      meta: ['32쪽', 'A4 PDF', '기출 경향 복원·재구성'],
+      desc: 'Q1–Q11 구조와 최신 경향을 파트별로 정리한 32쪽 교재입니다. Part 1 지문 3편, Part 2 사진 6장과 분사구·관계사 고득점 답안, Part 3 세트 A–C, Part 4 아젠다·표, Part 5 패러프레이즈 서론 5주제, 부록 14일 플랜까지 담았습니다.',
+      bullets: [
+        '2026 경향 요약 — Q1–Q11 구조와 배점 한눈에',
+        'Part 2 · “한 문장으로 겹쳐 말하기” — 분사구·관계사 고득점 답안, 사진 6장',
+        'Part 4 아젠다·표 정리 · Part 5 패러프레이즈 서론 5주제',
+        '부록 — 14일 학습 플랜'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: 'PART 1', v: '지문 3편 — 문장 읽기 억양·강세' },
+        { k: 'PART 2', v: '사진 6장 · 고득점 답안 · 한 문장으로 겹쳐 말하기' },
+        { k: 'PART 3–4', v: '세트 A–C · 아젠다와 표를 정보로 말하기' },
+        { k: 'APPENDIX', v: 'Part 5 패러프레이즈 서론 5주제 + 14일 플랜 · 표지에 복원·재구성 문제임을 표기' }
+      ],
+      videoNote: 'Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm4', cat: 'ielts', catLabel: 'IELTS', no: 'M–04',
+      title: 'IELTS Listening 실전 모의고사 6세트',
+      tagline: '1세트 + 2021–2026 기출 토픽 기반 5세트 · 240문항 · 문제집·해설집',
+      meta: ['240문항', '문제집 62쪽', '해설집 113쪽'],
+      desc: '실제 IELTS Listening과 같은 4파트 40문항 구성을 6세트(240문항) 담았습니다. 1세트는 레저 센터·자연보호구역·심리학과 연구 프로젝트·도시 열섬 강의, 5세트(Test 01–05)는 2021–2026년 기출 토픽을 바탕으로 시립도서관·커뮤니티 센터·하천 미세플라스틱 등 새 주제로 구성했습니다.',
+      bullets: [
+        '1세트 — 문제집 12쪽 + 정답·해설집 23쪽 · 파트별 MP3 4개(약 21분)',
+        '5세트(Test 01–05) — 문제집 50쪽 + 정답·해설집 90쪽 · 세트별 오디오 ZIP 5개(20 MP3, 약 83분)',
+        'Form·Table completion, Multiple choice, Matching, Note completion — 실전과 같은 순서',
+        '정답·스크립트·해설은 별책 — 문제집에는 답이 없습니다'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: '1세트 · Part 1–4', v: '레저 센터 회원 가입 문의 / 자연보호구역 방문객 안내 / 심리학과 연구 프로젝트 토론 / 도시 열섬 현상 대학 강의' },
+        { k: 'TEST 01 · Part 1–4', v: '시립도서관 회원 가입 문의 / 리버사이드 커뮤니티 센터 재개관 안내 / 하천 미세플라스틱 현장 조사 토론 / 초콜릿의 역사' },
+        { k: 'TEST 02–05', v: '2021–2026 기출 토픽을 바탕으로 한 40문항씩 4세트' },
+        { k: '해설집', v: '정답 · 스크립트 · 해설 · 단어 수 제한(ONE WORD ONLY)까지' }
+      ],
+      videoNote: 'Part 1–4 해설 강의 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm5', cat: 'ielts', catLabel: 'IELTS', no: 'M–05',
+      title: 'IELTS Listening 오디오 24트랙',
+      tagline: '6세트 240문항의 파트별 MP3 — 세트별 ZIP 묶음 포함 · 약 104분',
+      meta: ['24 MP3', '약 104분', 'ZIP 5개'],
+      desc: '1세트 파트별 MP3 4트랙(약 21분)과 Test 01–05 세트별 오디오 ZIP 5개(20트랙, 약 83분). 세트별 ZIP을 풀면 파트 1–4 MP3가 한 번에 들어 있어, 카카오톡에서도 음성녹음이 아닌 일반 파일로 저장됩니다.',
+      bullets: [
+        '1세트 — Felix_English_IELTS_Listening_Part1~4.mp3 · 약 21분',
+        'Test 01–05 — 세트별 Audio ZIP 5개 · 각 4트랙 · 총 20트랙 · 약 83분',
+        'ZIP을 내려받아 압축을 풀면 파트별 MP3가 들어 있습니다',
+        '문제집·해설집과 같은 회차·파트 번호로 맞춰져 있습니다'
+      ],
+      previewTitle: '트랙 구성',
+      preview: [
+        { k: '1세트', v: 'Part 1 · Part 2 · Part 3 · Part 4 — MP3 4트랙' },
+        { k: 'Test 01–05', v: '세트별 Audio ZIP 5개 — 각 4트랙, 총 20트랙' },
+        { k: '분량', v: '약 21분 + 약 83분 = 약 104분' },
+        { k: '받는 법', v: 'ZIP을 내려받아 압축을 풀면 파트별 MP3가 들어 있습니다' }
+      ],
+      videoNote: '오디오 트랙별 해설 영상이 준비 중입니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm6', cat: 'grammar', catLabel: '문법·시제', no: 'M–06',
+      title: '문법·시제 정리 슬라이드',
+      tagline: '12시제 + 조동사·가정법 1·2·3 — 21장 16:9 슬라이드',
+      meta: ['21장', '16:9 PDF', 'A4 버전 별도'],
+      desc: '12시제를 시점(과거·현재·미래) × 관점(단순·진행·완료·완료진행)으로 펼친 시제 지도부터 현재·과거·미래, 조동사(should·could·would)와 가정법 1·2·3, 흔한 실수와 확인 퀴즈까지 21장 슬라이드로 정리했습니다.',
+      bullets: [
+        '시제 지도 — 12시제 한눈에 보기 (시제 = 시점 + 관점)',
+        '현재 · 과거 · 미래 시제 + 흔한 실수 & Quick Check Quiz',
+        '조동사 should · could · would + 가정법 1 · 2 · 3',
+        '16:9 와이드 슬라이드 PDF · 수업용 A4 인쇄 버전 별도'
+      ],
+      previewTitle: '슬라이드 미리보기',
+      preview: [
+        { k: 'KEY IDEA', v: '시제 = 시점 + 관점 — “언제(과거·현재·미래)와 어떻게(단순·진행·완료·완료진행)의 두 축”' },
+        { k: '12 TENSES', v: 'Simple · Continuous · Perfect · Perfect Continuous × Past · Present · Future' },
+        { k: '예문', v: 'Mozart wrote over 600 pieces. / Jenny is driving now.' },
+        { k: 'SLIDES', v: '21장 · 16:9 · Classroom Edition 2026' }
+      ],
+      videoNote: '12시제·가정법 강의 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm7', cat: 'grammar', catLabel: '문법·시제', no: 'M–07',
+      title: '상황별 시제 Speaking Mock Test',
+      tagline: '16개 장면으로 말하는 시제 · 조동사 · 가정법 — 문제집 11쪽 · 해설집 10쪽',
+      meta: ['문제집 11쪽', '해설집 10쪽', '4개 모듈'],
+      desc: '문법 공식이 아니라 장면이 시제를 정합니다. 16개의 실제 상황에서 말하기 전에 시점과 관점을 먼저 고르고, 고른 문장을 소리 내어 말하는 훈련입니다. 해설집은 같은 장면을 Casual·Polite 두 태도로 비교하고, 왜 그 시제인지와 한국어 습관이 만드는 함정을 짚습니다.',
+      bullets: [
+        '4개 모듈 · 16개 상황 · 12시제 · 조동사 · 가정법 1·2·3',
+        'STEP 01 장면과 의도를 읽는다 → STEP 02 시점과 관점을 고른다 → STEP 03 소리 내어 말한다',
+        '해설집 — Casual & Polite 모범 답변 · 왜 이 시제인가 · 자주 하는 함정 · Quick Reference',
+        '문제집 11쪽 · 뉘앙스 해설집 10쪽'
+      ],
+      previewTitle: '장면 미리보기',
+      preview: [
+        { k: 'SCENE 01 · 네트워킹 파티', v: '“What do you do?” vs “What are you doing?” — 같은 “뭐 해요?”가 영어에서는 전혀 다른 시제' },
+        { k: 'MODEL', v: 'I work for Hanul Design. / Right now? I’m just replying to a few emails.' },
+        { k: 'WHY', v: '직업과 신분은 변하지 않는 사실 → 현재형(do) · 눈앞에서 벌어지는 일 → 현재진행형(am doing)' },
+        { k: 'TRAP', v: '한국어 직역과 형태 혼동에서 나오는 대표 오답을 소리 내어 고쳐 말하기' }
+      ],
+      videoNote: '상황별 모범답변 해설 영상이 준비 중입니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm8', cat: 'grammar', catLabel: '문법·시제', no: 'M–08',
+      title: '명사구 만들기 샘플 교재',
+      tagline: '세 가지 틀로 문장을 한 번에 이어 말하는 연습 — 8쪽',
+      meta: ['8쪽', 'A4 PDF', 'Theme 2개'],
+      desc: 'Theme 2개(제주 여행, 정신없는 하루)의 대화문마다 긴 명사구 6개씩을 담고, 단어·핵심 동사 표와 명사구 확장 연습, Level 1→4 숙제로 이어집니다. 짧게 끊어 말하던 문장을 한 번에 이어 말하는 훈련에 쓰는 샘플 교재입니다.',
+      bullets: [
+        'Theme 1 제주 여행 · Theme 2 정신없는 하루',
+        '대화문마다 긴 명사구 6개 · 단어·핵심 동사 표',
+        '명사구 확장 연습 — 명사 + (주어 + 동사) / (동사 -ing) / (동사 p.p.)',
+        '숙제 Level 1→4 — 한→영 확장 연습'
+      ],
+      previewTitle: '세 가지 틀 미리보기',
+      preview: [
+        { k: '틀 1', v: '명사 + (주어 + 동사) — the pizza that I ate yesterday' },
+        { k: '틀 2', v: '명사 + (동사 -ing) — the man standing by the door' },
+        { k: '틀 3', v: '명사 + (동사 p.p.) — the letter written yesterday' },
+        { k: 'THEMES', v: 'Theme 1 제주 여행 · Theme 2 정신없는 하루' }
+      ],
+      videoNote: '명사구 확장 연습 해설 영상이 준비 중입니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm9', cat: 'trend', catLabel: '시사·트렌드', no: 'M–09',
+      title: '시사·트렌드 수업교재 11주제',
+      tagline: 'Warm-up → Dictation → Case Study → Reading → Discussion — 75쪽 A4',
+      meta: ['75쪽', 'A4 PDF', 'Unit 01–11'],
+      desc: '11개의 시사·트렌드 주제를 같은 수업 흐름으로 정리한 교재입니다. 모든 Unit이 같은 뼈대를 가져 학생이 매번 같은 자리에서 같은 방식으로 말하게 되는 것이 이 교재의 목적입니다. Appendix I에는 Modal + have p.p. 문법 기준, Appendix II에는 정답·받아쓰기 스크립트·해설(교사용)과 수업 기록표가 들어 있습니다.',
+      bullets: [
+        'UNIT 01 효돌 AI 돌봄 로봇 · 02 캄보디아 스캠 컴파운드 · 03 쿠팡 개인정보 유출 · 04 새벽배송 · 05 아침 식사 · 06 Z세대와 한국 직장 · 07 현금 없는 사회 · 08 연세대 부정행위 사건 · 09 노쇼 · 10 수능날 · 11 AI 스마트 안경 시험 부정행위',
+        'Appendix I — Grammar Spotlight · Modal Verb + have p.p.',
+        'Appendix II — Answer Key & Scripts(교사용) · 수업 기록표',
+        '표지·목차·북마크 연동 75쪽 A4'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: 'UNIT 11', v: 'AI Smart Glasses Exam Scandal — 의혹과 온라인 마녀사냥' },
+        { k: 'UNIT 01', v: 'Hyodol: An AI Companion for a Senior Living Alone — 홀로 사는 노인과 AI 돌봄 로봇' },
+        { k: 'DISCUSSION', v: '“무엇이 달라졌을까”, “무엇을 했어야 했을까” — Modal + have p.p.' },
+        { k: 'CLASS FLOW', v: 'Warm-up → Dictation → Case Study → Reading → Vocabulary & Comprehension → Discussion' }
+      ],
+      videoNote: 'Unit별 받아쓰기·토론 해설 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm10', cat: 'trend', catLabel: '시사·트렌드', no: 'M–10',
+      title: '시사·트렌드 듣기 오디오 — Unit 11',
+      tagline: 'AI 스마트 안경 시험 부정행위 — 받아쓰기 뉴스 72초 · 2인 대화 59초',
+      meta: ['MP3 2편', '약 2분', '2026. 12. 18'],
+      desc: 'Unit 11 본문을 그대로 담은 1인 앵커 받아쓰기 뉴스와, 핵심 어휘·shouldn’t have / could have 표현을 녹인 남녀 2인 대화 오디오입니다. 받아쓰기로 모르는 소리를 진단하고, 대화로 Modal + have p.p.를 말해 보는 수업 자료입니다.',
+      bullets: [
+        'Felix_English_Unit11_Dictation_News.mp3 — 1인 앵커 받아쓰기 · 72초',
+        'Felix_English_Unit11_Dialogue.mp3 — 남녀 2인 대화 · 59초',
+        '표현 — should(n’t) have p.p. · could have p.p.',
+        '스크립트와 정답은 ‘시사·트렌드 수업교재 11주제’ Appendix II에 있습니다'
+      ],
+      previewTitle: '트랙 미리보기',
+      preview: [
+        { k: '받아쓰기 뉴스', v: 'Unit 11 본문 그대로 · 약 72초 · 모르는 소리 찾기' },
+        { k: '2인 대화', v: '핵심 어휘와 should’ve / could’ve를 대화로 · 약 59초' },
+        { k: '연결 자료', v: '시사·트렌드 수업교재 11주제 Appendix II 스크립트' }
+      ],
+      videoNote: 'Unit 11 받아쓰기 풀이 영상이 준비 중입니다.',
+      videoStatus: '준비 중'
+    },
+    {
+      id: 'm11', cat: 'vocab', catLabel: '어휘·단어', no: 'M–11',
+      title: '생활영어 필수단어장 400',
+      tagline: '동사 100(3단변화) · 명사 100 · 형용사 100 · 부사 100 — 영영 뜻풀이 + 예문 + 실전 100문항 + Appendix',
+      meta: ['53쪽', 'A4 PDF', '2026. 12. 19'],
+      desc: '생활영어에 바로 쓰는 필수 단어 400개를 품사별로 100개씩 담았습니다. 동사 100개는 불규칙 61개·규칙 39개의 3단변화를 함께 실었고, 모든 단어에 영영사전식 뜻풀이(EN)와 생활영어 예문(EX)을 달았습니다. 파트마다 100단어 WORD CHECKLIST와 실전 연습문제 25문항(총 100문항)을 넣었고, 정답과 해설은 뒤쪽 Appendix(49–52쪽)에 분리해 두었습니다.',
+      bullets: [
+        'Part 01 Essential Verbs 100 — 3단변화(불규칙 61 · 규칙 39) · 실전 25문항',
+        'Part 02 Essential Nouns 100 · Part 03 Essential Adjectives 100 · Part 04 Essential Adverbs 100 — 각 실전 25문항',
+        '단어 카드 — 표제어 · 3단변화 배지 · 핵심 한글 뜻 + EN 영영사전식 뜻풀이 + EX 생활영어 예문',
+        '파트마다 100단어 WORD CHECKLIST · 실전 연습문제 총 100문항 · Appendix 정답 및 해설(p. 49–52)'
+      ],
+      previewTitle: '구성 미리보기',
+      preview: [
+        { k: 'PART 01 · VERBS 100', v: '동사 100 — 3단변화(V1–V2–V3) · 실전 25문항 (p. 5–15)' },
+        { k: 'PART 02–04', v: '명사 100 (p. 16–26) · 형용사 100 (p. 27–37) · 부사 100 (p. 38–48)' },
+        { k: 'WORD CARD', v: '표제어 + 3단변화 배지 + 핵심 한글 뜻 / EN 뜻풀이 / EX 생활영어 예문' },
+        { k: 'APPENDIX', v: '실전 연습문제 정답 및 해설 100문항 (p. 49–52) · 마치며 (p. 53)' }
+      ],
+      videoNote: '품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.',
+      videoStatus: '준비 중'
+    }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------------- Materials grid & filters ---------------- */
+  var grid = doc.getElementById('mat-grid');
+  var tabs = Array.prototype.slice.call(doc.querySelectorAll('.filter-tab'));
+  var countEl = doc.getElementById('mat-count');
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var currentFilter = 'all';
+
+  function countFor(cat) {
+    if (cat === 'all') return MATERIALS.length;
+    return MATERIALS.filter(function (m) { return m.cat === cat; }).length;
+  }
+
+  function renderTabs() {
+    tabs.forEach(function (t) {
+      var f = t.getAttribute('data-filter');
+      var n = t.querySelector('.tab-n');
+      if (n) n.textContent = countFor(f);
+      t.setAttribute('aria-pressed', f === currentFilter ? 'true' : 'false');
+    });
+  }
+
+  function renderMaterials() {
+    var list = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(function (m) { return m.cat === currentFilter; });
+    var html = '';
+    list.forEach(function (m) {
+      html += '<button class="mat-card" type="button" data-id="' + m.id + '" aria-haspopup="dialog">' +
+        '<span class="mat-top">' +
+          '<span class="mat-cat"><i class="cat-dot cat-' + m.cat + '" aria-hidden="true"></i>' + esc(m.catLabel) + '</span>' +
+          '<span class="mat-no" aria-hidden="true">' + esc(m.no) + '</span>' +
+        '</span>' +
+        '<span class="mat-title">' + esc(m.title) + '</span>' +
+        '<span class="mat-line">' + esc(m.tagline) + '</span>' +
+        '<span class="mat-meta">' + m.meta.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>' +
+        '<span class="mat-more">구성 · 미리보기 ' + arrow + '</span>' +
+      '</button>';
+    });
+    grid.innerHTML = html;
+    countEl.textContent = list.length + '개의 자료';
+    Array.prototype.forEach.call(grid.querySelectorAll('.mat-card'), function (b) {
+      b.addEventListener('click', function () { openMat(b.getAttribute('data-id')); });
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      currentFilter = t.getAttribute('data-filter');
+      renderTabs();
+      renderMaterials();
+    });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var i = tabs.indexOf(t);
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  /* ---------------- Modal ---------------- */
+  var modal = doc.getElementById('mat-modal');
+  var sheet = doc.getElementById('modal-sheet');
+  var closeBtn = doc.getElementById('modal-close');
+  var lastFocus = null;
+  var currentMat = null;
+
+  function setModalField(id, text) { doc.getElementById(id).textContent = text; }
+
+  function openMat(id) {
+    var m = null;
+    for (var i = 0; i < MATERIALS.length; i++) { if (MATERIALS[i].id === id) { m = MATERIALS[i]; break; } }
+    if (!m) return;
+    lastFocus = doc.activeElement;
+
+    doc.getElementById('modal-cat').innerHTML =
+      '<i class="cat-dot cat-' + m.cat + '" aria-hidden="true"></i>' + esc(m.catLabel) +
+      '<span class="sep" aria-hidden="true">·</span><span>' + esc(m.no) + '</span>';
+    setModalField('modal-title', m.title);
+    doc.getElementById('modal-meta').innerHTML = m.meta.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    setModalField('modal-desc', m.desc);
+    doc.getElementById('modal-bullets').innerHTML = m.bullets.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    setModalField('modal-preview-title', m.previewTitle || '미리보기');
+    doc.getElementById('modal-preview').innerHTML = m.preview.map(function (p) {
+      return '<div class="pv-row"><span class="pv-k">' + esc(p.k) + '</span><span class="pv-v">' + esc(p.v) + '</span></div>';
+    }).join('');
+    setModalField('modal-video-note', m.videoNote || '자료별 풀이 영상은 업데이트되는 대로 열립니다.');
+    setModalField('modal-video-status', m.videoStatus || '준비 중');
+
+    currentMat = m;
+
+    modal.hidden = false;
+    doc.body.classList.add('modal-open');
+    sheet.scrollTop = 0;
+    closeBtn.focus();
+  }
+
+  function closeMat() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    doc.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
+  }
+
+  closeBtn.addEventListener('click', closeMat);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeMat(); });
+
+  doc.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeMat(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = Array.prototype.slice.call(sheet.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.hidden && el.offsetParent !== null;
+    });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------------- Pillar accordions ---------------- */
+  Array.prototype.forEach.call(doc.querySelectorAll('.pillar-head'), function (btn) {
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var body = doc.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (body) body.hidden = expanded;
+      var txt = btn.querySelector('.pillar-toggle-text');
+      if (txt) txt.textContent = expanded ? '예시 보기' : '접기';
+    });
+  });
+
+  /* ---------------- Q&A / Review posts (localStorage) ---------------- */
+  var POST_PREFIX = 'fe_home_post_v1_';
+  var form = doc.getElementById('post-form');
+  var nameInput = doc.getElementById('f-name');
+  var fieldSelect = doc.getElementById('f-field');
+  var textInput = doc.getElementById('f-text');
+  var counter = doc.getElementById('f-count');
+  var msg = doc.getElementById('form-msg');
+  var ratingRow = doc.getElementById('rating-row');
+  var starsInput = doc.getElementById('stars-input');
+  var userReviews = doc.getElementById('user-reviews');
+  var qList = doc.getElementById('q-list');
+  var qEmpty = doc.getElementById('q-empty');
+  var segBtns = Array.prototype.slice.call(doc.querySelectorAll('.seg-btn'));
+  var currentType = 'review';
+
+  var starSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>';
+  var trashSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+
+  function paintStars(rating) {
+    var n = Number(rating) || 0;
+    starsInput.setAttribute('data-rating', String(n));
+    Array.prototype.forEach.call(starsInput.querySelectorAll('label'), function (lab, idx) {
+      if (idx < n) lab.classList.add('on'); else lab.classList.remove('on');
+    });
+  }
+
+  Array.prototype.forEach.call(starsInput.querySelectorAll('input'), function (inp) {
+    inp.addEventListener('change', function () { paintStars(inp.value); });
+  });
+
+  function setType(type) {
+    currentType = type;
+    segBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false');
+    });
+    ratingRow.hidden = type !== 'review';
+    textInput.placeholder = type === 'review'
+      ? '수강 후기를 남겨 주세요. 어떤 점이 도움이 됐는지 적어 주시면 좋아요.'
+      : '수업에 궁금한 점을 남겨 주세요. (관심 분야, 목표, 편한 시간대 등)';
+  }
+
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+  });
+
+  textInput.addEventListener('input', function () {
+    counter.textContent = textInput.value.length + ' / 500';
+  });
+
+  function showMsg(text, isErr) {
+    msg.textContent = text;
+    if (isErr) msg.classList.add('err'); else msg.classList.remove('err');
+  }
+
+  /* ---------------- 자료 요청 → 질문 폼 자동 채움 ---------------- */
+  var CAT_TO_FIELD = { toeic: '토익스피킹', ielts: 'IELTS', grammar: '문법·시제', trend: '시사·트렌드', vocab: '어휘·단어' };
+  var reqBtn = doc.getElementById('mat-req-btn');
+  var askBtn = doc.getElementById('ask-btn');
+
+  function prefillRequest(m) {
+    closeMat();
+    setType('question');
+    if (CAT_TO_FIELD[m.cat]) fieldSelect.value = CAT_TO_FIELD[m.cat];
+    textInput.value = '「' + m.title + '」 자료를 받고 싶어요.';
+    counter.textContent = textInput.value.length + ' / 500';
+    var writeBox = doc.getElementById('write');
+    if (writeBox && typeof writeBox.scrollIntoView === 'function') {
+      writeBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    try { textInput.focus({ preventScroll: true }); } catch (err) { textInput.focus(); }
+    showMsg('요청 내용을 아래에 채워 두었어요. 확인하고 ‘등록하기’를 눌러 주세요.');
+  }
+
+  if (reqBtn) {
+    reqBtn.addEventListener('click', function () { if (currentMat) prefillRequest(currentMat); });
+  }
+  if (askBtn) {
+    askBtn.addEventListener('click', function () {
+      setType('question');
+      try { textInput.focus({ preventScroll: true }); } catch (err) { textInput.focus(); }
+      if (typeof textInput.scrollIntoView === 'function') {
+        textInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function readPosts() {
+    var posts = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (!key || key.indexOf(POST_PREFIX) !== 0) continue;
+        try {
+          var p = JSON.parse(localStorage.getItem(key));
+          if (p && p.text) { p._key = key; posts.push(p); }
+        } catch (err) { /* skip broken */ }
+      }
+    } catch (err) { return []; }
+    posts.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return posts;
+  }
+
+  function starRow(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += '<svg class="' + (i <= n ? '' : 'off') + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>';
+    }
+    return out;
+  }
+
+  function renderPosts() {
+    var posts = readPosts();
+    var reviewHtml = '';
+    var qHtml = '';
+    var qCount = 0;
+
+    posts.forEach(function (p) {
+      var isReview = p.type === 'review';
+      var rating = isReview ? Math.max(1, Math.min(5, Number(p.rating) || 5)) : 0;
+      var by = esc(p.name || '익명') + ' · ' + fmtTime(p.ts || Date.now()) + '<span class="badge">방문자</span>';
+      if (isReview) {
+        reviewHtml += '<article class="review">' +
+          '<div class="review-top">' +
+            '<span class="stars" aria-label="별점 ' + rating + '점">' + starRow(rating) + '</span>' +
+            '<span class="review-field">' + esc(p.field || '기타') + '</span>' +
+          '</div>' +
+          '<p class="review-text">“' + esc(p.text) + '”</p>' +
+          '<div class="review-foot"><p class="review-by">' + by + '</p>' +
+            '<button class="post-del" type="button" data-key="' + esc(p._key) + '" aria-label="이 후기 삭제">' + trashSvg + ' 삭제</button></div>' +
+        '</article>';
+      } else {
+        qCount++;
+        qHtml += '<article class="q-card">' +
+          '<div class="q-card-top"><span class="q-mark" aria-hidden="true">Q.</span>' +
+            '<span class="review-field">' + esc(p.field || '기타') + '</span></div>' +
+          '<p class="q-text">' + esc(p.text) + '</p>' +
+          '<div class="review-foot"><p class="review-by">' + by + '</p>' +
+            '<button class="post-del" type="button" data-key="' + esc(p._key) + '" aria-label="이 질문 삭제">' + trashSvg + ' 삭제</button></div>' +
+        '</article>';
+      }
+    });
+
+    userReviews.innerHTML = reviewHtml;
+    qList.innerHTML = qHtml;
+    qEmpty.hidden = qCount > 0;
+
+    Array.prototype.forEach.call(doc.querySelectorAll('.post-del'), function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-key');
+        try { localStorage.removeItem(key); } catch (err) {}
+        renderPosts();
+        showMsg('삭제했어요.');
+      });
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = textInput.value.trim();
+    if (!text) {
+      showMsg('내용을 입력해 주세요.', true);
+      textInput.focus();
+      return;
+    }
+    var type = currentType;
+    var rating = 0;
+    if (type === 'review') {
+      var checked = doc.querySelector('input[name="rating"]:checked');
+      rating = checked ? Number(checked.value) : 5;
+    }
+    var post = {
+      type: type,
+      name: (nameInput.value.trim() || '익명').slice(0, 24),
+      field: fieldSelect.value,
+      rating: rating,
+      text: text.slice(0, 500),
+      ts: Date.now()
+    };
+    var key = POST_PREFIX + post.ts + '_' + Math.random().toString(36).slice(2, 7);
+    var ok = true;
+    try { localStorage.setItem(key, JSON.stringify(post)); } catch (err) { ok = false; }
+    if (!ok) {
+      showMsg('이 환경에서는 저장할 수 없어요. (읽기 전용 링크일 수 있어요)', true);
+      return;
+    }
+    form.reset();
+    paintStars(5);
+    counter.textContent = '0 / 500';
+    setType('review');
+    renderPosts();
+    showMsg(type === 'review' ? '후기를 등록했어요. 위 목록 맨 위에 보입니다.' : '질문을 등록했어요. 아래 질문 목록에 보입니다.');
+  });
+
+  /* ---------------- PWA: Service Worker & 홈 화면 설치 ---------------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  var installBtn = doc.getElementById('install-btn');
+  var deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+  });
+
+  /* ---------------- Init ---------------- */
+  renderTabs();
+  renderMaterials();
+  paintStars(5);
+  setType('review');
+  renderPosts();
+})();
+</script>
+</body>
+</html>
