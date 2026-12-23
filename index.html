@@ -576,6 +576,37 @@ a { color: inherit; }
 .act-btns .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; }
 .modal-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
 
+/* ---------- 2–4 page visual preview viewer ---------- */
+.pv-viewer { max-width: 430px; margin: 18px auto 0; }
+.pv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.modal h3.pv-title { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--coral); }
+.pv-count { font-size: 12px; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.pv-frame { position: relative; border-radius: 16px; background: #edf0f5; box-shadow: inset 0 0 0 1px var(--rule); padding: 10px; }
+.pv-viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none; }
+.pv-viewport::-webkit-scrollbar { display: none; }
+.pv-viewport:focus-visible { box-shadow: 0 0 0 2px var(--coral); }
+.pv-track { display: flex; align-items: flex-start; gap: 10px; }
+.pv-slide { flex: 0 0 100%; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; scroll-snap-align: center; display: block; border-radius: 8px; }
+.pv-slide img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 10px 24px rgba(12, 24, 42, .12); }
+.pv-slide:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.pv-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .95); color: var(--ink); box-shadow: 0 2px 10px rgba(8, 18, 32, .22); display: grid; place-items: center; cursor: pointer; transition: transform 120ms ease-out, opacity 120ms ease-out; }
+.pv-nav:active { transform: translateY(-50%) scale(.94); }
+.pv-nav[disabled] { opacity: .3; cursor: default; }
+.pv-nav svg { width: 18px; height: 18px; }
+.pv-prev { left: 16px; }
+.pv-next { right: 16px; }
+.pv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.pv-tab { appearance: none; -webkit-appearance: none; border: 1px solid var(--rule); background: var(--paper); color: var(--quiet); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; border-radius: 999px; padding: 0 13px; min-height: 36px; cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out; }
+.pv-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pv-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+.pv-note strong { color: var(--coral); font-weight: 700; }
+.pv-lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(6, 12, 22, .94); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.pv-lightbox[hidden] { display: none; }
+.pv-lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 14px 44px rgba(0, 0, 0, .55); }
+.pv-lightbox-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.pv-lightbox-close svg { width: 20px; height: 20px; }
+@media (max-width: 420px) { .pv-frame { padding: 7px; } .pv-slide img { border-radius: 6px; } .pv-prev { left: 12px; } .pv-next { right: 12px; } .pv-nav { width: 34px; height: 34px; } }
+
 /* ---------- 04 Q&A & Reviews ---------- */
 .qa-contact {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
@@ -1190,6 +1221,22 @@ a { color: inherit; }
     <ul class="modal-meta" id="modal-meta"></ul>
     <p class="modal-desc" id="modal-desc"></p>
 
+    <div class="pv-viewer" id="modal-gallery" hidden>
+      <div class="pv-head">
+        <h3 class="pv-title">페이지 미리보기</h3>
+        <span class="pv-count" id="pv-count" aria-live="polite"></span>
+      </div>
+      <div class="pv-frame">
+        <div class="pv-viewport" id="pv-viewport" tabindex="0" role="group" aria-label="자료 페이지 미리보기 — 좌우로 넘기기">
+          <div class="pv-track" id="pv-track"></div>
+        </div>
+        <button class="pv-nav pv-prev" type="button" id="pv-prev" aria-label="이전 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="pv-nav pv-next" type="button" id="pv-next" aria-label="다음 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="pv-tabs" id="pv-tabs" role="group" aria-label="미리보기 페이지 선택"></div>
+      <p class="pv-note"><strong>이 자료는 오픈카톡으로 전체 받아보실 수 있어요.</strong> 이미지를 누르면 크게 볼 수 있습니다. 옆으로 넘기거나 위 탭으로 페이지를 바꿔 보세요.</p>
+    </div>
+
     <div class="mat-actions">
       <div class="act-row">
         <div class="act-copy">
@@ -1217,6 +1264,10 @@ a { color: inherit; }
     <div class="preview" id="modal-preview"></div>
 
     <p class="modal-note">‘오픈카톡으로 자료 요청하기’를 누르면 카카오톡 오픈채팅이 새 창으로 열려 바로 요청할 수 있습니다. ‘질문 폼에 채우기’를 누르면 아래 ‘질문·후기 남기기’ 폼에 요청 내용이 자동으로 채워지고, 등록한 글은 이 브라우저에만 저장됩니다.</p>
+  </div>
+  <div class="pv-lightbox" id="pv-lightbox" hidden>
+    <button class="pv-lightbox-close" type="button" id="pv-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img id="pv-lightbox-img" alt="">
   </div>
 </div>
 
@@ -2604,6 +2655,43 @@ a { color: inherit; }
     });
   }
 
+  /* ---------------- Page previews (assets/previews/<slug>/pN.webp) ---------------- */
+  var PREVIEWS = {
+    m1: { slug: "toeic-speaking-part1-5", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m2: { slug: "toeic-speaking-mock5", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m3: { slug: "toeic-speaking-mock5-vol2", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m4: { slug: "toeic-speaking-latest-trends", labels: ["수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m5: { slug: "ielts-listening-vol1", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m6: { slug: "ielts-listening-vol2", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m7: { slug: "ielts-academic-listening-vol3", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m8: { slug: "ielts-academic-speaking", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m9: { slug: "ielts-academic-reading-writing", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m10: { slug: "ielts-speaking-part1-2", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m11: { slug: "12-tenses-workbook", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m12: { slug: "grammar-tenses-portrait-a4", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m13: { slug: "situation-tense-mock-test", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m14: { slug: "grammar-tenses-slides", labels: ["수업 1", "수업 2", "수업 3"], w: 760, h: 428 },
+    m15: { slug: "noun-phrase-sample", labels: ["수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m16: { slug: "modal-have-pp-workbook", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m17: { slug: "current-affairs-27", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m18: { slug: "current-affairs-11", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m19: { slug: "ai-smart-glasses-dialogue", labels: ["소개", "수업 1", "수업 2"], w: 760, h: 1075 },
+    m20: { slug: "vocab-basic-400", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m21: { slug: "vocab-intermediate-400", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m22: { slug: "vocab-advanced-400", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m23: { slug: "real-street-english-level1", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m24: { slug: "real-street-english-level2", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m25: { slug: "real-street-english-level3", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m26: { slug: "what-would-you-do", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m27: { slug: "where-has-anthony-gone", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m28: { slug: "paraphrasing", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m29: { slug: "general-english-speaking-16", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m30: { slug: "opic-3books", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m31: { slug: "world-raw-english-a4", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1075 },
+    m32: { slug: "world-raw-english-book", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1125 },
+    m33: { slug: "classic-slang-idioms-2026", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1125 }
+  };
+
   /* ---------------- Materials grid & filters ---------------- */
   var grid = doc.getElementById('mat-grid');
   var tabs = Array.prototype.slice.call(doc.querySelectorAll('.filter-tab'));
@@ -2670,6 +2758,119 @@ a { color: inherit; }
   var lastFocus = null;
   var currentMat = null;
 
+  /* ---------------- Modal page preview gallery ---------------- */
+  var pvGallery = doc.getElementById('modal-gallery');
+  var pvViewport = doc.getElementById('pv-viewport');
+  var pvTrack = doc.getElementById('pv-track');
+  var pvTabs = doc.getElementById('pv-tabs');
+  var pvCount = doc.getElementById('pv-count');
+  var pvPrev = doc.getElementById('pv-prev');
+  var pvNext = doc.getElementById('pv-next');
+  var pvLightbox = doc.getElementById('pv-lightbox');
+  var pvLightboxImg = doc.getElementById('pv-lightbox-img');
+  var pvLightboxClose = doc.getElementById('pv-lightbox-close');
+  var pvSlides = [];
+  var pvActive = 0;
+  var pvScrollRaf = 0;
+
+  function pvSlideTarget(i) {
+    var slide = pvSlides[i];
+    if (!slide) return 0;
+    return pvViewport.scrollLeft + (slide.getBoundingClientRect().left - pvViewport.getBoundingClientRect().left);
+  }
+
+  function pvSetActive(i, scroll) {
+    if (!pvSlides.length) return;
+    i = Math.max(0, Math.min(pvSlides.length - 1, i));
+    pvActive = i;
+    pvCount.textContent = (i + 1) + ' / ' + pvSlides.length;
+    pvPrev.disabled = (i === 0);
+    pvNext.disabled = (i === pvSlides.length - 1);
+    Array.prototype.forEach.call(pvTabs.querySelectorAll('.pv-tab'), function (tab, idx) {
+      tab.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+    });
+    if (scroll) pvViewport.scrollTo({ left: pvSlideTarget(i), behavior: 'smooth' });
+  }
+
+  function pvShowLightbox(img) {
+    pvLightboxImg.src = img.currentSrc || img.src;
+    pvLightboxImg.alt = img.alt || '미리보기 이미지';
+    pvLightbox.hidden = false;
+    pvLightboxClose.focus();
+  }
+
+  function pvHideLightbox() {
+    if (pvLightbox.hidden) return;
+    pvLightbox.hidden = true;
+    pvLightboxImg.removeAttribute('src');
+    var tab = pvTabs.querySelector('.pv-tab[aria-pressed="true"]');
+    if (tab) tab.focus();
+  }
+
+  function pvRender(m) {
+    var pv = PREVIEWS[m.id];
+    pvSlides = [];
+    pvTrack.innerHTML = '';
+    pvTabs.innerHTML = '';
+    pvLightbox.hidden = true;
+    pvLightboxImg.removeAttribute('src');
+    if (!pv || !pv.labels || !pv.labels.length) { pvGallery.hidden = true; return; }
+    pvGallery.hidden = false;
+    var html = '';
+    var tabHtml = '';
+    for (var i = 0; i < pv.labels.length; i++) {
+      var src = 'assets/previews/' + pv.slug + '/p' + (i + 1) + '.webp';
+      var label = pv.labels[i];
+      var alt = m.title + ' — ' + label + ' 미리보기';
+      html += '<button class="pv-slide" type="button" data-i="' + i + '" aria-label="' + esc(alt) + ' 크게 보기">' +
+        '<img src="' + esc(src) + '" width="' + pv.w + '" height="' + pv.h + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">' +
+      '</button>';
+      tabHtml += '<button class="pv-tab" type="button" data-i="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(label) + '</button>';
+    }
+    pvTrack.innerHTML = html;
+    pvTabs.innerHTML = tabHtml;
+    pvSlides = Array.prototype.slice.call(pvTrack.querySelectorAll('.pv-slide'));
+    pvViewport.scrollLeft = 0;
+    pvSetActive(0, false);
+    Array.prototype.forEach.call(pvSlides, function (slide) {
+      slide.addEventListener('click', function () {
+        var img = slide.querySelector('img');
+        if (img) pvShowLightbox(img);
+      });
+    });
+    Array.prototype.forEach.call(pvTabs.querySelectorAll('.pv-tab'), function (tab) {
+      tab.addEventListener('click', function () {
+        pvSetActive(Number(tab.getAttribute('data-i')), true);
+      });
+    });
+  }
+
+  pvPrev.addEventListener('click', function () { pvSetActive(pvActive - 1, true); });
+  pvNext.addEventListener('click', function () { pvSetActive(pvActive + 1, true); });
+  pvViewport.addEventListener('scroll', function () {
+    if (pvScrollRaf) return;
+    pvScrollRaf = window.requestAnimationFrame(function () {
+      pvScrollRaf = 0;
+      if (!pvSlides.length) return;
+      var vr = pvViewport.getBoundingClientRect();
+      var center = vr.left + vr.width / 2;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < pvSlides.length; i++) {
+        var r = pvSlides[i].getBoundingClientRect();
+        var d = Math.abs((r.left + r.width / 2) - center);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      if (best !== pvActive) pvSetActive(best, false);
+    });
+  }, { passive: true });
+  pvViewport.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pvSetActive(pvActive - 1, true); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); pvSetActive(pvActive + 1, true); }
+  });
+  pvLightboxClose.addEventListener('click', pvHideLightbox);
+  pvLightbox.addEventListener('click', function (e) { if (e.target === pvLightbox) pvHideLightbox(); });
+
   function setModalField(id, text) { doc.getElementById(id).textContent = text; }
 
   function openMat(id) {
@@ -2693,6 +2894,7 @@ a { color: inherit; }
     setModalField('modal-video-status', m.videoStatus || '준비 중');
 
     currentMat = m;
+    pvRender(m);
 
     modal.hidden = false;
     doc.body.classList.add('modal-open');
@@ -2702,6 +2904,11 @@ a { color: inherit; }
 
   function closeMat() {
     if (modal.hidden) return;
+    pvLightbox.hidden = true;
+    pvLightboxImg.removeAttribute('src');
+    pvTrack.innerHTML = '';
+    pvTabs.innerHTML = '';
+    pvSlides = [];
     modal.hidden = true;
     doc.body.classList.remove('modal-open');
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
@@ -2713,9 +2920,15 @@ a { color: inherit; }
 
   doc.addEventListener('keydown', function (e) {
     if (modal.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeMat(); return; }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (!pvLightbox.hidden) { pvHideLightbox(); return; }
+      closeMat();
+      return;
+    }
     if (e.key !== 'Tab') return;
-    var focusables = Array.prototype.slice.call(sheet.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+    var scope = pvLightbox.hidden ? sheet : pvLightbox;
+    var focusables = Array.prototype.slice.call(scope.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')).filter(function (el) {
       return !el.hidden && el.offsetParent !== null;
     });
     if (!focusables.length) return;
