@@ -194,6 +194,8 @@ a { color: inherit; }
   transition: color 140ms ease-out;
 }
 .site-nav a:hover { color: var(--ink); }
+.site-nav a.nav-extra { display: none; }
+.nav-short, .cta-short { display: none; }
 .head-cta { display: none; }
 @media (min-width: 820px) {
   .head-cta {
@@ -203,6 +205,47 @@ a { color: inherit; }
     transition: transform 120ms ease-out;
   }
   .head-cta:active { transform: scale(.97); }
+}
+@media (min-width: 920px) {
+  .site-nav a.nav-extra { display: inline-flex; }
+}
+/* Mobile / small screens: 2-row sticky header — row 1 logo + 문의, row 2 all 5 sections */
+@media (max-width: 640px) {
+  .head-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand cta" "nav nav";
+    gap: 0 10px;
+    min-height: 0;
+  }
+  .brand { grid-area: brand; min-height: 42px; }
+  .brand-mark { width: 27px; height: 27px; font-size: 18px; border-radius: 7px; }
+  .brand-word { font-size: 16.5px; }
+  .head-cta {
+    grid-area: cta; display: inline-flex; align-items: center; justify-content: center; align-self: center;
+    min-height: 32px; padding: 0 13px; border-radius: 999px;
+    background: var(--ink); color: var(--on-ink);
+    font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .cta-long { display: none; }
+  .cta-short { display: inline; }
+  .site-nav {
+    grid-area: nav; width: 100%; margin-left: 0;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    overflow: visible; border-top: 1px solid var(--rule);
+  }
+  .site-nav a {
+    justify-content: center; min-height: 44px; padding: 0 2px;
+    font-size: 13px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .site-nav a.nav-extra { display: none; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  #main > section[id], #main > * [id] { scroll-margin-top: 102px; }
+}
+@media (max-width: 400px) {
+  .brand-word { font-size: 15.5px; }
+  .site-nav a { font-size: 12.5px; }
 }
 
 /* ---------- Hero (the cover) ---------- */
@@ -265,17 +308,6 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .hero-facts { column-gap: 14px; row-gap: 4px; }
   .hero-facts li + li::before { content: none; }
-}
-
-@media (max-width: 480px) {
-  .brand-word { font-size: 15px; }
-  .site-nav { gap: 2px; }
-  .site-nav a { padding: 0 4px; font-size: 12.5px; }
-  .site-nav a[href="#about"], .site-nav a[href="#philosophy"], .site-nav a[href="#community"] { display: none; }
-}
-@media (max-width: 400px) {
-  .site-nav a { padding: 0 3px; font-size: 12px; }
-  .brand-word { font-size: 14.5px; }
 }
 
 .hero-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -633,8 +665,81 @@ a { color: inherit; }
 .share-status.err { color: var(--coral); }
 @media (max-width: 640px) {
   .share-side { align-items: stretch; flex-basis: 100%; }
-  .share-actions .btn { flex: 1 1 150px; }
+  .share-actions .btn { flex: 1 1 118px; }
   .share-status { text-align: left; }
+}
+/* v9 — compact share strip inside each section (today / quiz / listening / materials / reviews) */
+.share-strip { margin: clamp(22px, 3.2vw, 34px) 0 0; min-width: 0; }
+.share-strip .share-card { padding: clamp(15px, 2.2vw, 22px) clamp(16px, 2.4vw, 24px); }
+.share-strip .share-title { font-size: clamp(17px, 2.1vw, 21px); }
+.share-strip .share-desc { font-size: 13.5px; }
+.share-link { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.share-link:hover { color: var(--amber); }
+.share-title .share-benefit { white-space: nowrap; }
+@media (max-width: 400px) {
+  .share-title .share-benefit { white-space: normal; }
+}
+/* ---------- Soomgo promotion banner (v9) — right below the hero, above #today ---------- */
+.soomgo-band {
+  background: linear-gradient(180deg, #E9F7F1 0%, #D8F0E6 100%);
+  border-bottom: 1px solid rgba(11, 122, 95, .22);
+  padding-block: clamp(18px, 2.6vw, 28px);
+}
+.soomgo-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  padding: clamp(16px, 2.4vw, 24px) clamp(16px, 2.6vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #FFFFFF 0%, #EAF8F2 100%);
+  border: 1px solid rgba(11, 122, 95, .30);
+  box-shadow: 0 10px 24px rgba(11, 122, 95, .10);
+}
+@media (prefers-color-scheme: dark) {
+  .soomgo-band { background: linear-gradient(180deg, #0F3038 0%, #0D2534 100%); border-bottom-color: rgba(124, 199, 207, .22); }
+  .soomgo-card {
+    background:
+      radial-gradient(120% 160% at 100% 0%, rgba(124, 199, 207, .16) 0%, rgba(124, 199, 207, 0) 55%),
+      linear-gradient(135deg, #143B45 0%, #12303F 100%);
+    border-color: rgba(124, 199, 207, .34);
+    box-shadow: none;
+  }
+}
+.soomgo-copy { flex: 1 1 360px; min-width: 0; }
+.soomgo-kicker { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-family: var(--display); font-style: italic; font-size: 12.5px; font-weight: 600; letter-spacing: .05em; color: #0A7A5E; }
+.soomgo-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0BA57F; flex: none; }
+.soomgo-title { margin: 5px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2.4vw, 25px); line-height: 1.3; color: var(--ink); }
+.soomgo-fact {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 4px;
+  margin: 10px 0 0; padding: 5px 12px; border-radius: 999px;
+  background: rgba(11, 122, 95, .10); color: #0A5E49;
+  font-size: 13px; font-weight: 700; line-height: 1.5;
+}
+.soomgo-fact b { font-weight: 800; }
+.soomgo-star { color: #C98A0A; font-weight: 800; }
+.soomgo-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--quiet); }
+.soomgo-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 1 auto; min-width: 0; }
+.soomgo-cta {
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  background: #0B8A6A; color: #FFFFFF; box-shadow: 0 6px 14px rgba(11, 138, 106, .22);
+  font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.soomgo-cta:hover { background: #0A7A5E; }
+.soomgo-kakao { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 700; color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+.soomgo-kakao:hover { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .soomgo-kicker { color: #7CC7CF; }
+  .soomgo-kicker::before { background: #7CC7CF; }
+  .soomgo-fact { background: rgba(124, 199, 207, .14); color: #C6ECEC; }
+  .soomgo-star { color: #F0C36A; }
+  .soomgo-cta { background: #2FA98B; color: #06231C; box-shadow: none; }
+  .soomgo-cta:hover { background: #3FB99B; }
+}
+@media (max-width: 640px) {
+  .soomgo-side { align-items: stretch; flex-basis: 100%; gap: 4px; }
+  .soomgo-cta { width: 100%; white-space: normal; text-align: center; }
+  .soomgo-kakao { justify-content: center; min-height: 38px; }
+  .soomgo-fact { font-size: 12.5px; padding: 5px 11px; }
 }
 
 /* ---------- Daily Listening Dictation (2026-12-24) ---------- */
@@ -1033,14 +1138,15 @@ a { color: inherit; }
       <span class="brand-word">Felix English</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#today">오늘의 표현</a>
-      <a href="#quiz">오늘의 퀴즈</a>
-      <a href="#about">소개</a>
-      <a href="#philosophy">철학</a>
-      <a href="#materials">자료실</a>
-      <a href="#community">질문·리뷰</a>
+      <a href="#today" aria-label="오늘의 표현"><span class="nav-long">오늘의 표현</span><span class="nav-short" aria-hidden="true">표현</span></a>
+      <a href="#quiz" aria-label="오늘의 시험 퀴즈"><span class="nav-long">오늘의 퀴즈</span><span class="nav-short" aria-hidden="true">퀴즈</span></a>
+      <a href="#listening" aria-label="오늘의 리스닝 받아쓰기"><span class="nav-long">리스닝</span><span class="nav-short" aria-hidden="true">리스닝</span></a>
+      <a class="nav-extra" href="#about">소개</a>
+      <a class="nav-extra" href="#philosophy">철학</a>
+      <a href="#materials" aria-label="자료실"><span class="nav-long">자료실</span><span class="nav-short" aria-hidden="true">자료실</span></a>
+      <a href="#community" aria-label="수강생 후기"><span class="nav-long">후기</span><span class="nav-short" aria-hidden="true">후기</span></a>
     </nav>
-    <a class="head-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅으로 문의하기">수업 문의</a>
+    <a class="head-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅으로 문의하기"><span class="cta-long">수업 문의</span><span class="cta-short" aria-hidden="true">문의</span></a>
   </div>
 </header>
 
@@ -1085,6 +1191,24 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ============ SOOMGO PROMOTION BANNER (v9) ============ -->
+  <section class="soomgo-band" id="soomgo" aria-labelledby="soomgo-title">
+    <div class="wrap">
+      <div class="soomgo-card">
+        <div class="soomgo-copy">
+          <p class="soomgo-kicker">숨고 · Soomgo</p>
+          <h2 class="soomgo-title" id="soomgo-title">숨고에서도 수업 신청과 리뷰 확인이 가능해요.</h2>
+          <p class="soomgo-fact">숨고(Soomgo) 평균 <span class="soomgo-star">★4.9</span> · 실제 수강생 리뷰 <b>56개</b></p>
+          <p class="soomgo-desc">오픈카톡으로 바로 물어보셔도 좋고, 숨고에서 실제 후기 56개 먼저 보셔도 됩니다.</p>
+        </div>
+        <div class="soomgo-side">
+          <a class="btn soomgo-cta" href="https://www.soomgo.com/profile/users/8030350" target="_blank" rel="noopener noreferrer">숨고 프로필 보러 가기 <span aria-hidden="true">→</span></a>
+          <a class="soomgo-kakao" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">또는 오픈카톡으로 바로 문의하기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
   <section class="today-band" id="today" aria-labelledby="today-title">
     <div class="wrap today-grid">
@@ -1110,6 +1234,31 @@ a { color: inherit; }
         <p class="today-bye">오늘도 건강하고 행복한 하루 되세요!<span class="today-sign">— Felix</span></p>
       </article>
       <!-- DAILY:END -->
+    </div>
+
+    <div class="wrap">
+      <section class="share-band share-strip" id="share-today" data-share-section="today" aria-labelledby="share-today-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-today-title">오늘의 표현을 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="오늘의 표현 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="오늘의 표현 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1404,25 +1553,25 @@ a { color: inherit; }
       <!-- QUIZ:END -->
 
       <!-- SHARE:START -->
-      <section class="share-band" id="share" aria-labelledby="share-title">
+      <section class="share-band" id="share" data-share-section="quiz" aria-labelledby="share-title">
         <div class="share-card">
           <div class="share-copy">
-            <p class="share-kicker">Share with a Friend</p>
-            <h3 class="share-title" id="share-title">영어 공부하는 친구와 함께 보세요!</h3>
-            <p class="share-desc">매일 새 표현과 시험 퀴즈가 올라오는 Felix English를 친구에게 공유해 보세요.</p>
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-title">오늘의 시험 퀴즈를 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
           </div>
           <div class="share-side">
             <div class="share-actions">
-              <button class="btn btn-ink" type="button" id="share-btn">
+              <button class="btn btn-ink js-share-btn" id="share-btn" type="button" aria-label="오늘의 시험 퀴즈 공유하기">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
                 공유하기
               </button>
-              <button class="btn btn-line" type="button" id="copy-link-btn">
+              <button class="btn btn-line js-copy-btn" id="copy-link-btn" type="button" aria-label="오늘의 시험 퀴즈 링크 복사">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
                 링크 복사
               </button>
             </div>
-            <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+            <p class="share-status js-share-status" id="share-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -1546,6 +1695,28 @@ a { color: inherit; }
       </section>
       <!-- LISTENING:END -->
 
+      <section class="share-band share-strip" id="share-listening" data-share-section="listening" aria-labelledby="share-listening-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-listening-title">오늘의 리스닝 받아쓰기를 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="오늘의 리스닝 받아쓰기 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="오늘의 리스닝 받아쓰기 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
 
       <div class="mat-controls">
         <div class="filter-tabs" role="group" aria-label="자료 분류">
@@ -1563,6 +1734,29 @@ a { color: inherit; }
 
       <div class="mat-grid" id="mat-grid"></div>
       <p class="mat-note">자료 카드를 눌러 구성을 확인한 뒤 ‘오픈카톡으로 자료 요청하기’를 누르면 카카오톡 오픈채팅으로 바로 연결됩니다. ‘질문 폼에 채우기’를 누르면 아래 ‘질문 · 후기 남기기’ 폼에 요청 내용이 자동으로 채워집니다.</p>
+
+      <section class="share-band share-strip" id="share-materials" data-share-section="materials" aria-labelledby="share-materials-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-materials-title">마음에 드는 교재를 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="자료실 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="자료실 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -2444,6 +2638,29 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
           <div class="q-list" id="q-list"></div>
         </div>
       </div>
+
+      <section class="share-band share-strip" id="share-community" data-share-section="community" aria-labelledby="share-community-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-community-title">수강생 후기를 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="수강생 후기 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="수강생 후기 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 </main>
@@ -4435,22 +4652,15 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     showMsg(type === 'review' ? '후기를 등록했어요. 위 목록에 보입니다.' : '질문을 등록했어요. 아래 질문 목록에 보입니다.');
   });
 
-  /* ---------------- Share with a friend ---------------- */
-  var SHARE_URL = 'https://junurous0112-star.github.io/Felix-english-lesson/';
-  var SHARE_TEXT = 'Felix English — 매일 오늘의 표현과 OPIc·토익스피킹·IELTS 퀴즈가 올라와요!';
-  var shareBtn = doc.getElementById('share-btn');
-  var copyBtn = doc.getElementById('copy-link-btn');
-  var shareStatus = doc.getElementById('share-status');
-  var shareTimer = null;
-
-  function showShareStatus(text, isErr) {
-    if (!shareStatus) return;
-    shareStatus.textContent = text;
-    shareStatus.classList.toggle('err', !!isErr);
-    shareStatus.classList.add('show');
-    if (shareTimer) clearTimeout(shareTimer);
-    shareTimer = setTimeout(function () { shareStatus.classList.remove('show'); }, 4000);
-  }
+  /* ---------------- Share with a friend (per-section, v9) ---------------- */
+  var SHARE_BASE = 'https://junurous0112-star.github.io/Felix-english-lesson/';
+  var SHARE_SECTIONS = {
+    today: { text: 'Felix English — 오늘의 표현, 매일 살아 있는 영어 한 줄 보러 오세요!' },
+    quiz: { text: 'Felix English — 오늘의 시험 퀴즈(OPIc · 토익스피킹 · IELTS) 같이 풀어 봐요!' },
+    listening: { text: 'Felix English — 오늘의 리스닝 받아쓰기, 같이 들어 봐요!' },
+    materials: { text: 'Felix English — 수업에 바로 쓰는 맞춤 교재 33종, 자료실에서 보세요!' },
+    community: { text: 'Felix English — 실제 수강생 후기 56개를 확인해 보세요!' }
+  };
 
   function legacyCopy(text) {
     try {
@@ -4468,35 +4678,59 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     } catch (err) { return false; }
   }
 
-  function copyShareLink() {
-    var onOk = function () { showShareStatus('링크가 복사됐어요!'); };
-    var onFail = function () {
-      if (legacyCopy(SHARE_URL)) onOk();
-      else showShareStatus('주소창의 링크를 복사해 주세요: ' + SHARE_URL, true);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(SHARE_URL).then(onOk).catch(onFail);
-    } else {
-      onFail();
+  function initShareBanner(band) {
+    var key = band.getAttribute('data-share-section');
+    var info = SHARE_SECTIONS[key] || { text: 'Felix English — 매일 새로운 영어 표현과 시험 퀴즈' };
+    var url = SHARE_BASE + '#' + key;
+    var shareBtn = band.querySelector('.js-share-btn');
+    var copyBtn = band.querySelector('.js-copy-btn');
+    var statusEl = band.querySelector('.js-share-status');
+    var timer = null;
+
+    function showStatus(text, isErr) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.toggle('err', !!isErr);
+      statusEl.classList.add('show');
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { statusEl.classList.remove('show'); }, 4000);
+    }
+
+    function copyShareLink() {
+      var onOk = function () { showStatus('링크가 복사됐어요!'); };
+      var onFail = function () {
+        if (legacyCopy(url)) onOk();
+        else showStatus('주소창의 링크를 복사해 주세요: ' + url, true);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(onOk).catch(onFail);
+      } else {
+        onFail();
+      }
+    }
+
+    if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
+
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: 'Felix English', text: info.text, url: url })
+            .then(function () { showStatus('공유 창을 열었어요!'); })
+            .catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              copyShareLink();
+            });
+        } else {
+          copyShareLink();
+        }
+      });
     }
   }
 
-  if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
-
-  if (shareBtn) {
-    shareBtn.addEventListener('click', function () {
-      if (navigator.share) {
-        navigator.share({ title: 'Felix English', text: SHARE_TEXT, url: SHARE_URL })
-          .then(function () { showShareStatus('공유 창을 열었어요!'); })
-          .catch(function (err) {
-            if (err && err.name === 'AbortError') return;
-            copyShareLink();
-          });
-      } else {
-        copyShareLink();
-      }
-    });
-  }
+  Array.prototype.forEach.call(
+    doc.querySelectorAll('.share-band[data-share-section]'),
+    function (band) { initShareBanner(band); }
+  );
 
   /* ---------------- PWA: Service Worker & 홈 화면 설치 ---------------- */
   if ('serviceWorker' in navigator) {
