@@ -753,8 +753,9 @@ a { color: inherit; }
 .stars { display: inline-flex; gap: 2px; color: var(--coral); }
 .stars svg { width: 15px; height: 15px; }
 .stars svg.off { opacity: .28; }
+.stars svg.half { opacity: .45; }
 .review-field { font-size: 12px; font-weight: 700; color: var(--slate); background: var(--paper-2); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-.review-text { margin: 10px 0 0; font-size: 15px; line-height: 1.72; color: var(--text); }
+.review-text { margin: 10px 0 0; font-size: 15px; line-height: 1.72; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
 .review-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .review-by { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
 .review-foot .review-by { margin: 0; }
@@ -767,6 +768,44 @@ a { color: inherit; }
 .post-del:active { transform: scale(.96); }
 .post-del svg { width: 14px; height: 14px; }
 .reviews-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+
+/* ---------- Soomgo real student reviews ---------- */
+.soomgo-badge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 16px;
+  padding: 15px 18px; min-width: 0;
+}
+.soomgo-badge-main { min-width: 0; }
+.soomgo-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--coral); }
+.soomgo-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); flex: none; }
+.soomgo-score { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.soomgo-avg { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); }
+.soomgo-score .stars svg { width: 17px; height: 17px; }
+.soomgo-count { font-size: 13px; font-weight: 600; color: var(--quiet); }
+.soomgo-count b { color: var(--ink); }
+.soomgo-link {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 13px; font-weight: 700; color: var(--slate); text-decoration: none;
+  padding: 8px 13px; border: 1px solid var(--rule-strong); border-radius: 999px; white-space: nowrap;
+}
+.soomgo-link:hover { background: var(--paper-2); }
+.soomgo-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.soomgo-reviews { display: grid; gap: 12px; }
+.soomgo-reviews[data-expanded="false"] .review:nth-child(n+9) { display: none; }
+.soomgo-more {
+  appearance: none; cursor: pointer; width: 100%; min-height: 48px; padding: 10px 16px;
+  border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--paper);
+  font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.soomgo-more:hover { background: var(--paper-2); }
+.soomgo-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.soomgo-more svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.soomgo-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.soomgo-more[hidden] { display: none; }
+@media (max-width: 560px) {
+  .soomgo-link { flex: 1 1 100%; justify-content: center; white-space: normal; text-align: center; }
+}
 
 .faq { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
 .faq + .faq { margin-top: 8px; }
@@ -1316,9 +1355,746 @@ a { color: inherit; }
             <span class="en">Reviews</span>
           </div>
           <div class="reviews" id="review-list" aria-live="polite">
+            <!-- SOOMGO:START -->
+            <div class="soomgo-badge" id="soomgo-summary">
+              <div class="soomgo-badge-main">
+                <p class="soomgo-kicker">숨고 실제 수강생 리뷰</p>
+                <div class="soomgo-score">
+                  <span class="soomgo-avg">4.9</span>
+                  <span class="stars" aria-label="숨고 평균 별점 5점 만점에 4.9점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg class="half" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="soomgo-count">리뷰 <b>56</b>개</span>
+                </div>
+              </div>
+              <a class="soomgo-link" href="https://www.soomgo.com/profile/users/8030350" target="_blank" rel="noopener noreferrer">숨고 프로필에서 원본 보기 →</a>
+            </div>
+            <div class="soomgo-reviews" id="soomgo-reviews" data-expanded="false">
+              <article class="review" data-review-id="6aa8c31b34972779238b4ba1">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">첫 시범수업 때 원하는 목표를 말씀드렸고 그에 맞춰 제 속도에 맞는 커리큘럼으로 진행해주셔서 만족스럽게 수업하고 있습니다!! 항상 할 수 있다, 걱정하지 마라고 해주셔서 걱정은 내려놓고 영어에만 집중하려고 합니다. 특히 한국식 영어수업에 익숙했던 저에게 지금까지 어색하게 사용했던 영어 표현이나 습관들을 바로잡아가는게 정말 좋아요! 앞으로 성장할 제 영어실력이 기대가 됩니다☺️ 선생님과 함께 꼭 원하는 목표를 이루고 싶습니다!!</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2026-09-15">2026.09.15</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6a5b3b3c53e9d7e944ce1e20">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">화상영어/전화영어 회화</span>
+                </div>
+                <p class="review-text">제가 관심 있는 분야를 말씀드렸더니 그와 관련된 주제로 수업 자료를 준비해 주셔서 도움이 많이 됐습니다
+단순히 영어만 가르쳐 주시는 게 아니라 실제 경험에서 나오는 조언이나 도움이 되는 이야기들도 많이 해주십니다..🥹
+수업 분위기도 편안해서 매번 재미있게 수업하고 있습니다 강추!! 다들 들으세요👍</p>
+                <div class="review-foot">
+                  <p class="review-by">카** · <time datetime="2026-07-18">2026.07.18</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6a153b9b954a9db09f7affc2">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">저의 영어실력 상태를 정확히 파악하시고 어떤 부분을 집중해서 연습해야 하는지 잘 알려주셔서 정말 큰 도움이 되고 있습니다. 덕분에 영어에 대한 자신감도 조금씩 생기고 있습니다.
+외국인들과 편하고 자연스럽게 대화할 수 있을 때까지 꾸준히 해보겠습니다. 늘 감사합니다!</p>
+                <div class="review-foot">
+                  <p class="review-by">부** · <time datetime="2026-05-26">2026.05.26</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6980a189813b10c0d5c69076">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">혼자 오픽을 준비할 때는 어떻게 공부를 해야할지 막막했는데 펠릭스 선생님에게 과외를 받고나서부터 감도 잡히고 방향성이 보이기 시작했습니다. 
+모르는걸 여쭤볼때마다 하나하나 길게 답장해주셔서 정말 도움을 많이 받았어요. 
+오픽 준비뿐만 아니라, 앞으로도 선생님과 계속 영어 회화 공부를 하고싶을 만큼 너무 좋은 선생님을 만난 것 같아 정말 만족합니다! 
+오픽 공부를 시작하시는 분들께 꼭 추천드리고 싶습니다 😃</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2026-02-02">2026.02.02</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6873be3437063be189d24348">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">수업 시작 전 사전미팅을 통해서 저희(2:1)수준을 파악하여서 수업진행을 해주십니다.
+영어 기초부터 탄탄하게 알려주시고, 틀려도 자신감있게 말할 수 있도록 독려해주십니다</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2025-07-13">2025.07.13</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6871bb5ec4bb494c44e8ac90">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">IELTS 과외</span>
+                </div>
+                <p class="review-text">전반적으로 학생한테 필요한 부분을 분석하신 후 개인에 맞는 커리큘럼에 맞춰서 수업해주십니다! 수업도 눈높이 맞춰서 잘가르쳐주십니다! 개인 수업 찾으시는 분들에게 강추드립니다~~</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2025-07-12">2025.07.12</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="67e77e4d18e1cdc0a420a172">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">선생님이 제 눈높이에 맞게 이해하기 쉽게 설명해주시고, 제 상황에(업무관련, 일상 생활, 여행 등등) 맞는 필요한 영어문장과 예를 들어 시나리오들을 만들어주셨습니다!!
++수준에 맞는 리스닝 파일도 주셔서 듣기 연습에 도움이 많이 됐어요
+수업 추천해요🥰
+선생님, 감사합니다!!</p>
+                <div class="review-foot">
+                  <p class="review-by">황** · <time datetime="2025-03-29">2025.03.29</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="67e5c83fb74d5106f4209794">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">IELTS 과외</span>
+                </div>
+                <p class="review-text">친절하게 잘 가르쳐주십니다. 어려운 시제를 이해하기 쉽게 알려주시는데 정말 많은 도움이 됐어요. 영어를 학문으로 배울때 보다 뉘앙스 차이라던가 문화적인 측면으로 접근해서 알려주시니 훨씬 배우는데 도움이 되었습니다. 굿굿~</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2025-03-28">2025.03.28</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="67de0872a5cc4b9995207006">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">첫 수업 했습니다 수준에 맞게 재밌게 잘가르쳐주셔서 감사합니다 :)</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2025-03-22">2025.03.22</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="676a32562f846cf8ea1e5c1c">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">토스im3 가 꼭 필요한 시점
+선생님을 만나 구원받았습니다
+기초가 부족해서 걱정이 많았는데
+자신감도 뿜뿜 넣어주시고 저에게 딱 맞는 수업구성을 통해 원하는점수 득했습니다
+꼭 추천합니다 ! It is very helpful for a successful life</p>
+                <div class="review-foot">
+                  <p class="review-by">그** · <time datetime="2024-12-24">2024.12.24</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6768e7e8ff696a24b91e569c">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">기간내에 목표 레벨까지 달성할 수 있도록 커리큘럼을 짜주셨습니다~ 어려운 상황에도 불구하고 응원과 긍정의 기운을 듬뿍 주셔서 달성할 수 있었던것 같습니다. 도와주셔서 감사합니다 쌤!!!^.^</p>
+                <div class="review-foot">
+                  <p class="review-by">화** · <time datetime="2024-12-23">2024.12.23</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66fdb5dac633f197b71c76bc">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">남편이 영어를 정~~~말 못하는데 자격증을 따야해서 정말 초등학생처럼 기초부터 해서 잘 가르쳐주셨어요..! 남편이 듣고있는 제가 화가날 정도로 정말 영알못인데 … 시종일관 웃으시면서 편하게 잘 할수있게 북돋아주시면서 잘 가르쳐주셔서 한번에 오픽 합격했습니다!! 아마 다른선생님이셨으면 한번에 못붙었을거같아요ㅠㅠ 너무감사해요!!</p>
+                <div class="review-foot">
+                  <p class="review-by">허** · <time datetime="2024-10-03">2024.10.03</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66eb5c7e884b142ecb1c249a">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">첫시험에 독학으로 IM1 받고 멘붕 왔었는데
+안주현 고수님의 티칭으로 한번에 IM3로 토스 졸업했습니다 !!
+IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사합니다 😁
+점수 만료되면 또 찾아뵐게요 ~~!! 
+정말 감사드립니다 ㅎㅎ</p>
+                <div class="review-foot">
+                  <p class="review-by">홍** · <time datetime="2024-09-19">2024.09.19</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66d0e1252234718d5d1bb62c">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">제가 사는 동네는 성인들을 위한 영어학습이 힘든곳입니다. 그래서 숨고를 통해 선생님을 알아보게 되었습니다. 영어 관련 견적은 많이 받았지만 선생님께서만 유일하게 대면강의를 말씀하신 분이셨고, 제가 목표로 하는 성적을 만들어주겠다고 자신있게 말씀하신 분이셨습니다. 아니나다를까 선생님 덕분에 제가 목표로 하는 성적 그 이상을 낼 수 있었습니다. 감사합니다. 선생님! 선생님 덕분에 졸업에 한발 더 가까워졌습니다. :)</p>
+                <div class="review-foot">
+                  <p class="review-by">조** · <time datetime="2024-08-30">2024.08.30</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66cf3ce8645b90a8421bad1a">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">친절하고 제가 원하는 부분에 대하여 명확히 파악하고 준비해주셔서 너무 감사합니다!</p>
+                <div class="review-foot">
+                  <p class="review-by">임** · <time datetime="2024-08-29">2024.08.29</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66b5155482f6f141791b3067">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">일단 무조건 추천드려요
+
+깔끔하고 명료해요!
+어학을 원했다기보다
+토익스피킹 130 만 넘기면 됐는데
+니즈에 맞춰서 깔끔하게 해결해주셨어요
+
+다른수업은 진행하지않았기에
+확언할수는 없지만
+경험으로 말씀드리면
+아마도 뭐든 만족하실거에요
+
+최근 자격증취득할 필요가 많아서
+여러 과목선생님들께 수업들었는데
+단언컨데 최고에요
+
+대학생선생님들 취미로 하시는것보다
+전문성있고 체계적이고
+불성실한 네이티브스피커보다
+훨씬 책임감있고 목표지향적이였어용!
+
+직접만드신 유인물로 수업하시고
+그것만봐도 충분했어요
+그 수업자료는 개인별 수준과 목표에 맞추어서
+들고오신다하셨는데 점수받아보니ㅋㅋ맞아요.
+
+단기간에 점수가필요해서
+가능할까? 물음표던졌는데
+느낌표 대답주시고ㅋㅋ 성과내주셔서
+
+전ㅋㅋ추천 드립니당!
+
+선생님!ㅋㅋ단기간 빠른목표달성 감사합니다 :)</p>
+                <div class="review-foot">
+                  <p class="review-by">S** · <time datetime="2024-08-09">2024.08.09</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66747456bd631b2b2019e245">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">졸업때문에 점수가 필요해서 수업을 진행하게되었습니다.
+선생님께서 체계적으로 어떤 부분이 중요한지 알려주셨고 원래 수업 끝나고도 점검 체크 해준다고 하셨는데 제가 몸이 안좋아서 못갔어요 🥹
+수업 하는 동안 원어민들이 쓰는 영어는 무엇인지 더 알려주셨습니다!
+목표했던 점수보다 높은 점수를 받아서 기분 완전 좋습니다 👍🏻👍🏻</p>
+                <div class="review-foot">
+                  <p class="review-by">최** · <time datetime="2024-06-21">2024.06.21</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="66258e7f8dbfb59e1a183759">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">2개월째 수업중이고 일대일로 맞춤수업을 해주는것에 만족합니다. Wrighting숙제를 실제 원어민이 쓰는 영어로 교정해주는것이 많이 도움이되고 리스닝파일도 꾸준히 내어 주십니다.   꾸준히 해 실력이 많이 상승되기를 기대해봅니다^^</p>
+                <div class="review-foot">
+                  <p class="review-by">윤** · <time datetime="2024-04-22">2024.04.22</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6612c3dadaa6baa71617db31">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">영어를 어떻게 해야할지 막막했는데 기초부터 정말정말 이해하기 쉽게 설명해주세요 애를 쓰고 이해하는게 아니라 스며들듯이 내용이 쉽게 머리속에 들어오니까 영어가 처음으로 너무 재밌다고 느껴졌어요 그리고 수업하는 내내 자신감 높여주려고 해주시는게 너무 감사하네요 수업 완전 추천합니당!!!</p>
+                <div class="review-foot">
+                  <p class="review-by">J** · <time datetime="2024-04-08">2024.04.08</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="65d6f84fd5dcb9f4f616d6b4">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">저의 개인적 사정 때문에 처음엔 2달정도의 시간뿐 이라 영어과외를 해도 효과가 있을까라는 생각으로 선생님께 과외 신청을 했습니다 하지만 체계적인 학습 커리큘럼과 2달이 지난후에도 어떻게 영어공부를 해야할지 알려주셔서 과외를 받는 시간 뿐 아니라 저의 인생 전체의 영어공부에 길이 트인 것 같습니다 더 오랜기간 할 수 있다면 저는 단연코 계속 선생님과 수업을 했을 것 같으며 학습이외에도 중간중간 말씀해주신 제 상황에 맞는 조언 및 인생관등을 전해주신 부분도 큰 감명을 받았습니다 마지막으로 선생님께 너무나도 큰 감사를 전하며 영어과외를 고민하시는 분이 계지다면 강력 추천하고 싶습니다!!</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2024-02-23">2024.02.23</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="65cec02fc1ae1b63fc16b39f">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">쌤이랑 두세달정도했는데 중간에 영어면접이 잡혔을대도 유연하게 같이 봐주셔서 정말 도움이 많이됐습니다! 쌤이 잘 알려주셔서 제가 실수만 안했다면 al 정말 도전 가능했을 것 같은데 아쉬워요! 하지만 꼭 다시 받을겁니다❤️ 좀 더 정중한 영어표현도 쉽게 알려주시고 영어 대화할 때 도 저한테 맞는 수준으로 쉽게 문법 맞춰서 해주시니 너무 도움이 많이 됐습니다!</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2024-02-16">2024.02.16</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="657cc0cba04bcd6a3e1597ca">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">3개월째 수업받고있어요! 상태에 맞춰 기초부터 탄탄하게 알려주시고 상담도 잘해주시고 실생활영어를 잘 알려주셔셔 좋아요! 딱 필요한부분이 뭔지 알고 그부분을 차근차근알려주셔서 좋아요 영어 회화에서 답답함을 느끼거나 디테일한 표현이 궁금하신분들께 추천해요! 앞으로도 계속 수업들을 예정입니다~!</p>
+                <div class="review-foot">
+                  <p class="review-by">s** · <time datetime="2023-12-16">2023.12.16</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="656ab1f350b903e5f4155adc">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">영어면접이 코앞이라 준비를 1주일동안만 했는데 짧은기간동안 핵심만 잘 알려주셔서 많이 도움이 된것 같아요!</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2023-12-02">2023.12.02</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6552efc7c6286fafbd1508f6">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">짧은 시간이었지만 덕분에 목표하던 점수를 얻었습니다.
+선생님 수업을 통해 영어 스피킹에 자신감을 얻는데 큰 도움 얻었구요. 부족한 부분을 집중적으로 전략적으로 연습한 결과 좋은 성적을 얻은 것 같습니다. 차후에도 영어 도움이 필요할때 연락드릴께요~</p>
+                <div class="review-foot">
+                  <p class="review-by">진** · <time datetime="2023-11-14">2023.11.14</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="653ab49cb3ff9cb1c814b30d">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">초등학교 이후로 영어를 포기한 완벽한 영어포기자입니다. 살면서 영어쓸일 없을거라고 생각하며 일절 공부하지않았었는데요. 인생사 모르는거라고 갑자기 해외취업이 되어 미국을 가게 되었네요. A.B.C.D말곤 정말 아무것도 몰라 뭘 어떻게 해야할지 고민하던 찰나, 숨고를 통해 선생님을 만나게 되었습니다. 한달정도의 시간밖에 없던 제게 용기를 주시며 어떻게 영어를 해야할지 너무 친절히 알려주셨습니다. 막막하기만 했던 영어라는것을 너무 쉽게 이해할수 있도록 도와주셨고 덕분에 어떻게 영어공부를 해야할지 방향이 잡힌것 같습니다. 짧은 시간이었지만 너무 감사드리고, 도움이 필요하다면 언제든 도와주신다는 말씀이 너무 든든하네요. 감사합니다 선생님. 건강하세요^^</p>
+                <div class="review-foot">
+                  <p class="review-by">하** · <time datetime="2023-10-27">2023.10.27</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="64e8fa167239fb58b61398c7">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">취업에 필요한 오픽 영어 성적을 달성하기 위해
+약 7~8주간 수업했습니다.
+
+원하는 목표는 IL이였지만 첫 시험만에 목표 단계보다
+2단계 더 높은 IM2를 달성하였습니다.
+처음에 시작할 때에는 IL도 어려운 낮은 영어 실력이었지만
+좋은 선생님을 만나 제가 원하는 목표 이상을 달성할 수 있었습니다.
+수준에 맞춰서 눈높이로 수업해주시고 정말 편안한 분위기 속에서 수업할 수 있었습니다.
+다양한 스크립트, 발음교정, 실제 현지에서 쓰는 표현들로 어휘력또한 한층 성장하였습니다.
+처음엔 잘할 수 있을까 의문이었지만 선생님과의 수업을 통하여 점점할 수 있겠다는 자신감이 생겼습니다!
+🔥OPIC 관련으로 고민하시는 분들께 강추합니다!!👍🔥
+나중에 또 어학 성적이 필요한 시기가 생긴다면
+꼭 선생님께 배우고 싶습니당😊!!</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2023-08-26">2023.08.26</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="64e7da4ee12423cdbe139536">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">시험을 2주 앞두고 포기할까?
+고민하던 중 숨고를 통해 선생님을 알게
+되었습니다.
+
+시험응시 횟수를 
+2-3번 정도 예상했는데,
+선생님과 함께 시험 준비하며
+목표점수를 한번에 취득할 수 있었습니다.
+
+정확한 진단, 
+수준에 맞는 목표 설정,
+맞춤 지도,
+중간 학습 점검, 
+심리적 격려 등..
+하나부터 열까지 정말 완벽하게 
+지도해 주셨습니다.
+
+감사드립니다.
+최고의 영어선생님입니다.😊</p>
+                <div class="review-foot">
+                  <p class="review-by">j** · <time datetime="2023-08-25">2023.08.25</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="64d9cbeea85866d83113609f">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">음 선생님을 만난건 한 1년전쯤인데, 일단 
+✔️첫번째로 선생님께 과외받길 잘했다고 생각한건. 선생님께서 정말 알차게 수업을 짜와주세요. 거의7일을 full로 일하고 계신걸로 아는데, 선생님께서 열정적이시고 성실하시다 보니, 제가 따라갈수밖에 없습니다.
+✔️남들 쉬는 날에도 일을 하시는 분이라서. 일반영어과외를 해주시는 분들과는 차원이 다릅니다. 외국에서까지 살다오셨는데. 한국오셔서도 계속 자기개발을 하시고, 영어를 더 공부할게 있으실까 싶으신데도. 공부를 계속하십니다. 그래서 트렌드에도 맞게 꾸준하게 잘 해주시고, 앞으로도 그러실겁니다. 확신해요.
+✔️발음이 정말 sucks였는데 선생님 만나고나서, 원어민분들이 제 발음이 좋다고 직접 얘기해주더라구여,,,? 저는. 학생때부터 꾸준하게 영어 사교육은 다 받았습니다. 영어성적 또한 학교나 수능에서도 나쁘진 않았구요.(단기 기억력이 좋았나 봅니다)근데, 단 한번도 원어민들이 제 말을 알아들어준적이 없었어요^^.. 
+✔️제가 배우고싶고, 알고싶어하는 분야에 대해서 척척 커리큘럼을 짜와주시고, 답답하실만함에도 불구하고 칭찬해주시면서, 수업에 최선을 다 해주십니다. 
+
+그럼에도 안주헌선생님께 과외를 안받을 이유가..?</p>
+                <div class="review-foot">
+                  <p class="review-by">최** · <time datetime="2023-08-15">2023.08.15</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6495b8fc028dd56053124024">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">‘2달째‘ 선생님께 ‘스피킹 위주로 수업’받고 정말 만족하며 다니고 있는 직장인입니다.👍
+선생님을 못만났더라면 영어를 제대로 배울 수 있었을까 싶습니다.
+저도 놀랄 정도로 한 달 전에 비해 영어실력도 많이 늘었습니다.
+
+
+
+수업뿐만 아니라 영어공부하는 마인드나 여러팁들도 많이 알려주셔서 영어를 배우는 것 이상이라는 생각도 듭니다.
+
+2달 동앙 수업받아보고 진짜 느끼고 있는 
+이 수업의 큰 장점 4가지는
+
+✅‘실제 현지에서 쓰는 리스닝 파일’을 매주 받고 딕테이션 + 수업시간에 상세한 보충설명
+
+✅스피킹, 리스닝, 라이팅 등 한곳에만 매몰되있지 않은 ‘입체적인 수업 시스템’
+
+✅나에게 딱 맞게 배워가는 상황에 따라 ‘1:1 맞춤형 교재’로 수업 
+
+✅수업시간 외에도 언제든지 질문하고 답변받을 수 있는 ‘내 손안에 선생님(?)’
+
+
+
+뭐 그냥 요즘 외국 유튜브 보고 따라하면 되는거 아닌가 했었는데 주시는 내용들이 정말 한국에서 잘 배울 수 없는 실용적인 내용으로 알려주십니다.
+
+배울려고 고민하시는 분들 있으시다면
+주저말고 선생님께 상담해보고 배워보세요☺️
+저는 계속 선생님께 배워가고 싶네요!</p>
+                <div class="review-foot">
+                  <p class="review-by">신** · <time datetime="2023-06-24">2023.06.24</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="64726e0110cdf32db311a190">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">IELTS 과외</span>
+                </div>
+                <p class="review-text">일단  너무친절합니다. 목표점수보다 훨씬 잘 나와서 정말 만족합니다!!! 계속 배우고 싶습니다!</p>
+                <div class="review-foot">
+                  <p class="review-by">안** · <time datetime="2023-05-28">2023.05.28</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6462bc99762793d981115b76">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">영어에 대한 무서움을 조금씩 걷어내고 있는 중입니다.
+부풀림 없이 개개인에 맞는 수준을 찾고 그에 맞는 과제를 내주십니다.
+덕분에 부족한 부분이 무엇인지에 대해서 쉽게 인지할 수 있었습니다.
+1달동안 주 1회 2시간이라는 시간이 짧다고 느껴질만큼 재미있으며
+지속해서 공부해 나가려고합니다. 덕분에 영어에 대한 자신감이 붙었고
+정말 많은 도움이 될거라 예상됩니다.</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2023-05-16">2023.05.16</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6438a2a24b7afdc00110ad2a">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">진짜 영어 왕초보인데 이해가기 쉽고 기초부터 차근차근 잘 가르쳐 주십니다 아직 진짜 많이 부족하지만 선생님 및고 끝까지 잘 배워보겠습니다!!</p>
+                <div class="review-foot">
+                  <p class="review-by">박** · <time datetime="2023-04-14">2023.04.14</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="641234be3b27e43dfc1012b5">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">OPIc 과외</span>
+                </div>
+                <p class="review-text">취업에 있어 영어과외를 시작하게 되었는데 학생 수준에 맞춰 기초부터 정말 잘 가르쳐주십니다.
+현지 영어등 많이 사용하는 단어,문장 등도 많이 알려주시고 발음도 다 잡아두십니다. 시험이 끝나도 유창하게 영어를 할 수 있을 때까지 배우고 싶습니다~!</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2023-03-16">2023.03.16</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63fbc6641aa6d117120fb99b">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">취미와 자기계발을 위해서 많은 고민 끝에 시작했는데 정말 좋은 선생님을 만나 즐겁게 수업중입니다.
+
+직접 만들어오시는 교재와 
+체계적인 커리큘럼, 수준에 맞춰서 진행하고
+자신감을 높여주는 좋은 선생님이세요.
+
+덕분에 영어에 대한 자신감도 많이 올라가고 있고, 발음교정도 많이 받았어요.
+매 시간마다 오늘은 뭘 배울까 기대도 되는 즐거운 수업이에요.
+시간이나 장소도 배려를 많이 해주시고
+편안한 분위기에서 부담없이 진행해주셔서
+수업이 즐거워요
+앞으로도 좋은 수업 부탁드리고,
+저도 열공하는 학생이 되겠습니다ㅎㅎ^^♡
+저희 선생님 강추합니닷!!</p>
+                <div class="review-foot">
+                  <p class="review-by">임** · <time datetime="2023-02-27">2023.02.27</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63f943282c3235e0d90fb0c3">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">현재 한 달 이상 수업 받고 있습니다. 영어 시험 관련 수업을 원하시는 분에게는 추천 드리지 않고, 일상 생활 속, 비즈니스 영어 등 원하시는 분야의 스피킹 실력 향상을 위한 분들에게 추천 드려요. 
+1대1 맞춤식이기 때문에 본인이 어떤 부분에서 약한 지 짚어 주시고 어떻게 공부하면 좋을 지 방향성을 가르쳐 주십니다 :) 단순히 학원에서 짜여진 커리큘럼에서 벗어나 본인의 현 상황을 진단하고 실력 상승을 원하시는 분들에게 추천 드립니다.</p>
+                <div class="review-foot">
+                  <p class="review-by">박** · <time datetime="2023-02-25">2023.02.25</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63f4dc17b719f284420f9ddc">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">TOEIC/speaking/writing 과외</span>
+                </div>
+                <p class="review-text">친절하시고 세밀한 부분까지 알려주시네요. 감사합니다.. </p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2023-02-22">2023.02.22</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63e6ca9003ec16445a0f6862">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">기초부터 배울수 있구요. 실생활에 적용될수 있도록 가르쳐주세요. 선생님한테 배운후부터 간단한 생활부터 영어로 생각할 수있게 되었어요! 스피킹까지 개별로 티칭 받을수 있습니다. 영어를 실생활에서 사용하고싶은분 추천 드려요!!</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2023-02-11">2023.02.11</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63e6a3d4d1d954d3ff0f6772">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">너무 친절하고 상세히 잘 가르쳐주셔요! 쭈욱 배울예정이예요. 떠나지마세요 선생님ㅋㅋㅋㅋㅋㅋㅋㅋㅋ</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2023-02-11">2023.02.11</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63d5d588a053b80c100f2442">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">제가 영어를 처음 배워보는데 차근차근 엄청 친절하게 가르쳐주십니다. 선생님을 알게되어 정말 다행입니다. 최선을 다해주셔서 항상 감사합니다. 앞으로도 잘 부탁드립니다.</p>
+                <div class="review-foot">
+                  <p class="review-by">박** · <time datetime="2023-01-29">2023.01.29</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63c9d0ab1966aa9e450f00ba">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">현재 2개월차 교육 중입니다.
+40넘어서 공부를 시작함에 있어 망설임도 많았지만 회화위주의 수업방식과 숙제가 많이 도움되고 있습니다. 기초도 없이 시작했는데 벌써 조금씩 영어가 들리고 있는게 신기하기만 합니다. 할수있을까 고민한 시간이 한심할 정도 입니다ㅋㅋ
+다들 고민은 그만하시고 좀 더 빨리 시작하시길 바랍니다</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2023-01-20">2023.01.20</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63c4ade36f091ee77b0eed7e">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">시범수업 받으면서 선생님이 영어 가르치는 방식이나 생각이 제가 추구하는 방향과 너무 잘 맞아서 바로 수업등록 했어요! 선생님이 외국에서 일도 하고 오래있다 오셔서 현지에서 진짜 사용하는 표현들 바로바로 배울 수 있어서 너무 좋고, 수업도 제가 원하는 방향대로 최대한 맞춰서 해주셔서 좋아요! 영어로 고민이신 분들께 너무너무 추천드립니다~~!</p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2023-01-16">2023.01.16</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6398812564fbd039d20e5b83">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">일단 맞춤형으로 수업을 준비해주셔서 너무 좋습니다. 딱딱한 교재로 수업하는게 아니라 현지 영어위주로 직접 만들어 오시니, 뭔가 관리를 확실히 받는다는 느낌이 듭니다. 영어를 언어로 써 배우는데 최적화 된 수업이라는 느낌이 듭니다. 수업도 너무 재밌게 해주셔서 시간 가는줄 모르겠네요. 확실히 선생님의 방법으로 공부를 하니까, 새로움을 느낍니다. 펠릭스쌤..좀 짱인 듯 합니다^^</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2022-12-14">2022.12.14</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="639607ff5135b174620e5300">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">선생님 만난 후 제 영어인생이 바뀌었습니다. 그간 20년 넘게 영어를 배워왔지만 항상 머릿속에서 이게 맞나? 이건가? 했었는데, 선생님과 공부를 시작한 후로 진정한 영어를 알게 되었어요!!
+성적을 내기위한 보여주기식 영어가 아닌 언어로서의 영어. 이제는 어딜가도 누구를 만나도 자신있게 영어를 뱉습니다. 
+어떻게 감사드려야할지 모르겠습니다.
+선생님의 수업 평생 듣고 싶어요!!! 최고입니다!!!
+감사해요!!</p>
+                <div class="review-foot">
+                  <p class="review-by">정** · <time datetime="2022-12-12">2022.12.12</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63924b441d486b6bcb0e4859">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">드디어 리뷰를 쓰는 칸을 찾았네요..^^ 수업 전에 3시간 가량의 충분한 상담을 해주셨고, 제가 필요한 영어 수업의 방식대로 진행해주셔서 너무 좋습니다. 
+수업도 너무 재미있어서 2시간이 너무 빨리 지나가는 듯 합니다. 현재는 영어면접을 준비중인데 정말 면접관처럼 시뮬레이션도 하시고, 저보다 더 많이 준비하시고 응원해주셔서 너무 감사합니다. 
+늘 학생의 입장을 너무 잘 헤아려주시고 친절하게 수업해주셔서 너무 감사합니다. 저의 평생 영어과외선생님을 만나게 된 것 같아 너무 감사합니다. 
+수업방식이 너무 입체적이고 활동적이라 딸 영어과외도 부탁드렸는데 딸도 선생님의 수업방식에 진심 만족하고 있습니다. 
+
+앞으로도 잘 부탁드립니다~ </p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2022-12-09">2022.12.09</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="637d8bee176e29655a0e0df9">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">미리 교육도 준비해주시고, 숙제도 꼼꼼히 같이 체크하며 공부하기때문에 매우 도움이 됩니다 
+선생님의 경험덕분에 영어에서 뭐가 중요한지 포인트를 이해하기 쉽게 잘 알려주시고, 리스닝과 스피킹을 함께 하며 지도해주시는  덕분에 그냥 듣고 이해하는 수업이 아니라 적극적으로 제가 참여하며 계속 
+교정받고 있어 (반복)매우 만족합니다</p>
+                <div class="review-foot">
+                  <p class="review-by">최** · <time datetime="2022-11-23">2022.11.23</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="636d431a8d4a06fa450dde35">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">제가 지금까지 배워왔던 영어수업 방식과는 다르게 회화에 집중된 수업방식으로 영어에 대한 흥미와 관심이 더 생겼습니다. 선생님께서 열심히 준비하신 교육자료로 공부하면 할수록 자신감이 붙고 있는중입니다. 영어에 대한 공부방향이 올바른거 같아요^^   
+※영어회화에 대해 관심 있으신분들이 들으시기에 최적화된 수업 같습니다.</p>
+                <div class="review-foot">
+                  <p class="review-by">윤** · <time datetime="2022-11-11">2022.11.11</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6359fc1312cab914470da743">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">수업이 재밌고, 어떻게 공부해야할지 방향을 잘잡아주셔서 만족하며 수업듣고있습니다.</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2022-10-27">2022.10.27</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63371fe75a458b85670d3e37">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 1점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">연락이 잘 안되네요~ 문자 답변도 안하시구요</p>
+                <div class="review-foot">
+                  <p class="review-by">노** · <time datetime="2022-10-01">2022.10.01</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="63294d17d96c0b1d7e0d1390">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">선생님께서 제가 어느 부분이 부족한지 알려주시고 될때까지 잡아주셔서 많이 늘었고 또 많이 늘고 있습니다! 제 영어실력을 직접 판단하시고 그에 맞게 수업을 준비해주셔서 부담없이 영어를 재밌게 배우고 있는 것 같습니다 외국인과 대화가 가능해질때까지 계속 배우고 싶습니다~😀</p>
+                <div class="review-foot">
+                  <p class="review-by">이** · <time datetime="2022-09-20">2022.09.20</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6307ed4738557302720cb5f3">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">토익 및 시험 용 영어만 배우다 진짜 영어를 배우기 시작했습니다. 회화 실력은 초보인데 마음만 급해서 어떻게 시작해야 할 지 모르는 상태였습니다.그런데 선생님께서 어디가 부족한 지 파악해 개인 맞춤형 수업으로 커리큘럼을 짜오셔서 진행해 수업을 이끌어 주셔서, 믿고 실력이 한층 올라가는데 느껴집니다. 확실히 외국에서 공부하고 오셔서 그런지 실생활에서는 이렇게 쓴다 좀 더 자연스러운 영어를 구사하도록 도와주십니다. 전문가에서 내가 올바른 길로 가고 있는지 진단 받는 것도 중요 한거 같습니다. </p>
+                <div class="review-foot">
+                  <p class="review-by">희** · <time datetime="2022-08-26">2022.08.26</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="6303a4b5c42d14eb040ca673">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">제가 잘 안되고 어려워 하는 부분을 정확하게 짚어내서 알려주시는데 정말 만족스러웠습니다!! 가려운 곳을 긁어주시는 느낌!!😆 첫 수업을 해 봤는데 앞으로 선생님과 수업을 지속적으로 해 나가면 제 영어실력이 확실히 좋아질 것이라는 믿음이 팍팍 생깁니다!! 정말 꼼꼼하시고 제 맞춤으로 수업 해 주시는것에 감동받았어요!! 앞으로도 잘부탁드려요 선생님~~^^</p>
+                <div class="review-foot">
+                  <p class="review-by">신** · <time datetime="2022-08-23">2022.08.23</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="62e4907650c01991680c456d">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">영어 과외</span>
+                </div>
+                <p class="review-text">표현법에 따른 뉘앙스 차이나 패러프레이징하는 법을 배울 수 있고 영어를 자연스럽게 구사할 수 있도록 공부방법을 제시해주셔서 좋았습니다! </p>
+                <div class="review-foot">
+                  <p class="review-by">김** · <time datetime="2022-07-30">2022.07.30</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="62d9c5b9504dcf5cf60c21cb">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                </div>
+                <p class="review-text">영어 자체에 대한 자신이 없어서 전체적인 관리와 레벨에 대한 객관적인 평가가 필요하다고 느꼈습니다. 십여년 공부하였으나 한국식 영어 교육만 받아 외국인 앞에서는 말 한마디 못하는 신세였지만, 선생님의 수업을 들으면서 영어자체에 대한 자신감이 생기고 있습니다. 발음,문법 뿐만 아니라, 외국에서 생활하다 오셔서 그런지 실제로 쓰이는 영어 회화로 직접 자료를 만들어오셔서 영어식 사고를 가질 수 있게 도와주십니다. 앞으로 받을 수업이 기대되는 요즘입니다.!</p>
+                <div class="review-foot">
+                  <p class="review-by">사** · <time datetime="2022-07-22">2022.07.22</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="62d837b611830ec01e0c1c8a">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                  <span class="review-field">비즈니스 영어</span>
+                </div>
+                <p class="review-text">저는 미국에 거주하는 대학원생입니다. 한국에 계신 아버지가 비즈니스 영어 과외 선생님을 찾고 있었고, 아버지를 대신해 제가 알아보게 되었어요. 
+영어를 배우는 데는 다양한 방법이 있겠지만, 저는 그 중에서도 안주현 선생님의 티칭 방법이 정말 마음에 들었어요. 처음에 상담을 할 때 선생님이 얘기했어요.
+
+“초반에는 문법적인 면에 집중하기보단, 우선 어떻게든 영어로 말을 하게 하는 게 중요합니다. 문법적으로 틀린 것 같더라도 계속 머릿속에 하고 싶은 말들을 자유롭게 해보도록 할 거고, 저는 거기에 최소한의 터치만 주면서 무엇보다도 자신감을 끌어올리는데 포커스를 둘 겁니다.”
+
+제가 미국에 유학 와 지내면서 항상 필요하다 생각하고 느꼈던 부분이었는데, 정말 간략하고 쉽게 말씀해 주셨어요.
+사실 개인적으로, 한국 특유의 영어 회화 접근법을 별로 좋아하지도 않고, 그렇게 효과적이라고 생각하지도 않아요. 가장 큰 이유는, 한국에서는 너무 문법적으로 접근하다 보니 아예 말을 고르고 망설이느라 내뱉지 못하는 경우가 많더라구요. 보통은 머릿속에 문법적으로 맞는 문장을 만들고 그걸 그대로 말하라는 식으로 얘기하는데, 그게 빠르게 잘 되면 괜찮겠지만 대체로 안 되거든요. 한국어랑 영어가 어순도 다른데 그걸 머릿속으로 생각하고 있으면 딜레이가 생길 수밖에 없고, 또 잠깐만 막혀 버려도 외국인과 대화 중에 머릿속이 하얗게 돼버려서 아예 말을 내뱉지 못하게 되거든요.
+오히려 문법은 틀리더라도 겁 없이 내뱉는 학생들이 회화를 더 빨리 배웠던 것 같아요. 회화는 결국 말과 뜻이 통하고 대화가 되면 되는 거라, 그 본질에 집중하면 되잖아요?
+
+그런 점에서 선생님의 티칭 스타일은, 처음부터 완벽하게 접근해야 할 것 같은 한국인 스타일에게 익숙한 방법은 아니지만, 오히려 그렇기 때문에 훨씬 효과적인  방법이라 확신합니다. 
+앞으로도 잘 부탁드리고, 안주현 선생님 자신 있게 추천 드립니다!!^^
+
+</p>
+                <div class="review-foot">
+                  <p class="review-by">진** · <time datetime="2022-07-21">2022.07.21</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="62d37eb17115b1b31d0c0cf0">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                </div>
+                <p class="review-text">펠릭스 선생님과 수업 후 그동안 영어를 잘못 배워왔다는 것을 알았어요 ㅜ 
+어려웠던 문법이 영어식으로 접근하니 한결 편안하게 느껴졌습니다. 짧은 기간이었지만 다시 상황이되면 꼭 배우고싶어요! 쌤짱!!</p>
+                <div class="review-foot">
+                  <p class="review-by">박** · <time datetime="2022-07-17">2022.07.17</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+              <article class="review" data-review-id="62d3291c355029b0ae0c0b86">
+                <div class="review-top">
+                  <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
+                </div>
+                <p class="review-text">영어초보인데 쌤한테 배우고는 제대로된 영어를 알게되었어요! 학교나 학원의 주입식 교육으로 외국인 만나면 말한마디 못하고 숨기바빴는데 당당하게 대화하는 저를 보고 스스로 놀랐습니다. 엄청 친절하시고 작은 것까지 교정해주십니다. 감사해요 쌤!</p>
+                <div class="review-foot">
+                  <p class="review-by">도** · <time datetime="2022-07-17">2022.07.17</time><span class="badge">숨고</span></p>
+                </div>
+              </article>
+            </div>
+            <button class="soomgo-more" id="soomgo-more" type="button" aria-expanded="false" aria-controls="soomgo-reviews"><span class="soomgo-more-label">리뷰 더 보기 (전체 56개)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <!-- SOOMGO:END -->
             <div id="user-reviews" style="display:grid;gap:12px"></div>
           </div>
-          <p class="reviews-note">아직 공개된 수강생 후기가 없습니다. 아래 ‘후기 남기기’에 남긴 글은 이 브라우저에만 저장되어 위 목록 맨 위에 바로 보입니다. 상담과 수업 문의는 카카오톡 오픈채팅으로 받습니다.</p>
+          <!-- SOOMGO-NOTE:START -->
+          <p class="reviews-note">숨고 프로필에 등록된 실제 수강생 리뷰 56개를 최신순으로 정리했습니다. 원문은 숨고 프로필에서 확인하실 수 있고, 아래 ‘후기 남기기’에 남긴 글은 이 브라우저에만 저장되어 위 목록에 바로 보입니다. 상담과 수업 문의는 카카오톡 오픈채팅으로 받습니다.</p>
+          <!-- SOOMGO-NOTE:END -->
         </div>
 
         <div class="qa-col">
@@ -3363,6 +4139,27 @@ a { color: inherit; }
     });
   }
 
+  /* ---------------- Soomgo real reviews: 더 보기 / 접기 ---------------- */
+  var soomgoList = doc.getElementById('soomgo-reviews');
+  var soomgoMore = doc.getElementById('soomgo-more');
+  if (soomgoList && soomgoMore) {
+    var soomgoTotal = soomgoList.querySelectorAll('.review').length;
+    var soomgoMoreLabel = soomgoMore.querySelector('.soomgo-more-label');
+    soomgoMore.addEventListener('click', function () {
+      var expanded = soomgoList.getAttribute('data-expanded') === 'true';
+      soomgoList.setAttribute('data-expanded', expanded ? 'false' : 'true');
+      soomgoMore.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (soomgoMoreLabel) {
+        soomgoMoreLabel.textContent = expanded ? '리뷰 더 보기 (전체 ' + soomgoTotal + '개)' : '리뷰 접기';
+      }
+      if (expanded) {
+        var box = soomgoList.getBoundingClientRect();
+        var top = box.top + (window.pageYOffset || doc.documentElement.scrollTop) - 80;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = textInput.value.trim();
@@ -3397,7 +4194,7 @@ a { color: inherit; }
     counter.textContent = '0 / 500';
     setType('review');
     renderPosts();
-    showMsg(type === 'review' ? '후기를 등록했어요. 위 목록 맨 위에 보입니다.' : '질문을 등록했어요. 아래 질문 목록에 보입니다.');
+    showMsg(type === 'review' ? '후기를 등록했어요. 위 목록에 보입니다.' : '질문을 등록했어요. 아래 질문 목록에 보입니다.');
   });
 
   /* ---------------- Share with a friend ---------------- */
