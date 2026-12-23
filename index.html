@@ -268,9 +268,14 @@ a { color: inherit; }
 }
 
 @media (max-width: 480px) {
-  .brand-word { font-size: 16px; }
-  .site-nav a { padding: 0 5px; }
-  .site-nav a[href="#about"], .site-nav a[href="#philosophy"] { display: none; }
+  .brand-word { font-size: 15px; }
+  .site-nav { gap: 2px; }
+  .site-nav a { padding: 0 4px; font-size: 12.5px; }
+  .site-nav a[href="#about"], .site-nav a[href="#philosophy"], .site-nav a[href="#community"] { display: none; }
+}
+@media (max-width: 400px) {
+  .site-nav a { padding: 0 3px; font-size: 12px; }
+  .brand-word { font-size: 14.5px; }
 }
 
 .hero-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -516,6 +521,122 @@ a { color: inherit; }
 .mat-more svg { width: 16px; height: 16px; }
 .mat-note { margin: 18px 0 0; font-size: 13px; line-height: 1.68; color: var(--quiet); }
 
+/* ---------- Daily Exam Quiz (top of 03 Materials) ---------- */
+.quiz-block { margin: 0 0 clamp(20px, 3.4vw, 32px); min-width: 0; }
+.quiz-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 18px; }
+.quiz-kicker { margin: 0; font-family: var(--display); font-style: italic; font-size: 13px; letter-spacing: .04em; color: var(--coral); }
+.quiz-title { margin: 5px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(23px, 3.2vw, 31px); line-height: 1.24; color: var(--ink); }
+.quiz-date { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.quiz-date .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); flex: none; }
+.quiz-lead { margin: 10px 0 0; max-width: 56em; font-size: 14.5px; line-height: 1.72; color: var(--quiet); }
+.quiz-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+@media (min-width: 940px) { .quiz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; } .quiz-grid:has(.quiz-ans[open]) { align-items: start; } }
+.quiz-card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--quiz-c, var(--coral));
+  border-radius: 18px; padding: clamp(16px, 2.2vw, 20px) clamp(16px, 2.2vw, 20px) 16px;
+  box-shadow: 0 6px 18px rgba(27, 54, 93, .05);
+}
+.quiz-opic { --quiz-c: var(--c-speaking); }
+.quiz-toeic { --quiz-c: var(--c-toeic); }
+.quiz-ielts { --quiz-c: var(--c-ielts); }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quiz-exam { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-family: var(--serif); font-weight: 700; font-size: 15.5px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--quiz-c, var(--coral)); flex: none; }
+.quiz-tag { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--quiz-c, var(--coral)); background: var(--paper-2); white-space: nowrap; }
+.quiz-meta { margin: 8px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--faint); }
+.quiz-q { margin: 12px 0 0; font-family: var(--serif); font-weight: 700; font-size: 17.5px; line-height: 1.5; color: var(--ink); }
+.quiz-q-ko { margin: 7px 0 14px; font-size: 13.5px; line-height: 1.62; color: var(--quiet); }
+.quiz-bullets { list-style: none; margin: 9px 0 14px; padding: 0; display: grid; gap: 3px; }
+.quiz-bullets li { position: relative; padding-left: 13px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.quiz-bullets li::before { content: ""; position: absolute; left: 1px; top: .64em; width: 4px; height: 4px; border-radius: 50%; background: var(--quiz-c, var(--coral)); }
+.quiz-ans { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; }
+.quiz-ans summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 10px 14px; border-radius: 12px;
+  background: var(--ink); color: var(--on-ink);
+  font-size: 13.5px; font-weight: 700; line-height: 1.3;
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.quiz-ans summary::-webkit-details-marker { display: none; }
+.quiz-ans summary:hover { opacity: .92; transform: translateY(-1px); }
+.quiz-ans summary:active { transform: scale(.99); }
+.quiz-ans summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.quiz-ans summary svg { width: 16px; height: 16px; flex: none; transition: transform 180ms ease-out; }
+.quiz-ans[open] summary svg { transform: rotate(45deg); }
+.quiz-sum-close { display: none; }
+.quiz-ans[open] .quiz-sum-open { display: none; }
+.quiz-ans[open] .quiz-sum-close { display: inline; }
+.quiz-ans-body { padding: 14px 1px 2px; animation: quiz-reveal 240ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes quiz-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.quiz-ans-label { margin: 0; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 12.5px; letter-spacing: .04em; color: var(--quiz-c, var(--coral)); }
+.quiz-model { margin: 6px 0 0; font-size: 14px; line-height: 1.72; color: var(--text); }
+.quiz-model + .quiz-model { margin-top: 8px; }
+.quiz-point { margin: 12px 0 0; padding: 11px 13px; border-radius: 12px; background: var(--paper-2); font-size: 13.5px; line-height: 1.68; color: var(--text); }
+.quiz-point b { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--quiz-c, var(--coral)); }
+.quiz-kakao { margin: 11px 0 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+.quiz-kakao a { font-weight: 700; color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+.quiz-kakao a:hover { color: var(--coral); }
+.quiz-src { margin: 12px 0 0; padding-top: 9px; border-top: 1px dashed var(--rule); font-size: 11.5px; line-height: 1.55; color: var(--faint); }
+.quiz-cta {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 16px; padding: 13px 16px; border-radius: 14px;
+  background: var(--paper-2); border: 1px solid var(--rule);
+  text-decoration: none; color: var(--ink);
+  transition: border-color 160ms ease-out, transform 120ms ease-out, background-color 160ms ease-out;
+}
+.quiz-cta:hover { border-color: var(--rule-strong); }
+.quiz-cta:active { transform: scale(.995); }
+.quiz-cta-badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--paper); font-size: 11.5px; font-weight: 700; color: var(--coral); white-space: nowrap; }
+.quiz-cta-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+.quiz-cta-text { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.quiz-cta svg { width: 18px; height: 18px; flex: none; color: var(--coral); }
+@media (max-width: 480px) {
+  .quiz-cta { gap: 9px; padding: 12px 13px; }
+  .quiz-cta-badge { padding: 4px 8px; font-size: 11px; }
+  .quiz-cta-text { font-size: 13.5px; }
+}
+
+/* ---------- Share with a friend ---------- */
+.share-band { margin: 0 0 clamp(24px, 4vw, 40px); min-width: 0; }
+.share-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+  padding: clamp(18px, 2.8vw, 26px) clamp(18px, 2.8vw, 28px);
+  border-radius: 20px;
+  background:
+    radial-gradient(140% 180% at 100% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #FFF4DF 0%, #FBE3BE 100%);
+  border: 1px solid rgba(142, 98, 20, .26);
+  box-shadow: 0 10px 24px rgba(142, 98, 20, .08);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .share-card {
+    background:
+      radial-gradient(140% 180% at 100% 0%, rgba(221, 176, 105, .22) 0%, rgba(221, 176, 105, 0) 55%),
+      linear-gradient(135deg, #17304B 0%, #1E3B55 100%);
+    border-color: rgba(221, 176, 105, .32);
+    box-shadow: none;
+  }
+}
+.share-copy { flex: 1 1 320px; min-width: 0; }
+.share-kicker { margin: 0; font-family: var(--display); font-style: italic; font-size: 12.5px; letter-spacing: .04em; color: var(--amber); }
+.share-title { margin: 4px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.3; color: var(--ink); }
+.share-desc { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--quiet); }
+.share-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 1 auto; min-width: 0; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.share-actions .btn { min-height: 46px; }
+.share-actions .btn svg { width: 17px; height: 17px; }
+.share-status { margin: 0; min-height: 1.3em; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--green); opacity: 0; transform: translateY(-2px); transition: opacity 160ms ease-out, transform 160ms ease-out; text-align: right; }
+.share-status.show { opacity: 1; transform: none; }
+.share-status.err { color: var(--coral); }
+@media (max-width: 640px) {
+  .share-side { align-items: stretch; flex-basis: 100%; }
+  .share-actions .btn { flex: 1 1 150px; }
+  .share-status { text-align: left; }
+}
+
 /* ---------- Material modal ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 60;
@@ -755,6 +876,7 @@ a { color: inherit; }
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#today">오늘의 표현</a>
+      <a href="#quiz">오늘의 퀴즈</a>
       <a href="#about">소개</a>
       <a href="#philosophy">철학</a>
       <a href="#materials">자료실</a>
@@ -1021,6 +1143,133 @@ a { color: inherit; }
         <p class="chapter-desc">수업에 바로 쓰고 있는 최신 커리큘럼과 자료입니다. 카테고리를 눌러 골라 보고, 카드를 누르면 구성과 미리보기가 열립니다.</p>
       </header>
 
+      <!-- QUIZ:START -->
+      <section class="quiz-block" id="quiz" aria-labelledby="quiz-title">
+        <div class="quiz-head">
+          <div>
+            <p class="quiz-kicker">Daily Exam Quiz</p>
+            <h3 class="quiz-title" id="quiz-title">오늘의 시험 퀴즈</h3>
+          </div>
+          <p class="quiz-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-24">2026년 12월 24일 · 목요일</time></p>
+        </div>
+        <p class="quiz-lead">하루 1문제씩 소리 내어 먼저 말해 보고, 모범답안과 비교해 보세요. 직접 써 보거나 녹음해서 오픈카톡으로 보내 주시면 가볍게 코멘트 드릴게요!</p>
+
+        <div class="quiz-grid">
+          <article class="quiz-card quiz-opic" aria-label="오늘의 OPIc 문제">
+            <div class="quiz-top">
+              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>OPIc</h4>
+              <span class="quiz-tag">IH · AL</span>
+            </div>
+            <p class="quiz-meta">돌발 주제 · 경험 이야기 · 권장 60–80초</p>
+            <p class="quiz-q" lang="en">Tell me about a memorable experience you had at a cafe. What happened?</p>
+            <p class="quiz-q-ko">카페에서 있었던 기억에 남는 경험을 이야기해 주세요. 무슨 일이 있었나요?</p>
+            <details class="quiz-ans">
+              <summary>
+                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
+                <span class="quiz-sum-close">모범답안 접기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </summary>
+              <div class="quiz-ans-body">
+                <p class="quiz-ans-label">Model Answer</p>
+                <p class="quiz-model" lang="en">A few months ago, I was working on my laptop at a small cafe near my office when the owner suddenly brought me a slice of cake. I had never seen him before, so I was a little surprised. He said he had made too many cakes that day and wanted to share them with customers. We ended up chatting for about twenty minutes, and I learned that he had opened the cafe after retiring from his old job. It was such a warm and unexpected moment that I still visit his cafe every week.</p>
+                <p class="quiz-point"><b>핵심 포인트</b>was -ing when ~ 으로 장면을 열고, had never seen / had made 로 배경을 살짝 뒤로 밀어 주세요. ‘무슨 일이 있었나 → 어떻게 이어졌나 → 지금 남은 습관’ 세 단계로 말하면 사소한 카페 이야기도 AL 답변이 됩니다.</p>
+                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
+              </div>
+            </details>
+            <p class="quiz-src">출처 · Felix English 『OPIc 실전 모의고사 5회분』 Test 01 Q10 · 해설집 IH·AL 모범답안</p>
+          </article>
+
+          <article class="quiz-card quiz-toeic" aria-label="오늘의 토익스피킹 문제">
+            <div class="quiz-top">
+              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>TOEIC Speaking</h4>
+              <span class="quiz-tag">Part 5 · 0–5점</span>
+            </div>
+            <p class="quiz-meta">의견 제시 · 준비 45초 · 답변 60초</p>
+            <p class="quiz-q" lang="en">When you want to relieve stress, which do you prefer: regular exercise or reading books? Use specific reasons and examples to support your choice.</p>
+            <p class="quiz-q-ko">스트레스를 풀고 싶을 때, 규칙적인 운동과 독서 중 어느 쪽을 더 선호하나요? 구체적인 이유와 예시를 들어 답해 주세요.</p>
+            <details class="quiz-ans">
+              <summary>
+                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
+                <span class="quiz-sum-close">모범답안 접기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </summary>
+              <div class="quiz-ans-body">
+                <p class="quiz-ans-label">Model Answer</p>
+                <p class="quiz-model" lang="en">When I need to unwind after a stressful day, I would much rather work out than sit down with a book. First, exercise releases tension physically. When I run or swim, I sweat and breathe deeply, and I feel refreshed right away. Second, it helps me sleep better, which makes me calmer the next day. For example, last semester I was extremely busy, so I started jogging for thirty minutes three times a week. After a month, I was sleeping well and handling problems without getting upset. Reading is also a great way to relax, but it requires concentration, which is hard to find when I am stressed. For these reasons, I prefer exercise when I want to relieve stress.</p>
+                <p class="quiz-point"><b>핵심 포인트</b>질문의 relieve stress → unwind, regular exercise → work out 처럼 단어를 바꿔 말하며 시작하세요. 45초 준비 동안 ‘서론 → 이유 1 → 이유 2 → 예시 → 마무리’ 다섯 칸에 한 문장씩만 메모하면 60초가 딱 맞습니다.</p>
+                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
+              </div>
+            </details>
+            <p class="quiz-src">출처 · Felix English 『토익스피킹 최신 기출 파트별 완전정리』 Part 5 · Topic 03 모범답안</p>
+          </article>
+
+          <article class="quiz-card quiz-ielts" aria-label="오늘의 IELTS Speaking 문제">
+            <div class="quiz-top">
+              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>IELTS Speaking</h4>
+              <span class="quiz-tag">Part 2 · Band 7.5+</span>
+            </div>
+            <p class="quiz-meta">Cue Card · 준비 1분 · 답변 2분</p>
+            <p class="quiz-q" lang="en">Describe a memorable journey you have taken.</p>
+            <ul class="quiz-bullets" lang="en">
+              <li>Where you went</li>
+              <li>Who you went with</li>
+              <li>What happened during the journey</li>
+              <li>and explain why this journey was memorable.</li>
+            </ul>
+            <p class="quiz-q-ko">기억에 남는 여행을 이야기해 주세요. 어디에 갔는지, 누구와 함께였는지, 여행 중 무슨 일이 있었는지, 그리고 왜 기억에 남는지 말해 보세요.</p>
+            <details class="quiz-ans">
+              <summary>
+                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
+                <span class="quiz-sum-close">모범답안 접기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </summary>
+              <div class="quiz-ans-body">
+                <p class="quiz-ans-label">Model Answer · Band 7.5–8.5</p>
+                <p class="quiz-model" lang="en">I’d like to talk about a train trip I took to Gyeongju a couple of autumns ago. It’s a small city in the southeast of Korea, known for its ancient temples and burial mounds, and I had been dying to visit it for years.</p>
+                <p class="quiz-model" lang="en">I went with my closest friend, Minji, who is a bit of a history nerd, so she planned everything. We caught the KTX on a Friday morning and arrived in just over two hours. The moment we stepped out of the station, the air felt cooler and cleaner than Seoul, and I could feel the stress melting away.</p>
+                <p class="quiz-model" lang="en">The highlight, though, was renting bikes and riding around the old town at sunset. We got a little lost, which turned out to be a blessing in disguise, because we stumbled upon a quiet pond with nobody around. We sat there chatting for ages, sharing snacks from a market, until the sky turned orange. The next morning we visited Bulguksa Temple, which was breathtaking — the stone steps were steep enough to make my legs shake, but the view was worth every step.</p>
+                <p class="quiz-model" lang="en">What made the trip truly memorable, though, wasn’t just the scenery. It was the first time in months that I had really switched off from work. All in all, the timing was perfect — the right place, the right company, and no rush at all.</p>
+                <p class="quiz-point"><b>핵심 포인트</b>‘어디에 갔다’에서 멈추지 말고 도착 직후의 공기, 길을 잃었던 순간, 해 질 무렵의 색깔처럼 장면 하나를 골라 그려 보세요. 마지막에 ‘그래서 왜 이 여행인가’를 한 문장으로 남기면 2분이 자연스럽게 채워집니다.</p>
+                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
+              </div>
+            </details>
+            <p class="quiz-src">출처 · Felix English 『IELTS Academic Speaking 5회분』 Test 01 Part 2 · 해설집 Band 7.5–8.5 모범답안</p>
+          </article>
+        </div>
+
+        <a class="quiz-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">
+          <span class="quiz-cta-badge">매일 업데이트</span>
+          <span class="quiz-cta-text">매일 새 문제로 업데이트돼요 · 1:1 답변 피드백 &amp; 수업 문의하기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </section>
+      <!-- QUIZ:END -->
+
+      <!-- SHARE:START -->
+      <section class="share-band" id="share" aria-labelledby="share-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">Share with a Friend</p>
+            <h3 class="share-title" id="share-title">영어 공부하는 친구와 함께 보세요!</h3>
+            <p class="share-desc">매일 새 표현과 시험 퀴즈가 올라오는 Felix English를 친구에게 공유해 보세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink" type="button" id="share-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line" type="button" id="copy-link-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      <!-- SHARE:END -->
+
       <div class="mat-controls">
         <div class="filter-tabs" role="group" aria-label="자료 분류">
           <button class="filter-tab" type="button" aria-pressed="true" data-filter="all">전체 <span class="tab-n" aria-hidden="true"></span></button>
@@ -1196,6 +1445,7 @@ a { color: inherit; }
       <p class="foot-brand">Felix English · Your Success, Our Mission</p>
       <nav class="foot-nav" aria-label="바닥글 메뉴">
         <a href="#today">오늘의 표현</a>
+        <a href="#quiz">오늘의 퀴즈</a>
         <a href="#about">강사 소개</a>
         <a href="#philosophy">4대 철학</a>
         <a href="#materials">자료실</a>
@@ -3149,6 +3399,69 @@ a { color: inherit; }
     renderPosts();
     showMsg(type === 'review' ? '후기를 등록했어요. 위 목록 맨 위에 보입니다.' : '질문을 등록했어요. 아래 질문 목록에 보입니다.');
   });
+
+  /* ---------------- Share with a friend ---------------- */
+  var SHARE_URL = 'https://junurous0112-star.github.io/Felix-english-lesson/';
+  var SHARE_TEXT = 'Felix English — 매일 오늘의 표현과 OPIc·토익스피킹·IELTS 퀴즈가 올라와요!';
+  var shareBtn = doc.getElementById('share-btn');
+  var copyBtn = doc.getElementById('copy-link-btn');
+  var shareStatus = doc.getElementById('share-status');
+  var shareTimer = null;
+
+  function showShareStatus(text, isErr) {
+    if (!shareStatus) return;
+    shareStatus.textContent = text;
+    shareStatus.classList.toggle('err', !!isErr);
+    shareStatus.classList.add('show');
+    if (shareTimer) clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { shareStatus.classList.remove('show'); }, 4000);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      doc.body.appendChild(ta);
+      ta.select();
+      var ok = doc.execCommand('copy');
+      doc.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+
+  function copyShareLink() {
+    var onOk = function () { showShareStatus('링크가 복사됐어요!'); };
+    var onFail = function () {
+      if (legacyCopy(SHARE_URL)) onOk();
+      else showShareStatus('주소창의 링크를 복사해 주세요: ' + SHARE_URL, true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(onOk).catch(onFail);
+    } else {
+      onFail();
+    }
+  }
+
+  if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'Felix English', text: SHARE_TEXT, url: SHARE_URL })
+          .then(function () { showShareStatus('공유 창을 열었어요!'); })
+          .catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyShareLink();
+          });
+      } else {
+        copyShareLink();
+      }
+    });
+  }
 
   /* ---------------- PWA: Service Worker & 홈 화면 설치 ---------------- */
   if ('serviceWorker' in navigator) {
