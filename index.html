@@ -637,6 +637,125 @@ a { color: inherit; }
   .share-status { text-align: left; }
 }
 
+/* ---------- Daily Listening Dictation (2026-12-24) ---------- */
+.listen-block { margin: 0 0 clamp(24px, 4vw, 40px); min-width: 0; }
+.listen-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 18px; }
+.listen-kicker { margin: 0; font-family: var(--display); font-style: italic; font-size: 13px; letter-spacing: .04em; color: var(--c-speaking); }
+.listen-title { margin: 5px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(23px, 3.2vw, 31px); line-height: 1.24; color: var(--ink); }
+.listen-date { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.listen-date .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-speaking); flex: none; }
+.listen-lead { margin: 10px 0 0; max-width: 60em; font-size: 14.5px; line-height: 1.72; color: var(--text); }
+.listen-card {
+  margin-top: 16px; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--c-speaking);
+  border-radius: 20px; padding: clamp(16px, 2.4vw, 24px);
+  box-shadow: 0 6px 18px rgba(27, 54, 93, .05);
+}
+.listen-player { display: grid; gap: 10px; min-width: 0; }
+.listen-player-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.listen-unit { min-width: 0; }
+.listen-tag { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--c-speaking); background: var(--paper-2); white-space: nowrap; }
+.listen-unit-name { margin: 8px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.45; color: var(--ink); }
+.listen-dur { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--paper-2); font-family: var(--display); font-size: 13.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.listen-dur::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c-speaking); }
+.listen-audio { display: block; width: 100%; height: 46px; border-radius: 12px; background: var(--paper-2); }
+.listen-steps { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+.listen-step { display: inline-flex; align-items: center; gap: 6px; }
+.listen-step i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--paper-2); font-size: 11px; font-weight: 700; color: var(--c-speaking); }
+.listen-dict { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.listen-dict summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 54px; padding: 12px 18px; border-radius: 14px;
+  background: var(--ink); color: var(--on-ink);
+  font-size: 15px; font-weight: 700; line-height: 1.3;
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.listen-dict summary::-webkit-details-marker { display: none; }
+.listen-dict summary:hover { opacity: .93; transform: translateY(-1px); }
+.listen-dict summary:active { transform: scale(.995); }
+.listen-dict summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.listen-dict summary svg { width: 18px; height: 18px; flex: none; transition: transform 180ms ease-out; }
+.listen-dict[open] summary svg { transform: rotate(45deg); }
+.listen-sum-close { display: none; }
+.listen-dict[open] .listen-sum-open { display: none; }
+.listen-dict[open] .listen-sum-close { display: inline; }
+.listen-dict-body { padding: 16px 2px 2px; animation: listen-reveal 240ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes listen-reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+.listen-sub { margin: 0; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 13px; letter-spacing: .03em; color: var(--c-speaking); }
+.listen-sub-note { margin-left: 8px; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: 0; color: var(--faint); }
+.listen-lines { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 11px; }
+.listen-lines li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.listen-who { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--c-speaking); }
+.listen-lines li:nth-child(even) .listen-who { color: var(--coral); }
+.listen-say { min-width: 0; font-family: var(--serif); font-size: 15.5px; line-height: 1.95; color: var(--text); overflow-wrap: anywhere; }
+.listen-input {
+  width: calc(var(--n, 8) * 1ch + 1.6em); max-width: 100%; min-width: 78px; height: 32px;
+  margin: 0 2px; padding: 0 8px;
+  border: 1.5px solid var(--rule-strong); border-radius: 8px;
+  background: var(--ground); color: var(--ink);
+  font-family: var(--sans); font-size: 14.5px; font-weight: 700; line-height: 1.2;
+  vertical-align: baseline;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out;
+}
+.listen-input:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
+.listen-input.is-right { border-color: var(--green); background: rgba(47, 107, 78, .12); color: var(--green); }
+.listen-input.is-wrong { border-color: var(--coral); background: rgba(168, 68, 42, .12); color: var(--coral); }
+.listen-fix { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--paper-2); font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--coral); white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  .listen-card { box-shadow: none; }
+  .listen-input.is-right { background: rgba(127, 183, 154, .16); }
+  .listen-input.is-wrong { background: rgba(232, 148, 120, .16); }
+}
+.listen-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.listen-actions .btn { min-height: 46px; }
+.listen-score { flex: 1 1 220px; margin: 0; min-height: 1.3em; font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+.listen-score.is-right { color: var(--green); }
+.listen-score.is-wrong { color: var(--coral); }
+.listen-full { margin-top: 16px; border-top: 1px dashed var(--rule); padding-top: 14px; }
+.listen-full summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 46px; padding: 10px 14px; border-radius: 12px;
+  background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule);
+  font-size: 13.5px; font-weight: 700; line-height: 1.3;
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.listen-full summary::-webkit-details-marker { display: none; }
+.listen-full summary:hover { opacity: .94; transform: translateY(-1px); }
+.listen-full summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.listen-full summary svg { width: 16px; height: 16px; flex: none; transition: transform 180ms ease-out; }
+.listen-full[open] summary svg { transform: rotate(45deg); }
+.listen-full-close { display: none; }
+.listen-full[open] .listen-full-open { display: none; }
+.listen-full[open] .listen-full-close { display: inline; }
+.listen-full-body { padding: 14px 2px 2px; animation: listen-reveal 240ms cubic-bezier(.2, .7, .2, 1); }
+.listen-full-label { margin: 0; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 12.5px; letter-spacing: .04em; color: var(--c-speaking); }
+.listen-script { margin-top: 8px; display: grid; gap: 9px; }
+.listen-script-turn { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--paper-2); font-size: 14px; line-height: 1.65; color: var(--text); }
+.listen-script-turn b { display: inline-block; margin-right: 6px; font-size: 11.5px; letter-spacing: .05em; color: var(--c-speaking); }
+.listen-script-turn:nth-child(even) b { color: var(--coral); }
+.listen-script-turn .k { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 62%, rgba(15, 107, 117, .2) 0); padding: 0 1px; }
+.listen-script-ko { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+.listen-gloss { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.listen-gloss p { margin: 0; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--rule); font-size: 13px; line-height: 1.5; color: var(--text); }
+.listen-gloss b { font-family: var(--serif); color: var(--ink); }
+.listen-gloss span { margin-left: 4px; color: var(--quiet); }
+.listen-tip { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); font-size: 13.5px; line-height: 1.72; color: var(--text); }
+.listen-tip b { display: block; margin-bottom: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--c-speaking); }
+.listen-kakao { margin: 12px 0 0; font-size: 13.5px; line-height: 1.6; }
+.listen-kakao a { font-weight: 700; color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+.listen-kakao a:hover { color: var(--coral); }
+@media (min-width: 640px) { .listen-gloss { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .listen-dict summary { padding: 12px 15px; font-size: 14.5px; }
+  .listen-lines li { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; }
+  .listen-say { font-size: 15px; }
+  .listen-input { font-size: 16px; }
+  .listen-actions .btn { flex: 1 1 140px; }
+  .listen-score { flex-basis: 100%; }
+}
+
 /* ---------- Material modal ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 60;
@@ -1308,6 +1427,125 @@ a { color: inherit; }
         </div>
       </section>
       <!-- SHARE:END -->
+
+<!-- LISTENING:START -->
+      <section class="listen-block" id="listening" aria-labelledby="listen-title">
+        <div class="listen-head">
+          <div>
+            <p class="listen-kicker">Daily Listening Dictation</p>
+            <h3 class="listen-title" id="listen-title">오늘의 리스닝 받아쓰기</h3>
+          </div>
+          <p class="listen-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-24">2026년 12월 24일 · 목요일</time></p>
+        </div>
+        <p class="listen-lead">바로 스크립트 보지 마시고, 먼저 3번 정도 그냥 쭉 들어 보세요. 누가 무슨 얘기를 하는지 대충 감이 잡히면, 그때 아래 버튼을 눌러서 빈칸을 채워 보시면 됩니다.</p>
+
+        <div class="listen-card">
+          <div class="listen-player">
+            <div class="listen-player-top">
+              <div class="listen-unit">
+                <span class="listen-tag">Real Street English · Level 1</span>
+                <p class="listen-unit-name">Unit 02 · <span lang="en">Coffee Runs, Food &amp; Being Hangry</span></p>
+              </div>
+              <span class="listen-dur" id="listen-dur" aria-label="재생 시간">0:26</span>
+            </div>
+            <audio class="listen-audio" id="listen-audio" controls preload="metadata" src="assets/audio/daily-2026-12-24.mp3">
+              브라우저가 오디오를 재생하지 못하면 <a href="assets/audio/daily-2026-12-24.mp3">daily-2026-12-24.mp3</a>를 내려받아 들어 보세요.
+            </audio>
+            <p class="listen-steps">
+              <span class="listen-step"><i>1</i>세 번 듣기</span>
+              <span class="listen-step"><i>2</i>빈칸 채우기</span>
+              <span class="listen-step"><i>3</i>스크립트로 확인</span>
+            </p>
+          </div>
+
+          <details class="listen-dict" id="listen-dict">
+            <summary>
+              <span class="listen-sum-open">빈칸 스크립트 열고 퀴즈 풀기</span>
+              <span class="listen-sum-close">빈칸 스크립트 접기</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="listen-dict-body">
+              <p class="listen-sub">받아쓰기 스크립트<span class="listen-sub-note">빈칸 5개 · 대소문자와 마침표는 상관없어요</span></p>
+              <ol class="listen-lines">
+                <li>
+                  <b class="listen-who">SAM</b>
+                  <span class="listen-say" lang="en">You look like you lost a fight with your pillow. <input class="listen-input" type="text" aria-label="빈칸 1 · SAM의 첫 문장" data-answer="I'm starving" style="--n: 12" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 1"> — tell me you're doing coffee.</span>
+                </li>
+                <li>
+                  <b class="listen-who">MIA</b>
+                  <span class="listen-say" lang="en">I skipped breakfast. My alarm never went off.</span>
+                </li>
+                <li>
+                  <b class="listen-who">SAM</b>
+                  <span class="listen-say" lang="en">Perfect. Let's <input class="listen-input" type="text" aria-label="빈칸 2 · SAM의 두 번째 문장" data-answer="grab a bite" style="--n: 11" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 2"> first. New bagel place on the corner.</span>
+                </li>
+                <li>
+                  <b class="listen-who">MIA</b>
+                  <span class="listen-say" lang="en">No time. I have a call in twenty minutes. <input class="listen-input" type="text" aria-label="빈칸 3 · MIA의 두 번째 문장" data-answer="Skip it" style="--n: 7" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 3">.</span>
+                </li>
+                <li>
+                  <b class="listen-who">SAM</b>
+                  <span class="listen-say" lang="en">Then coffee it is. I'll pay. <input class="listen-input" type="text" aria-label="빈칸 4 · SAM의 세 번째 문장" data-answer="On me" style="--n: 5" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 4">.</span>
+                </li>
+                <li>
+                  <b class="listen-who">MIA</b>
+                  <span class="listen-say" lang="en">You always do this. We should split the bill for once.</span>
+                </li>
+                <li>
+                  <b class="listen-who">SAM</b>
+                  <span class="listen-say" lang="en">You can pay on Friday. Now, what do you want?</span>
+                </li>
+                <li>
+                  <b class="listen-who">MIA</b>
+                  <span class="listen-say" lang="en">Iced latte, please. And a bacon roll, but <input class="listen-input" type="text" aria-label="빈칸 5 · MIA의 마지막 문장" data-answer="to go" style="--n: 5" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 5"> — I'll eat it on the bus.</span>
+                </li>
+              </ol>
+
+              <div class="listen-actions">
+                <button class="btn btn-ink" type="button" id="listen-check">정답 확인</button>
+                <button class="btn btn-line" type="button" id="listen-reset">다시 쓰기</button>
+                <p class="listen-score" id="listen-score" role="status" aria-live="polite"></p>
+              </div>
+
+              <details class="listen-full" id="listen-full">
+                <summary>
+                  <span class="listen-full-open">전체 스크립트 &amp; 해석 보기</span>
+                  <span class="listen-full-close">전체 스크립트 &amp; 해석 접기</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </summary>
+                <div class="listen-full-body">
+                  <p class="listen-full-label">Full Script &amp; Translation</p>
+                  <div class="listen-script">
+                    <p class="listen-script-turn"><b>SAM</b><span lang="en">You look like you lost a fight with your pillow. <span class="k">I’m starving</span> — tell me you’re doing coffee.</span><span class="listen-script-ko">베개랑 싸워서 진 얼굴이네. 나 배고파 죽겠어 — 너도 커피 마시는 거지?</span></p>
+                    <p class="listen-script-turn"><b>MIA</b><span lang="en">I skipped breakfast. My alarm never went off.</span><span class="listen-script-ko">아침을 거르고 나왔어. 알람이 아예 안 울렸어.</span></p>
+                    <p class="listen-script-turn"><b>SAM</b><span lang="en">Perfect. Let’s <span class="k">grab a bite</span> first. New bagel place on the corner.</span><span class="listen-script-ko">잘됐다. 먼저 간단히 먹자. 모퉁이에 새로 생긴 베이글집.</span></p>
+                    <p class="listen-script-turn"><b>MIA</b><span lang="en">No time. I have a call in twenty minutes. <span class="k">Skip it</span>.</span><span class="listen-script-ko">시간 없어. 20분 뒤에 통화가 잡혀 있단 말야. 됐어, 안 해.</span></p>
+                    <p class="listen-script-turn"><b>SAM</b><span lang="en">Then coffee it is. I’ll pay. <span class="k">On me</span>.</span><span class="listen-script-ko">그럼 커피지 뭐. 내가 낼게. 내가 쏠게.</span></p>
+                    <p class="listen-script-turn"><b>MIA</b><span lang="en">You always do this. We should <span class="k">split the bill</span> for once.</span><span class="listen-script-ko">넌 맨날 이래. 한 번쯤은 나눠 내야지.</span></p>
+                    <p class="listen-script-turn"><b>SAM</b><span lang="en">You can pay on Friday. Now, what do you want?</span><span class="listen-script-ko">금요일에 내면 되잖아. 자, 뭐 마실래?</span></p>
+                    <p class="listen-script-turn"><b>MIA</b><span lang="en">Iced latte, please. And a bacon roll, but <span class="k">to go</span> — I’ll eat it on the bus.</span><span class="listen-script-ko">아이스 라떼 주세요. 베이컨 롤도요, 포장이요 — 버스에서 먹을게.</span></p>
+                  </div>
+
+                  <div class="listen-gloss">
+                    <p><b>I’m starving</b><span>배고파 죽겠어</span></p>
+                    <p><b>grab a bite</b><span>간단히 먹다</span></p>
+                    <p><b>Skip it</b><span>됐어, 안 해</span></p>
+                    <p><b>On me</b><span>내가 낼게</span></p>
+                    <p><b>split the bill</b><span>나눠 내다</span></p>
+                    <p><b>to go</b><span>포장</span></p>
+                  </div>
+
+                  <p class="listen-tip"><b>FELIX’S LISTENING TIP</b>이 대화에서 제가 꼭 짚어 드리고 싶은 소리는 ‘grab a bite’예요. 단어 하나씩 또박또박 듣지 마시고, ‘그래버바이트’처럼 세 단어가 붙어서 굴러가는 소리로 한 번에 들어 보세요. ‘On me’도 ‘온미’처럼 두 단어를 한 덩어리로, ‘to go’는 뒤의 go에 살짝 힘이 들어갑니다. 처음에 안 들리는 게 정상이에요. 한 문장씩 끊어서 세 번만 다시 들어 보시면, 어느 순간 그 소리가 귀에 걸립니다.</p>
+
+                  <p class="listen-kakao"><a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">직접 듣고 따라 말해 본 내용, 오픈카톡으로 보내 주시면 피드백 드릴게요 →</a></p>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- LISTENING:END -->
+
 
       <div class="mat-controls">
         <div class="filter-tabs" role="group" aria-label="자료 분류">
@@ -4291,6 +4529,129 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     deferredPrompt = null;
     if (installBtn) installBtn.hidden = true;
   });
+
+  /* ---------------- 오늘의 리스닝 받아쓰기 (Daily Listening Dictation) ---------------- */
+  (function () {
+    var dict = doc.getElementById('listen-dict');
+    if (!dict) return;
+    var checkBtn = doc.getElementById('listen-check');
+    var resetBtn = doc.getElementById('listen-reset');
+    var scoreEl = doc.getElementById('listen-score');
+    var audio = doc.getElementById('listen-audio');
+    var durEl = doc.getElementById('listen-dur');
+    var inputs = Array.prototype.slice.call(dict.querySelectorAll('.listen-input'));
+
+    function norm(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[\u2018\u2019`\u00b4]/g, "'")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/[.,!?;:"()]/g, ' ')
+        .replace(/[\u2013\u2014-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function canon(s) { return norm(s).replace(/'/g, ''); }
+    function expand(t) {
+      return t
+        .replace(/\bim\b/g, 'i am')
+        .replace(/\bive\b/g, 'i have')
+        .replace(/\bdont\b/g, 'do not')
+        .replace(/\bcant\b/g, 'cannot')
+        .replace(/\bwont\b/g, 'will not')
+        .replace(/\bthats\b/g, 'that is')
+        .replace(/\bits\b/g, 'it is')
+        .replace(/\byoure\b/g, 'you are');
+    }
+    function isMatch(value, answer) {
+      var a = canon(answer);
+      var v = canon(value);
+      if (!v) return false;
+      if (v === a) return true;
+      return expand(v) === expand(a);
+    }
+    function clearFix(inp) {
+      var nx = inp.nextElementSibling;
+      if (nx && nx.classList && nx.classList.contains('listen-fix')) nx.parentNode.removeChild(nx);
+    }
+    function grade() {
+      var got = 0;
+      inputs.forEach(function (inp) {
+        clearFix(inp);
+        var ok = isMatch(inp.value, inp.getAttribute('data-answer'));
+        inp.classList.toggle('is-right', ok);
+        inp.classList.toggle('is-wrong', !ok);
+        inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (ok) {
+          got++;
+        } else {
+          var fix = doc.createElement('span');
+          fix.className = 'listen-fix';
+          fix.textContent = '→ ' + inp.getAttribute('data-answer');
+          fix.setAttribute('aria-hidden', 'true');
+          inp.parentNode.insertBefore(fix, inp.nextSibling);
+        }
+      });
+      var total = inputs.length;
+      var msg = got + ' / ' + total + ' 맞혔어요! ';
+      if (got === total) msg += '완벽해요. 이제 소리 내서 따라 말해 보세요.';
+      else if (got === 0) msg += '괜찮아요. 한 문장씩 끊어서 다시 한 번만 들어 보세요.';
+      else msg += '빨간 빈칸은 정답을 확인하고, 다시 한 번만 들어 보세요.';
+      if (scoreEl) {
+        scoreEl.textContent = msg;
+        scoreEl.classList.toggle('is-right', got === total);
+        scoreEl.classList.toggle('is-wrong', got !== total);
+      }
+    }
+    function clearField(inp) {
+      inp.classList.remove('is-right', 'is-wrong');
+      inp.removeAttribute('aria-invalid');
+      clearFix(inp);
+    }
+
+    inputs.forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        clearField(inp);
+        if (scoreEl) {
+          scoreEl.textContent = '';
+          scoreEl.classList.remove('is-right', 'is-wrong');
+        }
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          grade();
+        }
+      });
+    });
+
+    if (checkBtn) checkBtn.addEventListener('click', grade);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        inputs.forEach(function (inp) {
+          inp.value = '';
+          clearField(inp);
+        });
+        if (scoreEl) {
+          scoreEl.textContent = '';
+          scoreEl.classList.remove('is-right', 'is-wrong');
+        }
+        if (inputs[0]) inputs[0].focus();
+      });
+    }
+
+    if (audio && durEl) {
+      var paintDuration = function () {
+        var d = audio.duration;
+        if (!isFinite(d) || d <= 0) return;
+        var s = Math.round(d);
+        durEl.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+      };
+      audio.addEventListener('loadedmetadata', paintDuration);
+      audio.addEventListener('durationchange', paintDuration);
+      paintDuration();
+    }
+  })();
 
   /* ---------------- Init ---------------- */
   renderTabs();
