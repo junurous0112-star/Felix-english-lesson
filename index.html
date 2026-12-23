@@ -67,6 +67,7 @@
   --c-vocab: #6D4C7D;
   --c-speaking: #0F6B75;
   --c-books: #7A3B2E;
+  --c-opic: #9E3C63;
   --shadow-sheet: 0 24px 60px rgba(6, 16, 32, .38);
   --display: "Bodoni Moda", "Hahmlet", Georgia, "Times New Roman", serif;
   --serif: "Hahmlet", Georgia, "Times New Roman", serif;
@@ -104,6 +105,7 @@
     --c-vocab: #C7A0D6;
     --c-speaking: #7CC7CF;
     --c-books: #E0A087;
+    --c-opic: #E3A3C0;
     --shadow-sheet: 0 24px 60px rgba(0, 0, 0, .55);
   }
 }
@@ -361,6 +363,10 @@ a { color: inherit; }
 /* ---------- Chapters ---------- */
 .chapter { padding-block: clamp(54px, 8.4vw, 104px); }
 .chapter.alt { background: var(--band); border-block: 1px solid var(--rule); }
+/* v10 — quiz / listening independent sections */
+.section { padding-block: clamp(54px, 8.4vw, 104px); }
+.section.alt { background: var(--band); border-block: 1px solid var(--rule); }
+.section > .wrap > :last-child { margin-bottom: 0; }
 .chapter-head {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: start;
   padding-bottom: 20px; margin-bottom: clamp(26px, 4vw, 40px);
@@ -543,6 +549,7 @@ a { color: inherit; }
 .cat-vocab { background: var(--c-vocab); }
 .cat-speaking { background: var(--c-speaking); }
 .cat-books { background: var(--c-books); }
+.cat-opic { background: var(--c-opic); }
 .mat-no { font-family: var(--display); font-style: italic; font-size: 14px; color: var(--faint); }
 .mat-title { display: block; font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.36; color: var(--ink); text-wrap: balance; }
 .mat-line { display: block; flex: 1 1 auto; font-size: 14px; line-height: 1.65; color: var(--quiet); }
@@ -552,6 +559,53 @@ a { color: inherit; }
 .mat-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--coral); }
 .mat-more svg { width: 16px; height: 16px; }
 .mat-note { margin: 18px 0 0; font-size: 13px; line-height: 1.68; color: var(--quiet); }
+
+/* ---------- Materials category hub & drill-down (v10) ---------- */
+.mat-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .mat-hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.mat-cat-card {
+  position: relative; overflow: hidden; appearance: none; cursor: pointer; text-align: left;
+  width: 100%; min-width: 0; height: 100%;
+  display: flex; flex-direction: column; gap: 5px;
+  background: var(--paper); color: var(--text);
+  border: 1px solid var(--rule); border-radius: 18px; padding: 20px 17px 15px;
+  transition: transform 160ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.mat-cat-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--cat, var(--coral)); }
+.mat-cat-card:hover { transform: translateY(-2px); border-color: var(--rule-strong); box-shadow: 0 8px 20px rgba(27, 54, 93, .08); }
+.mat-cat-card:active { transform: scale(.985); }
+.mcc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mcc-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--paper-2); color: var(--cat, var(--coral)); flex: none; }
+.mcc-icon svg { width: 22px; height: 22px; }
+.mcc-count { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mcc-name { margin-top: 8px; font-family: var(--serif); font-weight: 700; font-size: clamp(17.5px, 2.1vw, 21px); line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.mcc-sub { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+.mcc-go { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--cat, var(--coral)); }
+.mcc-go svg { width: 14px; height: 14px; flex: none; }
+.mat-hub-foot { display: flex; justify-content: center; margin-top: 14px; }
+.mat-all-link { appearance: none; border: 0; background: transparent; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
+.mat-all-link:hover { color: var(--coral); }
+.mat-all-link:active { transform: scale(.97); }
+.mat-drill { min-width: 0; }
+.mat-back {
+  appearance: none; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px 0 11px;
+  border-radius: 999px; background: var(--paper); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 13.5px; font-weight: 700;
+  transition: transform 120ms ease-out, background-color 160ms ease-out;
+}
+.mat-back svg { width: 17px; height: 17px; flex: none; }
+.mat-back:hover { background: var(--paper-2); }
+.mat-back:active { transform: scale(.97); }
+.mat-drill-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-top: 14px; }
+.mat-drill-title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 3vw, 28px); line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+.mat-drill-desc { margin: 5px 0 0; font-size: 14px; line-height: 1.6; color: var(--quiet); }
+.mat-drill .mat-controls { margin-top: 14px; margin-bottom: 18px; }
+@media (max-width: 620px) {
+  .mat-drill .mat-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+  .mat-drill .filter-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+}
 
 /* ---------- Daily Exam Quiz (top of 03 Materials) ---------- */
 .quiz-block { margin: 0 0 clamp(20px, 3.4vw, 32px); min-width: 0; }
@@ -1441,15 +1495,9 @@ a { color: inherit; }
     </div>
   </section>
 
-  <!-- ============ 03 MATERIALS ============ -->
-  <section class="chapter" id="materials" aria-labelledby="materials-title">
+  <!-- ============ QUIZ — independent section (v10) ============ -->
+  <section class="section" id="quiz-section" aria-label="오늘의 시험 퀴즈">
     <div class="wrap">
-      <header class="chapter-head">
-        <p class="chapter-no" aria-hidden="true">03</p>
-        <h2 class="chapter-title" id="materials-title">강의 업데이트 &amp; 수업자료실 <span class="en">Lectures &amp; Materials</span></h2>
-        <p class="chapter-desc">수업에 바로 쓰고 있는 최신 커리큘럼과 자료입니다. 카테고리를 눌러 골라 보고, 카드를 누르면 구성과 미리보기가 열립니다.</p>
-      </header>
-
       <!-- QUIZ:START -->
       <section class="quiz-block" id="quiz" aria-labelledby="quiz-title">
         <div class="quiz-head">
@@ -1576,7 +1624,12 @@ a { color: inherit; }
         </div>
       </section>
       <!-- SHARE:END -->
+    </div>
+  </section>
 
+  <!-- ============ LISTENING — independent section (v10) ============ -->
+  <section class="section alt" id="listening-section" aria-label="오늘의 리스닝 받아쓰기">
+    <div class="wrap">
 <!-- LISTENING:START -->
       <section class="listen-block" id="listening" aria-labelledby="listen-title">
         <div class="listen-head">
@@ -1717,22 +1770,52 @@ a { color: inherit; }
           </div>
         </div>
       </section>
+    </div>
+  </section>
 
-      <div class="mat-controls">
-        <div class="filter-tabs" role="group" aria-label="자료 분류">
-          <button class="filter-tab" type="button" aria-pressed="true" data-filter="all">전체 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="toeic">토익스피킹 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="ielts">IELTS <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="grammar">문법/시제 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="trend">시사/트렌드 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="vocab">어휘/단어 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="speaking">회화/스피킹 <span class="tab-n" aria-hidden="true"></span></button>
-          <button class="filter-tab" type="button" aria-pressed="false" data-filter="books">단행본 <span class="tab-n" aria-hidden="true"></span></button>
+  <!-- ============ 03 MATERIALS ============ -->
+  <section class="chapter" id="materials" aria-labelledby="materials-title">
+    <div class="wrap">
+      <header class="chapter-head">
+        <p class="chapter-no" aria-hidden="true">03</p>
+        <h2 class="chapter-title" id="materials-title">강의 업데이트 &amp; 수업자료실 <span class="en">Lectures &amp; Materials</span></h2>
+        <p class="chapter-desc">수업에 바로 쓰고 있는 최신 커리큘럼과 자료입니다. 카테고리를 눌러 골라 보고, 카드를 누르면 구성과 미리보기가 열립니다.</p>
+      </header>
+
+      <!-- Category hub (v10 default view) -->
+      <div class="mat-hub" id="mat-hub">
+        <div class="mat-hub-grid" id="mat-hub-grid" role="group" aria-label="자료 분류"></div>
+        <div class="mat-hub-foot">
+          <button class="mat-all-link" type="button" id="mat-view-all">전체 33종 한 번에 보기 →</button>
         </div>
-        <p class="mat-count" id="mat-count" role="status" aria-live="polite">33개의 자료</p>
       </div>
 
-      <div class="mat-grid" id="mat-grid"></div>
+      <!-- Category drill-down (v10) -->
+      <div class="mat-drill" id="mat-drill" hidden>
+        <button class="mat-back" type="button" id="mat-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          전체 분류로 돌아가기
+        </button>
+        <div class="mat-drill-head">
+          <h3 class="mat-drill-title" id="mat-drill-title"></h3>
+          <p class="mat-count" id="mat-count" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mat-drill-desc" id="mat-drill-desc"></p>
+        <div class="mat-controls">
+          <div class="filter-tabs" role="group" aria-label="자료 분류 전환">
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="all">전체 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="toeic">토익스피킹 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="opic">OPIc <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="ielts">IELTS <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="speaking">일반영어회화 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="grammar">문법·시제 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="trend">시사·트렌드 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="vocab">어휘 <span class="tab-n" aria-hidden="true"></span></button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="books">단행본 <span class="tab-n" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="mat-grid" id="mat-grid"></div>
+      </div>
       <p class="mat-note">자료 카드를 눌러 구성을 확인한 뒤 ‘오픈카톡으로 자료 요청하기’를 누르면 카카오톡 오픈채팅으로 바로 연결됩니다. ‘질문 폼에 채우기’를 누르면 아래 ‘질문 · 후기 남기기’ 폼에 요청 내용이 자동으로 채워집니다.</p>
 
       <section class="share-band share-strip" id="share-materials" data-share-section="materials" aria-labelledby="share-materials-title">
@@ -3680,7 +3763,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m23",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–23",
     "title": "Real Street English · Level 1 Beginner",
     "tagline": "10유닛 · 길거리 표현 60개 · 실제 대화 10편 · 34쪽 A4",
@@ -3721,7 +3804,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m24",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–24",
     "title": "Real Street English · Level 2 Intermediate",
     "tagline": "10유닛 · 길거리 표현 60개 · Street Nuance 20개 · 35쪽 A4",
@@ -3762,7 +3845,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m25",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–25",
     "title": "Real Street English · Level 3 Advanced",
     "tagline": "10유닛 · 길거리 표현 60개 · Register 태그 6종 · 38쪽 A4",
@@ -3803,7 +3886,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m26",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–26",
     "title": "What Would You Do? 길거리 영어 10세트",
     "tagline": "상황에 어떻게 답할까 — 10세트 · 78쪽 A4",
@@ -3844,7 +3927,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m27",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–27",
     "title": "Where Has Anthony Gone — Past Modals",
     "tagline": "22줄 스크립트 + 한국어 대역 · 과거 조동사 4종 · 빈칸 받아쓰기 36 · 영작 10 — 15쪽",
@@ -3885,7 +3968,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m28",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–28",
     "title": "패러프레이징 교재",
     "tagline": "Part I 가이드 5쪽 · 4유형 40문항 · Appendix 모범답안 80개 — 42쪽 A4",
@@ -3926,7 +4009,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   {
     "id": "m29",
     "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "catLabel": "일반영어회화",
     "no": "M–29",
     "title": "General English Speaking 16주제",
     "tagline": "IELTS 티를 걷어낸 회화 개편판 · 16주제 — 54쪽 A4",
@@ -3966,8 +4049,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m30",
-    "cat": "speaking",
-    "catLabel": "회화·스피킹",
+    "cat": "opic",
+    "catLabel": "OPIc",
     "no": "M–30",
     "title": "OPIc 3종 — 레벨별 전략 · 롤플레이 · 실전 모의고사 5회분",
     "tagline": "전략·공부법 41쪽 · 롤플레이 공략법 79쪽 · 실전 모의고사 문제집 47쪽 + 해설집 89쪽",
@@ -4173,16 +4256,39 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     m33: { slug: "classic-slang-idioms-2026", labels: ["목차", "수업 1", "수업 2", "수업 3"], w: 760, h: 1125 }
   };
 
-  /* ---------------- Materials grid & filters ---------------- */
+  /* ---------------- Materials grid & filters (v10 category-first drill-down) ---------------- */
   var grid = doc.getElementById('mat-grid');
+  var hubEl = doc.getElementById('mat-hub');
+  var hubGrid = doc.getElementById('mat-hub-grid');
+  var drillEl = doc.getElementById('mat-drill');
+  var drillTitleEl = doc.getElementById('mat-drill-title');
+  var drillDescEl = doc.getElementById('mat-drill-desc');
+  var backBtn = doc.getElementById('mat-back');
+  var viewAllBtn = doc.getElementById('mat-view-all');
   var tabs = Array.prototype.slice.call(doc.querySelectorAll('.filter-tab'));
   var countEl = doc.getElementById('mat-count');
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var currentFilter = 'all';
+  var MAT_CATS = [
+    { key: 'toeic', name: '토익스피킹', sub: '파트 1–5 정리 · 모의고사 5회분', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>' },
+    { key: 'opic', name: 'OPIc', sub: '레벨별 전략 · 롤플레이 · 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>' },
+    { key: 'ielts', name: 'IELTS', sub: '리딩·리스닝·스피킹 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></svg>' },
+    { key: 'speaking', name: '일반영어회화', sub: 'Real Street English · 16주제 회화', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4h2.5A7.5 7.5 0 0 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' },
+    { key: 'grammar', name: '문법 · 시제', sub: '12시제 · 명사구 3틀 · 조동사·가정법', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5L11 4.5h2l6 15"/><path d="M7.6 14.5h8.8"/></svg>' },
+    { key: 'trend', name: '시사 · 트렌드', sub: '27·11주제 시사 교재 · AI 대화', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5l5.5-5.5 3.5 3.5 7.5-8"/><path d="M15.5 7.5h4.5V12"/></svg>' },
+    { key: 'vocab', name: '어휘', sub: '초·중·고급 필수단어장 400', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 2-2z"/></svg>' },
+    { key: 'books', name: '단행본', sub: 'World Raw English · Slang & Idioms', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.2 4.5 4 4.5v13c4.2 0 6.5.5 8 2 1.5-1.5 3.8-2 8-2v-13c-4.2 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg>' }
+  ];
+  var currentFilter = null; /* null = category hub; 'all' or a category key = drill-down */
+  var lastCat = null;
 
   function countFor(cat) {
     if (cat === 'all') return MATERIALS.length;
     return MATERIALS.filter(function (m) { return m.cat === cat; }).length;
+  }
+
+  function catInfo(key) {
+    for (var i = 0; i < MAT_CATS.length; i++) { if (MAT_CATS[i].key === key) return MAT_CATS[i]; }
+    return null;
   }
 
   function renderTabs() {
@@ -4191,6 +4297,26 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       var n = t.querySelector('.tab-n');
       if (n) n.textContent = countFor(f);
       t.setAttribute('aria-pressed', f === currentFilter ? 'true' : 'false');
+    });
+  }
+
+  function renderHub() {
+    var html = '';
+    MAT_CATS.forEach(function (c) {
+      var n = countFor(c.key);
+      html += '<button class="mat-cat-card" type="button" data-cat="' + c.key + '" style="--cat: var(--c-' + c.key + ')" aria-label="' + esc(c.name) + ' ' + n + '종 보기">' +
+        '<span class="mcc-top">' +
+          '<span class="mcc-icon" aria-hidden="true">' + c.icon + '</span>' +
+          '<span class="mcc-count">' + n + '종</span>' +
+        '</span>' +
+        '<span class="mcc-name">' + esc(c.name) + '</span>' +
+        '<span class="mcc-sub">' + esc(c.sub) + '</span>' +
+        '<span class="mcc-go" aria-hidden="true">자료 보기 ' + arrow + '</span>' +
+      '</button>';
+    });
+    hubGrid.innerHTML = html;
+    Array.prototype.forEach.call(hubGrid.querySelectorAll('.mat-cat-card'), function (b) {
+      b.addEventListener('click', function () { enterCategory(b.getAttribute('data-cat')); });
     });
   }
 
@@ -4216,11 +4342,42 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     });
   }
 
+  function renderDrill() {
+    var info = currentFilter === 'all' ? null : catInfo(currentFilter);
+    drillTitleEl.textContent = info ? info.name : '전체 ' + MATERIALS.length + '종';
+    drillDescEl.textContent = info ? info.sub : '자료실의 모든 교재를 한 번에 보고 있어요.';
+    renderTabs();
+    renderMaterials();
+  }
+
+  function enterCategory(key) {
+    if (key !== 'all' && !catInfo(key)) return;
+    currentFilter = key;
+    if (key !== 'all') lastCat = key;
+    hubEl.hidden = true;
+    drillEl.hidden = false;
+    renderDrill();
+    if (drillEl.scrollIntoView) drillEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (backBtn.focus) backBtn.focus({ preventScroll: true });
+  }
+
+  function showHub() {
+    currentFilter = null;
+    drillEl.hidden = true;
+    hubEl.hidden = false;
+    grid.innerHTML = '';
+    countEl.textContent = '';
+    renderTabs();
+    if (hubEl.scrollIntoView) hubEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var target = lastCat ? hubGrid.querySelector('.mat-cat-card[data-cat="' + lastCat + '"]') : null;
+    if (!target) target = hubGrid.querySelector('.mat-cat-card');
+    if (target && target.focus) target.focus({ preventScroll: true });
+  }
+
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       currentFilter = t.getAttribute('data-filter');
-      renderTabs();
-      renderMaterials();
+      renderDrill();
     });
     t.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -4231,6 +4388,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       next.click();
     });
   });
+
+  backBtn.addEventListener('click', showHub);
+  viewAllBtn.addEventListener('click', function () { enterCategory('all'); });
 
   /* ---------------- Modal ---------------- */
   var modal = doc.getElementById('mat-modal');
@@ -4888,8 +5048,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   })();
 
   /* ---------------- Init ---------------- */
+  renderHub();
   renderTabs();
-  renderMaterials();
   paintStars(5);
   setType('review');
   renderPosts();
