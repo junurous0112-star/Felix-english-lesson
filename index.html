@@ -233,12 +233,12 @@ a { color: inherit; }
   .cta-short { display: inline; }
   .site-nav {
     grid-area: nav; width: 100%; margin-left: 0;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0;
     overflow: visible; border-top: 1px solid var(--rule);
   }
   .site-nav a {
     justify-content: center; min-height: 44px; padding: 0 2px;
-    font-size: 13px; font-weight: 700; letter-spacing: -.01em;
+    font-size: 12px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap;
   }
   .site-nav a.nav-extra { display: none; }
   .nav-long { display: none; }
@@ -247,7 +247,7 @@ a { color: inherit; }
 }
 @media (max-width: 400px) {
   .brand-word { font-size: 15.5px; }
-  .site-nav a { font-size: 12.5px; }
+  .site-nav a { font-size: 12px; letter-spacing: -.02em; }
 }
 
 /* ---------- Hero (the cover) ---------- */
@@ -1239,6 +1239,56 @@ a { color: inherit; }
 .foot-install .btn { min-height: 44px; padding: 0 18px; font-size: 13.5px; white-space: normal; text-align: center; }
 
 /* ==========================================================================
+   v15 — Daily Current Affairs · 오늘의 시사·트렌드 (3-page teaser viewer)
+   ========================================================================== */
+.trend-block { margin: 0 0 clamp(24px, 4vw, 40px); min-width: 0; }
+.trend-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 18px; }
+.trend-head-main { min-width: 0; }
+.trend-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--c-trend); }
+.trend-kicker time { font-weight: 700; color: var(--quiet); }
+.trend-unit { display: inline-block; margin: 10px 0 0; padding: 4px 11px; border-radius: 999px; background: var(--paper-2); color: var(--c-trend); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+.trend-title { margin: 8px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(23px, 3.2vw, 31px); line-height: 1.24; color: var(--ink); text-wrap: balance; }
+.trend-title-ko { margin: 6px 0 0; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--quiet); }
+.trend-lead { margin: 10px 0 0; max-width: 62em; font-size: 14.5px; line-height: 1.72; color: var(--text); }
+.trend-card {
+  margin-top: 16px; min-width: 0;
+  background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--c-trend);
+  border-radius: 20px; padding: clamp(16px, 2.4vw, 24px);
+  box-shadow: 0 6px 18px rgba(27, 54, 93, .05);
+}
+@media (prefers-color-scheme: dark) { .trend-card { box-shadow: none; } }
+.trend-viewer { max-width: 460px; margin: 0 auto; }
+.trend-frame { position: relative; border-radius: 16px; background: #edf0f5; box-shadow: inset 0 0 0 1px var(--rule); padding: 10px; }
+.trend-viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none; }
+.trend-viewport::-webkit-scrollbar { display: none; }
+.trend-viewport:focus-visible { box-shadow: 0 0 0 2px var(--c-trend); }
+.trend-track { display: flex; align-items: flex-start; gap: 10px; }
+.trend-slide { flex: 0 0 100%; width: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; scroll-snap-align: center; display: block; border-radius: 8px; }
+.trend-slide img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 10px 24px rgba(12, 24, 42, .12); }
+.trend-slide:focus-visible { outline: 2px solid var(--c-trend); outline-offset: 2px; }
+.trend-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .95); color: #1B365D; box-shadow: 0 2px 10px rgba(8, 18, 32, .22); display: grid; place-items: center; cursor: pointer; transition: transform 120ms ease-out; }
+.trend-nav:active { transform: translateY(-50%) scale(.94); }
+.trend-nav svg { width: 19px; height: 19px; }
+.trend-prev { left: 16px; }
+.trend-next { right: 16px; }
+.trend-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 0; }
+.trend-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.trend-dot { appearance: none; -webkit-appearance: none; border: 1px solid var(--rule); background: var(--paper); color: var(--quiet); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1; border-radius: 999px; padding: 0 13px; min-height: 36px; cursor: pointer; transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out; }
+.trend-dot[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.trend-count { font-size: 12.5px; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trend-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+.trend-cta-row { margin: 16px 0 0; display: flex; justify-content: center; }
+.trend-cta { min-height: 48px; padding: 0 22px; text-decoration: none; }
+@media (max-width: 480px) {
+  .trend-frame { padding: 7px; }
+  .trend-nav { width: 36px; height: 36px; }
+  .trend-prev { left: 12px; }
+  .trend-next { right: 12px; }
+  .trend-dot { min-height: 38px; padding: 0 14px; }
+  .trend-cta { width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; font-size: 14px; }
+}
+
+/* ==========================================================================
    v13 — Site-wide justified body copy  (Felix: “홈페이지 전체글을 좌우정렬해”)
    Applied to readable prose only: descriptions, notes, examples, tips,
    Q&A answers, reviews, form helper text, footer copy.
@@ -1257,6 +1307,7 @@ a { color: inherit; }
 .pillar-sum, .pillar-body > p, .compare-ex, .compare-note, .dict-def, .dict-say, .reasons li span:not(.n), .pillar-tip,
 .quiz-lead, .quiz-q, .quiz-q-ko, .quiz-bullets li, .quiz-model, .quiz-point, .quiz-kakao, .quiz-src,
 .listen-lead, .listen-say, .listen-script-turn, .listen-script-ko, .listen-gloss p, .listen-tip, .listen-kakao,
+.trend-lead,
 .mat-drill-desc, .mcc-sub, .mat-line, .mat-note,
 .modal-desc, .modal-bullets li, .pv-v, .pv-note, .act-s, .modal-note,
 .qa-contact-s, .review-text, .reviews-note, .faq-a, .faq-a p, .form-note, .q-text, .q-empty,
@@ -1294,6 +1345,7 @@ a { color: inherit; }
       <a href="#today" aria-label="오늘의 표현"><span class="nav-long">오늘의 표현</span><span class="nav-short" aria-hidden="true">표현</span></a>
       <a href="#quiz" aria-label="오늘의 시험 퀴즈"><span class="nav-long">오늘의 퀴즈</span><span class="nav-short" aria-hidden="true">퀴즈</span></a>
       <a href="#listening" aria-label="오늘의 리스닝 받아쓰기"><span class="nav-long">리스닝</span><span class="nav-short" aria-hidden="true">리스닝</span></a>
+      <a href="#trend" aria-label="오늘의 시사·트렌드"><span class="nav-long">시사</span><span class="nav-short" aria-hidden="true">시사</span></a>
       <a class="nav-extra" href="#about">소개</a>
       <a class="nav-extra" href="#philosophy">철학</a>
       <a href="#materials" aria-label="자료실"><span class="nav-long">자료실</span><span class="nav-short" aria-hidden="true">자료실</span></a>
@@ -1915,8 +1967,84 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- ============ TREND — daily current affairs unit, 3-page teaser (v15) ============ -->
+  <section class="section" id="trend-section" aria-label="오늘의 시사·트렌드">
+    <div class="wrap">
+<!-- TREND:START -->
+      <section class="trend-block" id="trend" aria-labelledby="trend-title">
+        <div class="trend-head">
+          <div class="trend-head-main">
+            <p class="trend-kicker">오늘의 시사·트렌드 · <time datetime="2026-12-24">2026년 12월 24일</time></p>
+            <p class="trend-unit">UNIT 01 · AI 돌봄 로봇 · 고령화</p>
+            <h3 class="trend-title" id="trend-title" lang="en">Hyodol: An AI Companion for a Senior Living Alone</h3>
+            <p class="trend-title-ko">홀로 사는 노인과 AI 돌봄 로봇 — 효돌</p>
+          </div>
+        </div>
+        <p class="trend-lead">오늘은 홀로 사는 어르신 곁에서 “식사하셨어요?” 하고 먼저 말을 거는 AI 돌봄 로봇, 효돌 이야기입니다. 첫 3페이지를 먼저 읽어 보시고, 어떻게 생각하는지 오픈카톡으로 들려주세요.</p>
+
+        <div class="trend-card">
+          <div class="trend-viewer" id="trend-viewer">
+            <div class="trend-frame">
+              <div class="trend-viewport" id="trend-viewport" tabindex="0" role="group" aria-label="오늘의 시사·트렌드 Unit 01 첫 3페이지 미리보기 — 좌우로 넘기기">
+                <div class="trend-track" id="trend-track">
+                  <button class="trend-slide" type="button" data-i="0" aria-label="Unit 01 1페이지 워밍업 질문 — 크게 보기">
+                    <img src="assets/trend/unit-01/slide-1.webp" width="820" height="1160" alt="Unit 01 Hyodol — 1페이지 워밍업 질문" decoding="async">
+                  </button>
+                  <button class="trend-slide" type="button" data-i="1" aria-label="Unit 01 2페이지 딕테이션 — 크게 보기">
+                    <img src="assets/trend/unit-01/slide-2.webp" width="820" height="1160" alt="Unit 01 Hyodol — 2페이지 딕테이션" decoding="async">
+                  </button>
+                  <button class="trend-slide" type="button" data-i="2" aria-label="Unit 01 3페이지 케이스 스터디 — 크게 보기">
+                    <img src="assets/trend/unit-01/slide-3.webp" width="820" height="1160" alt="Unit 01 Hyodol — 3페이지 케이스 스터디" decoding="async">
+                  </button>
+                </div>
+              </div>
+              <button class="trend-nav trend-prev" type="button" id="trend-prev" aria-label="이전 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="trend-nav trend-next" type="button" id="trend-next" aria-label="다음 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="trend-bar">
+              <div class="trend-dots" id="trend-dots" role="group" aria-label="미리보기 페이지 선택">
+                <button class="trend-dot" type="button" data-i="0" aria-pressed="true">1</button>
+                <button class="trend-dot" type="button" data-i="1" aria-pressed="false">2</button>
+                <button class="trend-dot" type="button" data-i="2" aria-pressed="false">3</button>
+              </div>
+              <span class="trend-count" id="trend-count" aria-live="polite">1 / 3</span>
+            </div>
+            <p class="trend-note">미리보기 3페이지 · 전체 유닛은 수업에서 다뤄요</p>
+          </div>
+          <div class="trend-cta-row">
+            <a class="btn btn-kakao trend-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">전체 유닛·수업 오픈카톡 문의 →</a>
+          </div>
+        </div>
+      </section>
+      <!-- TREND:END -->
+
+      <section class="share-band share-strip" id="share-trend" data-share-section="trend" aria-labelledby="share-trend-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-trend-title">오늘의 시사·트렌드를 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="오늘의 시사·트렌드 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="오늘의 시사·트렌드 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
   <!-- ============ 03 MATERIALS ============ -->
-  <section class="chapter" id="materials" aria-labelledby="materials-title">
+  <section class="chapter alt" id="materials" aria-labelledby="materials-title">
     <div class="wrap">
       <header class="chapter-head">
         <p class="chapter-no" aria-hidden="true">03</p>
@@ -1986,7 +2114,7 @@ a { color: inherit; }
   </section>
 
   <!-- ============ 04 Q&A & REVIEWS ============ -->
-  <section class="chapter alt" id="community" aria-labelledby="community-title">
+  <section class="chapter" id="community" aria-labelledby="community-title">
     <div class="wrap">
       <header class="chapter-head">
         <p class="chapter-no" aria-hidden="true">04</p>
@@ -2902,6 +3030,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       <nav class="foot-nav" aria-label="바닥글 메뉴">
         <a href="#today">오늘의 표현</a>
         <a href="#quiz">오늘의 퀴즈</a>
+        <a href="#trend">오늘의 시사</a>
         <a href="#about">강사 소개</a>
         <a href="#philosophy">4대 철학</a>
         <a href="#materials">자료실</a>
@@ -2975,6 +3104,12 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     <button class="pv-lightbox-close" type="button" id="pv-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <img id="pv-lightbox-img" alt="">
   </div>
+</div>
+
+<!-- ============ TREND LIGHTBOX (v15) ============ -->
+<div class="pv-lightbox" id="trend-lightbox" hidden>
+  <button class="pv-lightbox-close" type="button" id="trend-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="trend-lightbox-img" alt="">
 </div>
 
 <script>
@@ -4791,6 +4926,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     today: { text: 'Felix English — 오늘의 표현, 매일 살아 있는 영어 한 줄 보러 오세요!' },
     quiz: { text: 'Felix English — 오늘의 시험 퀴즈(OPIc · 토익스피킹 · IELTS) 같이 풀어 봐요!' },
     listening: { text: 'Felix English — 오늘의 리스닝 받아쓰기, 같이 들어 봐요!' },
+    trend: { text: 'Felix English — 오늘의 시사·트렌드, 매일 한 유닛씩 영어로 읽어 보세요!' },
     materials: { text: 'Felix English — 수업에 바로 쓰는 맞춤 교재 29종, 자료실에서 보세요!' },
     community: { text: 'Felix English — 실제 수강생 후기 56개를 확인해 보세요!' }
   };
@@ -5018,6 +5154,92 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       audio.addEventListener('durationchange', paintDuration);
       paintDuration();
     }
+  })();
+
+  /* ---------------- 오늘의 시사·트렌드 3페이지 뷰어 (Daily Current Affairs, v15) ---------------- */
+  (function () {
+    var block = doc.getElementById('trend');
+    if (!block) return;
+    var viewport = doc.getElementById('trend-viewport');
+    var track = doc.getElementById('trend-track');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.trend-slide'));
+    var dots = Array.prototype.slice.call(block.querySelectorAll('.trend-dot'));
+    var countEl = doc.getElementById('trend-count');
+    var prevBtn = doc.getElementById('trend-prev');
+    var nextBtn = doc.getElementById('trend-next');
+    var lightbox = doc.getElementById('trend-lightbox');
+    var lightboxImg = doc.getElementById('trend-lightbox-img');
+    var lightboxClose = doc.getElementById('trend-lightbox-close');
+    var active = 0, raf = 0, lastFocus = null;
+
+    function slideTarget(i) {
+      var s = slides[i];
+      if (!s) return 0;
+      return viewport.scrollLeft + (s.getBoundingClientRect().left - viewport.getBoundingClientRect().left);
+    }
+
+    function setActive(i, scroll) {
+      if (!slides.length) return;
+      i = ((i % slides.length) + slides.length) % slides.length;
+      active = i;
+      if (countEl) countEl.textContent = (i + 1) + ' / ' + slides.length;
+      dots.forEach(function (d, idx) { d.setAttribute('aria-pressed', idx === i ? 'true' : 'false'); });
+      if (scroll) viewport.scrollTo({ left: slideTarget(i), behavior: 'smooth' });
+    }
+
+    function openLightbox(img) {
+      lastFocus = doc.activeElement;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || '시사·트렌드 미리보기';
+      lightbox.hidden = false;
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      lightboxImg.removeAttribute('src');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      lastFocus = null;
+    }
+
+    slides.forEach(function (slide) {
+      slide.addEventListener('click', function () {
+        var img = slide.querySelector('img');
+        if (img) openLightbox(img);
+      });
+    });
+    dots.forEach(function (d, idx) {
+      d.addEventListener('click', function () { setActive(idx, true); });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { setActive(active - 1, true); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { setActive(active + 1, true); });
+    viewport.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        if (!slides.length) return;
+        var vr = viewport.getBoundingClientRect();
+        var center = vr.left + vr.width / 2;
+        var best = 0, bestDist = Infinity;
+        for (var i = 0; i < slides.length; i++) {
+          var r = slides[i].getBoundingClientRect();
+          var d = Math.abs((r.left + r.width / 2) - center);
+          if (d < bestDist) { bestDist = d; best = i; }
+        }
+        if (best !== active) setActive(best, false);
+      });
+    }, { passive: true });
+    viewport.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1, true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1, true); }
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) { e.preventDefault(); closeLightbox(); }
+    });
+    setActive(0, false);
   })();
 
   /* ---------------- Init ---------------- */
