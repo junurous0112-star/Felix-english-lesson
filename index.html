@@ -1238,6 +1238,42 @@ a { color: inherit; }
 .foot-install p { margin: 0; flex: 1 1 280px; font-size: 13px; line-height: 1.65; color: var(--hero-quiet); }
 .foot-install .btn { min-height: 44px; padding: 0 18px; font-size: 13.5px; white-space: normal; text-align: center; }
 
+/* ==========================================================================
+   v13 — Site-wide justified body copy  (Felix: “홈페이지 전체글을 좌우정렬해”)
+   Applied to readable prose only: descriptions, notes, examples, tips,
+   Q&A answers, reviews, form helper text, footer copy.
+   UI chrome — nav, buttons, pills, badges, counts, kickers, headings,
+   dates, stars, share headlines, audio controls, form fields — stays left/center.
+   v12 split: mobile (≤699px) word-break normal (per-character → even gaps);
+   wide screens (≥700px) word-break keep-all (word boundaries).
+   ========================================================================== */
+:root { --prose-break: keep-all; }
+@media (max-width: 699px) { :root { --prose-break: normal; } }
+.hero-lead,
+.soomgo-desc,
+.today-note, .today-def, .today-ko, .today-msg, .today-ex, .today-sound, .today-src, .today-bye,
+.chapter-desc,
+.about-lead, .about-p, .id-facts dd, .format-cell p, .rec li span, .rec .note,
+.pillar-sum, .pillar-body > p, .compare-ex, .compare-note, .dict-def, .dict-say, .reasons li span:not(.n), .pillar-tip,
+.quiz-lead, .quiz-q, .quiz-q-ko, .quiz-bullets li, .quiz-model, .quiz-point, .quiz-kakao, .quiz-src,
+.listen-lead, .listen-say, .listen-script-turn, .listen-script-ko, .listen-gloss p, .listen-tip, .listen-kakao,
+.mat-drill-desc, .mcc-sub, .mat-line, .mat-note,
+.modal-desc, .modal-bullets li, .pv-v, .pv-note, .act-s, .modal-note,
+.qa-contact-s, .review-text, .reviews-note, .faq-a, .faq-a p, .form-note, .q-text, .q-empty,
+.share-desc,
+.foot-install p {
+  text-align: justify;
+  text-justify: inter-character;
+  line-break: strict;
+  overflow-wrap: break-word;
+  word-break: var(--prose-break);
+  text-wrap: pretty;
+}
+/* long unbroken tokens in reviews / dictation lines must not overflow */
+.review-text, .listen-say { overflow-wrap: anywhere; }
+/* labels, signatures and inputs inside justified blocks stay clean-left */
+.today-ex-k, .today-sign, .quiz-point b, .listen-tip b, .listen-script-turn b, .listen-input { text-align: left; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
