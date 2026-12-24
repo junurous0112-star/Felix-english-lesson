@@ -1289,6 +1289,56 @@ a { color: inherit; }
 }
 
 /* ==========================================================================
+   v16 — Automatic NEW badges (`data-updated="YYYY-MM-DD"` driven)
+   - Nav tab: NEW while today - data-updated <= 2 days, cleared on tap
+     (localStorage felix_seen_<section> = tapped date); newer date shows it again.
+   - Materials: item-level `updated: "YYYY-MM-DD"` -> NEW for <= 7 days
+     (category card dismissed via felix_seen_cat_<cat>).
+   ========================================================================== */
+.new-pill {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  padding: 2px 6px; border-radius: 999px;
+  background: var(--coral); color: #FFFCF6;
+  font-family: var(--sans); font-size: 9.5px; font-weight: 800; letter-spacing: .05em; line-height: 1.1; white-space: nowrap;
+}
+
+/* Header (desktop/tablet): compact NEW pill right beside the tab label */
+.site-nav a { position: relative; }
+.nav-new {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  margin-left: 4px; padding: 2px 4.5px; border-radius: 999px;
+  background: var(--coral); color: #FFFCF6;
+  font-family: var(--sans); font-size: 8.5px; font-weight: 800; letter-spacing: .04em; line-height: 1; white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .new-pill, .nav-new { color: #0B1726; } }
+@media (min-width: 1040px) { .site-nav a .nav-new { position: static; } }
+
+/* Materials hub category card: NEW pill beside the count badge */
+.mcc-badges { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.mcc-new { padding: 3px 6px; font-size: 9px; letter-spacing: .04em; line-height: 1.1; }
+/* Material card: NEW pill beside the M–xx number */
+.mat-side { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.mat-new { padding: 2px 5px; font-size: 9px; letter-spacing: .04em; line-height: 1.1; }
+
+@media (max-width: 1039px) {
+  /* narrow/tablet header: tiny NEW tag pinned to the tab's top-right corner (adds no width) */
+  .site-nav a .nav-new {
+    position: absolute; top: 0; right: 0; margin: 0;
+    padding: 1px 3.5px; font-size: 7.5px; letter-spacing: .02em; line-height: 1;
+  }
+}
+@media (max-width: 640px) {
+  /* 6-tab mobile grid header: nudge the tag just below the nav hairline */
+  .site-nav a .nav-new { top: 1px; right: 3px; }
+}
+@media (max-width: 420px) {
+  .mcc-top { gap: 6px; }
+  .mcc-badges { gap: 4px; }
+  .mcc-new { padding: 2px 5px; letter-spacing: .03em; }
+  .mcc-count { padding: 3px 8px; font-size: 11.5px; }
+}
+
+/* ==========================================================================
    v13 — Site-wide justified body copy  (Felix: “홈페이지 전체글을 좌우정렬해”)
    Applied to readable prose only: descriptions, notes, examples, tips,
    Q&A answers, reviews, form helper text, footer copy.
@@ -1342,14 +1392,14 @@ a { color: inherit; }
       <span class="brand-word">Felix English</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#today" aria-label="오늘의 표현"><span class="nav-long">오늘의 표현</span><span class="nav-short" aria-hidden="true">표현</span></a>
-      <a href="#quiz" aria-label="오늘의 시험 퀴즈"><span class="nav-long">오늘의 퀴즈</span><span class="nav-short" aria-hidden="true">퀴즈</span></a>
-      <a href="#listening" aria-label="오늘의 리스닝 받아쓰기"><span class="nav-long">리스닝</span><span class="nav-short" aria-hidden="true">리스닝</span></a>
-      <a href="#trend" aria-label="오늘의 시사·트렌드"><span class="nav-long">시사</span><span class="nav-short" aria-hidden="true">시사</span></a>
+      <a href="#today" data-section="today" data-updated="2026-12-24" aria-label="오늘의 표현"><span class="nav-long">오늘의 표현</span><span class="nav-short" aria-hidden="true">표현</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#quiz" data-section="quiz" data-updated="2026-12-24" aria-label="오늘의 시험 퀴즈"><span class="nav-long">오늘의 퀴즈</span><span class="nav-short" aria-hidden="true">퀴즈</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#listening" data-section="listening" data-updated="2026-12-24" aria-label="오늘의 리스닝 받아쓰기"><span class="nav-long">리스닝</span><span class="nav-short" aria-hidden="true">리스닝</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#trend" data-section="trend" data-updated="2026-12-24" aria-label="오늘의 시사·트렌드"><span class="nav-long">시사</span><span class="nav-short" aria-hidden="true">시사</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       <a class="nav-extra" href="#about">소개</a>
       <a class="nav-extra" href="#philosophy">철학</a>
-      <a href="#materials" aria-label="자료실"><span class="nav-long">자료실</span><span class="nav-short" aria-hidden="true">자료실</span></a>
-      <a href="#community" aria-label="수강생 후기"><span class="nav-long">후기</span><span class="nav-short" aria-hidden="true">후기</span></a>
+      <a href="#materials" data-section="materials" data-updated="2026-12-24" aria-label="자료실"><span class="nav-long">자료실</span><span class="nav-short" aria-hidden="true">자료실</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#community" data-section="community" data-updated="2026-12-24" aria-label="수강생 후기"><span class="nav-long">후기</span><span class="nav-short" aria-hidden="true">후기</span><span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
     </nav>
     <a class="head-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅으로 문의하기"><span class="cta-long">수업 문의</span><span class="cta-short" aria-hidden="true">문의</span></a>
   </div>
@@ -3133,6 +3183,74 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     host.innerHTML = html;
   })();
 
+  /* ---------------- Automatic NEW badges (v16) ----------------
+     Data-driven, zero maintenance:
+       • Top nav tab:  <a data-section="quiz" data-updated="YYYY-MM-DD"> … <span class="nav-new" hidden>NEW</span></a>
+       • Material item: "updated": "YYYY-MM-DD" inside MATERIALS
+     Nav tab shows NEW while (today - updated) <= 2 days and the date hasn't been
+     tapped yet (localStorage felix_seen_<section> = the date last tapped).
+     Category card shows NEW while any item in the category was updated <= 7 days
+     ago and that newest date hasn't been opened (felix_seen_cat_<cat>).
+     Material card shows NEW while its own `updated` is <= 7 days old. */
+  var NEW_DAYS_NAV = 2;
+  var NEW_DAYS_MAT = 7;
+
+  function ymdAge(ymd) {
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '').trim());
+    if (!p) return null;
+    var d = new Date(+p[1], +p[2] - 1, +p[3]);
+    var now = new Date();
+    var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((t0 - d) / 86400000);
+  }
+  function ymdFresh(ymd, maxDays) {
+    var age = ymdAge(ymd);
+    return age !== null && age <= maxDays;
+  }
+  function seenGet(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
+  function seenSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function isNewSince(ymd, maxDays, seenKeyName) {
+    if (!ymdFresh(ymd, maxDays)) return false;
+    var seen = seenGet(seenKeyName);
+    return !seen || seen < ymd;
+  }
+  function navSectionOf(a) {
+    return a.getAttribute('data-section') || String(a.getAttribute('href') || '').replace(/^#/, '');
+  }
+  var navNewLinks = Array.prototype.slice.call(doc.querySelectorAll('.site-nav a[data-updated]'));
+  function applyNavNew() {
+    navNewLinks.forEach(function (a) {
+      var badge = a.querySelector('.nav-new');
+      if (!badge) return;
+      badge.hidden = !isNewSince(a.getAttribute('data-updated'), NEW_DAYS_NAV, 'felix_seen_' + navSectionOf(a));
+    });
+  }
+  function latestUpdated(list) {
+    var best = '';
+    list.forEach(function (m) { if (m.updated && String(m.updated) > best) best = String(m.updated); });
+    return best;
+  }
+  function catUpdated(cat) {
+    return latestUpdated(MATERIALS.filter(function (m) { return m.cat === cat; }));
+  }
+  function applyCatNew() {
+    if (!hubGrid) return;
+    Array.prototype.forEach.call(hubGrid.querySelectorAll('.mcc-new[data-new-cat]'), function (b) {
+      var cat = b.getAttribute('data-new-cat');
+      b.hidden = !isNewSince(catUpdated(cat), NEW_DAYS_MAT, 'felix_seen_cat_' + cat);
+    });
+  }
+  function applyAllNew() { applyNavNew(); applyCatNew(); }
+  navNewLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      var ymd = a.getAttribute('data-updated');
+      if (ymd) seenSet('felix_seen_' + navSectionOf(a), ymd);
+      applyNavNew();
+    });
+  });
+  doc.addEventListener('visibilitychange', applyAllNew);
+  window.addEventListener('hashchange', applyAllNew);
+
   /* ---------------- Materials data ---------------- */
   var MATERIALS = [
   {
@@ -3383,6 +3501,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m7",
+    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
     "no": "M–07",
@@ -3424,6 +3543,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m8",
+    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
     "no": "M–08",
@@ -3465,6 +3585,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m9",
+    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
     "no": "M–09",
@@ -3956,6 +4077,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m23",
+    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
     "no": "M–23",
@@ -3997,6 +4119,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m24",
+    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
     "no": "M–24",
@@ -4038,6 +4161,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m25",
+    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
     "no": "M–25",
@@ -4243,6 +4367,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m32",
+    "updated": "2026-12-24",
     "cat": "books",
     "catLabel": "단행본",
     "no": "M–32",
@@ -4284,6 +4409,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m33",
+    "updated": "2026-12-24",
     "cat": "books",
     "catLabel": "단행본",
     "no": "M–33",
@@ -4415,7 +4541,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       html += '<button class="mat-cat-card" type="button" data-cat="' + c.key + '" style="--cat: var(--c-' + c.key + ')" aria-label="' + esc(c.name) + ' ' + n + '종 보기">' +
         '<span class="mcc-top">' +
           '<span class="mcc-icon" aria-hidden="true">' + c.icon + '</span>' +
-          '<span class="mcc-count">' + n + '종</span>' +
+          '<span class="mcc-badges"><span class="new-pill mcc-new" data-new-cat="' + c.key + '" aria-hidden="true" hidden>NEW</span><span class="mcc-count">' + n + '종</span></span>' +
         '</span>' +
         '<span class="mcc-name">' + esc(c.name) + '</span>' +
         '<span class="mcc-sub">' + esc(c.sub) + '</span>' +
@@ -4423,6 +4549,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       '</button>';
     });
     hubGrid.innerHTML = html;
+    applyCatNew();
     Array.prototype.forEach.call(hubGrid.querySelectorAll('.mat-cat-card'), function (b) {
       b.addEventListener('click', function () { enterCategory(b.getAttribute('data-cat')); });
     });
@@ -4432,10 +4559,11 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var list = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(function (m) { return m.cat === currentFilter; });
     var html = '';
     list.forEach(function (m) {
+      var itemNew = !!(m.updated && ymdFresh(m.updated, NEW_DAYS_MAT));
       html += '<button class="mat-card" type="button" data-id="' + m.id + '" aria-haspopup="dialog">' +
         '<span class="mat-top">' +
           '<span class="mat-cat"><i class="cat-dot cat-' + m.cat + '" aria-hidden="true"></i>' + esc(m.catLabel) + '</span>' +
-          '<span class="mat-no" aria-hidden="true">' + esc(m.no) + '</span>' +
+          '<span class="mat-side" aria-hidden="true">' + (itemNew ? '<span class="new-pill mat-new">NEW</span>' : '') + '<span class="mat-no">' + esc(m.no) + '</span></span>' +
         '</span>' +
         '<span class="mat-title">' + esc(m.title) + '</span>' +
         '<span class="mat-line">' + esc(m.tagline) + '</span>' +
@@ -4461,10 +4589,15 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   function enterCategory(key) {
     if (key !== 'all' && !catInfo(key)) return;
     currentFilter = key;
-    if (key !== 'all') lastCat = key;
+    if (key !== 'all') {
+      lastCat = key;
+      var latestCatDate = catUpdated(key);
+      if (latestCatDate) seenSet('felix_seen_cat_' + key, latestCatDate);
+    }
     hubEl.hidden = true;
     drillEl.hidden = false;
     renderDrill();
+    applyCatNew();
     if (drillEl.scrollIntoView) drillEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (backBtn.focus) backBtn.focus({ preventScroll: true });
   }
@@ -4476,6 +4609,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     grid.innerHTML = '';
     countEl.textContent = '';
     renderTabs();
+    applyCatNew();
     if (hubEl.scrollIntoView) hubEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var target = lastCat ? hubGrid.querySelector('.mat-cat-card[data-cat="' + lastCat + '"]') : null;
     if (!target) target = hubGrid.querySelector('.mat-cat-card');
@@ -5244,6 +5378,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   /* ---------------- Init ---------------- */
   renderHub();
+  applyNavNew();
   renderTabs();
   paintStars(5);
   setType('review');
