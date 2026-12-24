@@ -440,6 +440,39 @@ a { color: inherit; }
 .rec li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--slate); }
 .rec .note { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
 
+/* ---------- 01 About · Instructor's Note (v11) ---------- */
+.about-foreword {
+  position: relative; max-width: 780px; margin: 0 auto clamp(28px, 4vw, 44px);
+  padding: clamp(24px, 3.4vw, 42px) clamp(20px, 3.8vw, 46px) clamp(20px, 2.8vw, 30px) clamp(22px, 3.8vw, 46px);
+  background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--amber);
+  border-radius: 6px 20px 20px 6px;
+  box-shadow: 0 1px 0 rgba(27, 54, 93, .04);
+}
+.fw-kicker {
+  margin: 0; font-family: var(--display); font-style: italic; font-weight: 500;
+  font-size: 13.5px; letter-spacing: .07em; color: var(--amber);
+}
+.fw-title {
+  margin: 10px 0 0; font-family: var(--serif); font-weight: 700;
+  font-size: clamp(22px, 3.1vw, 32px); line-height: 1.34; letter-spacing: -.01em;
+  color: var(--ink); text-wrap: balance;
+}
+.fw-body { margin-top: clamp(16px, 2.2vw, 24px); max-width: 70ch; }
+.fw-body p { margin: 0 0 1.15em; font-size: 15.5px; line-height: 1.85; color: var(--text); }
+.fw-body p:last-child { margin-bottom: 0; }
+.fw-body .fw-lead { font-family: var(--serif); font-weight: 600; color: var(--ink); }
+.fw-sign {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 18px;
+  margin-top: clamp(18px, 2.4vw, 26px); padding-top: 16px; border-top: 1px solid var(--rule);
+}
+.fw-sign-line { font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--ink); white-space: nowrap; }
+.fw-sign-svg { width: 132px; height: auto; color: var(--ink); flex: none; }
+@media (max-width: 560px) {
+  .about-foreword { border-radius: 4px 16px 16px 4px; }
+  .fw-body p { font-size: 15px; line-height: 1.82; }
+  .fw-sign-svg { width: 112px; }
+}
+
 /* ---------- 02 Four pillars ---------- */
 .pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 @media (min-width: 800px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1324,6 +1357,39 @@ a { color: inherit; }
         <h2 class="chapter-title" id="about-title">강사 소개 <span class="en">About Felix</span></h2>
         <p class="chapter-desc">문법 문제집을 달달 외워서가 아니라, 독자적인 방식으로 영어를 '언어'로 익힌 사람. 그 경험을 그대로 수업에 담았습니다.</p>
       </header>
+
+      <!-- v11 — Instructor's Note foreword -->
+      <article class="about-foreword" aria-labelledby="fw-title">
+        <p class="fw-kicker">Instructor’s Note</p>
+        <h3 class="fw-title" id="fw-title">10년 넘게 영어를 배웠는데, 왜 말 한마디가 안 나올까?</h3>
+        <div class="fw-body">
+          <p>초·중·고, 거기에 대학까지. 우리는 10년이 넘는 시간을 영어에 쏟았습니다. 단어도 외웠고, 문법 공식도 정리했고, 시험 문제도 수없이 풀었습니다. 그런데 막상 누군가 영어로 말을 걸면, 이상하게 머리가 하얘지고 한마디가 쉽게 나오지 않습니다.</p>
+          <p>그건 노력이 부족해서도, 재능이 없어서도 아닙니다.<br>
+          우리가 배운 방식이 애초에 ‘말하기’를 위한 방식이 아니었기 때문입니다.</p>
+          <p>생각해 보면 이유는 꽤 단순합니다.<br>
+          첫째, 영어를 ‘언어’가 아니라 시험 문제를 맞히기 위한 공식으로 외웠습니다.<br>
+          둘째, 단어를 한국어 뜻 하나와 1:1로만 묶어 두다 보니, 말할 때마다 머릿속에서 번역기가 버벅댑니다.<br>
+          셋째, 안 들리는 소리를 그냥 대충 넘기면서, 듣는 연습이 아니라 ‘틀어 놓기’만 했습니다.</p>
+          <p>저 역시 스무 살까지 영어의 ‘영’ 자도 몰랐습니다. 남들보다 늦게 시작했기에 오히려 시험지 속 영어 대신 진짜 쓰는 영어로 파고들 수밖에 없었습니다. 그렇게 호주와 카타르에서 10여 년간 공부하고 일하며 영어를 몸으로 습득했습니다.</p>
+          <p>그 시간을 거치며 Felix English에서는 네 가지 기준을 지킵니다.<br>
+          시제는 외우는 공식이 아니라 문화와 뉘앙스로 봅니다.<br>
+          길어지는 문장은 ‘명사구 3틀’로 구조를 한 번에 잡습니다.<br>
+          영영사전을 통해 한국어 번역 회로를 끊어 냅니다.<br>
+          받아쓰기(딕테이션)로 내가 진짜 못 듣는 소리부터 찾아냅니다.</p>
+          <p class="fw-lead">영어는 타고나는 감각이 아니라, 제대로 된 순서로 반복하면 누구나 뚫리는 언어입니다. 거창한 각오부터 세우지 않으셔도 됩니다. 오늘의 표현 하나, 퀴즈 한 문제, 짧은 리스닝 30초부터 가볍게 시작해 보세요.</p>
+        </div>
+        <footer class="fw-sign">
+          <span class="fw-sign-line">— Felix Ahn (안주현)</span>
+          <svg class="fw-sign-svg" viewBox="0 0 320 90" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 38 72 C 42 42, 48 22, 58 14 C 66 8, 92 10, 108 16 C 95 18, 62 20, 48 24 M 34 45 C 52 42, 72 39, 88 38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 74 52 C 80 44, 86 44, 84 52 C 82 58, 72 60, 72 52 C 72 44, 84 42, 92 48 C 98 38, 104 20, 106 18 C 103 34, 98 52, 104 54 C 109 55, 114 48, 118 44 C 117 49, 117 55, 122 54 C 127 53, 132 45, 136 42 C 141 48, 146 53, 152 45 M 136 42 C 133 50, 130 56, 126 57" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="119" cy="34" r="2.2" fill="currentColor"/>
+            <path d="M 164 62 C 174 36, 186 16, 194 14 C 198 14, 198 38, 198 58 M 168 46 C 182 42, 198 40, 212 39" fill="none" stroke="currentColor" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 212 20 C 210 36, 208 50, 208 56 C 212 46, 220 42, 224 47 C 226 51, 226 56, 231 54 C 236 52, 240 44, 243 44 C 244 48, 244 54, 246 54 C 250 48, 256 43, 261 46 C 264 50, 266 56, 286 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 28 76 C 110 70, 210 68, 294 74" fill="none" stroke="#C85A3B" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+        </footer>
+      </article>
 
       <div class="about-grid">
         <aside class="id-card" aria-label="강사 프로필">
