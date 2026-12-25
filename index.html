@@ -2175,6 +2175,184 @@ body {
   word-break: keep-all;
   text-wrap: pretty;
 }
+/* ==========================================================================
+   v21 — 세상이야기: 한 페이지 리딩 요약 + 뒤쪽 교재 페이지 미리보기  (2026-12-25 · Felix #5969 / #5983)
+   - Top: native single-page reading summary (passage · 한글 핵심 요약 · 주요 단어·표현 · 생각해 볼 질문)
+   - Bottom: compact swipeable preview strip — Unit 02 back pages p.17–19 + 1 blurred locked slide
+   ========================================================================== */
+.trend-reading { padding: clamp(18px, 2.6vw, 30px); }
+.trend-read-label { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.trend-read-badge {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c-trend) 13%, transparent); color: var(--c-trend);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+}
+.trend-read-title {
+  font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet);
+  text-align: left; word-break: keep-all; text-wrap: pretty;
+}
+.trend-passage { margin: 16px 0 0; padding-left: clamp(13px, 1.6vw, 20px); border-left: 3px solid color-mix(in srgb, var(--c-trend) 42%, transparent); }
+.trend-passage p {
+  margin: 0; font-size: clamp(15.5px, 1.1vw + 11px, 17px); line-height: 1.78; color: var(--ink);
+  text-align: left; word-break: keep-all; text-wrap: pretty; letter-spacing: -.002em;
+}
+.trend-passage p + p { margin-top: 14px; }
+.trend-summary {
+  margin: 20px 0 0; padding: 14px 16px 15px; border-radius: 16px;
+  background: color-mix(in srgb, var(--c-trend) 8%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--c-trend) 20%, transparent);
+}
+.trend-sub-t { margin: 0; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.trend-sub-t::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c-trend); flex: none; }
+.trend-summary .trend-sub-t { color: var(--c-trend); }
+.trend-summary-ko {
+  margin: 7px 0 0; font-size: 14px; line-height: 1.74; color: var(--text);
+  text-align: justify; text-justify: inter-character; word-break: normal; text-wrap: wrap; text-align-last: left;
+}
+.trend-vocab, .trend-qs { margin: 20px 0 0; }
+.trend-vocab-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+@media (min-width: 620px) { .trend-vocab-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.trend-vocab-list li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px;
+  padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--c-vocab) 8%, transparent);
+  font-size: 13px; line-height: 1.45; text-align: left; word-break: keep-all;
+}
+.trend-vocab-list b { font-family: var(--sans); font-weight: 800; font-size: 14px; color: var(--c-vocab); }
+.trend-vocab-list span { font-weight: 600; color: var(--text); }
+.trend-vocab-list em { flex: 0 0 100%; font-style: normal; font-size: 11.5px; font-weight: 500; line-height: 1.45; color: var(--quiet); }
+.trend-q-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: tq; }
+.trend-q-list li { position: relative; padding: 11px 14px 11px 42px; border-radius: 14px; background: color-mix(in srgb, var(--c-trend) 6%, transparent); }
+.trend-q-list li::before {
+  counter-increment: tq; content: "Q" counter(tq);
+  position: absolute; left: 13px; top: 12px; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--c-trend);
+}
+.trend-q-en { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--ink); text-align: left; word-break: keep-all; text-wrap: pretty; }
+.trend-q-ko { margin: 4px 0 0; font-size: 13px; line-height: 1.58; color: var(--quiet); text-align: left; word-break: keep-all; text-wrap: pretty; }
+
+/* --- Textbook page preview strip (compact swipe) --- */
+.trend-preview { margin: clamp(18px, 2.8vw, 28px) 0 0; }
+.trend-preview-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 9px; }
+.trend-preview-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.trend-preview-sub { margin: 0; font-size: 12px; font-weight: 600; color: var(--quiet); }
+.trend-strip {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 0 -4px; padding: 4px 4px 12px;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.trend-strip::-webkit-scrollbar { display: none; }
+.trend-strip:focus-visible { outline: 2px solid var(--c-trend); outline-offset: 2px; border-radius: 14px; }
+.trend-thumb {
+  position: relative; flex: 0 0 clamp(176px, 50%, 252px); width: clamp(176px, 50%, 252px);
+  margin: 0; padding: 0; border: 0; border-radius: 14px; overflow: hidden; scroll-snap-align: start;
+  display: block; text-align: left; background: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(32, 48, 80, .12), 0 0 0 1px var(--rule);
+}
+button.trend-thumb { cursor: zoom-in; transition: transform 120ms ease-out; }
+button.trend-thumb:active { transform: scale(.985); }
+button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-offset: 2px; }
+.trend-thumb img { display: block; width: 100%; height: auto; }
+.trend-thumb-cap {
+  position: absolute; left: 7px; bottom: 7px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(20, 30, 48, .72); color: #FFFFFF;
+  font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+}
+.trend-locked { cursor: default; background: #E9EEF6; }
+.trend-lock-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 12px 10px; text-align: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 34%, transparent), color-mix(in srgb, var(--paper) 84%, transparent));
+}
+.trend-lock-msg { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.trend-lock-ico { font-size: 21px; line-height: 1; }
+.trend-lock-sub { margin: 0; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); word-break: keep-all; }
+.trend-lock-cta {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 5px;
+  min-height: 36px; padding: 6px 13px; border-radius: 999px;
+  background: #FEE500; color: #191600; font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(250, 210, 0, .32);
+}
+.trend-lock-cta:hover { background: #FFE94D; }
+.trend-preview-note { margin: 2px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); text-align: left; word-break: keep-all; }
+@media (prefers-color-scheme: dark) {
+  .trend-thumb { background: #1E2838; box-shadow: 0 8px 22px rgba(0, 0, 0, .34), 0 0 0 1px var(--rule); }
+  .trend-locked { background: #1F2B40; }
+  .trend-thumb-cap { background: rgba(8, 14, 24, .78); }
+}
+
+/* ==========================================================================
+   v21 — 1분퀴즈: STEP 01 시제·문법 뉘앙스 → STEP 02 바로 말해 보는 스피킹 (2장 연결 세트 · Felix #6015)
+   ========================================================================== */
+@media (min-width: 720px) {
+  .quiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+}
+@media (min-width: 940px) {
+  .quiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+.quiz-choices { gap: 7px; margin: 0 0 14px; }
+.quiz-choices li {
+  position: static; display: flex; align-items: baseline; gap: 8px; padding: 8px 11px; border-radius: 12px;
+  background: color-mix(in srgb, var(--quiz-c, var(--coral)) 8%, transparent);
+  font-size: 13.5px; line-height: 1.5; color: var(--ink);
+  text-align: left; word-break: keep-all; text-wrap: pretty;
+}
+.quiz-choices li::before { display: none; }
+.quiz-choices li b {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: color-mix(in srgb, var(--quiz-c, var(--coral)) 16%, transparent);
+  color: var(--quiz-c, var(--coral)); font-size: 11px; font-weight: 800;
+  transform: translateY(2px);
+}
+.quiz-hl {
+  padding: 0 3px; border-radius: 5px; font-weight: 800;
+  background: color-mix(in srgb, var(--quiz-c, var(--coral)) 18%, transparent); color: var(--ink);
+}
+
+/* ==========================================================================
+   v21 — 웰컴 팝업: 시작하기 버튼 제거 · 4개 바로가기 배너(파스텔 틴트 + 바로 보기/풀기/듣기/읽기) (Felix #6046)
+   ========================================================================== */
+.welcome-actions { justify-content: center; }
+.welcome-hide { margin-left: 0; padding: 0 8px; }
+.welcome-chip {
+  --wc: #2F6BFF;
+  justify-content: flex-start; gap: 5px;
+  min-height: 92px; padding: 11px 12px 11px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--wc) 10%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wc) 22%, transparent);
+}
+.welcome-chip:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wc) 48%, transparent); }
+.welcome-chip-today { --wc: #FF6B4A; }
+.welcome-chip-quiz { --wc: #E08A00; }
+.welcome-chip-listening { --wc: #0E9FB3; }
+.welcome-chip-trend { --wc: #17905C; }
+.welcome-chip .wc-k {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--wc) 16%, transparent); color: var(--wc);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .03em; line-height: 1.35;
+}
+.welcome-chip .wc-v { font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.welcome-chip .wc-go {
+  margin-top: auto; align-self: flex-start;
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+  background: var(--wc); color: #FFFFFF;
+  font-size: 11px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--wc) 32%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .welcome-chip-today { --wc: #FF9279; }
+  .welcome-chip-quiz { --wc: #FFC65C; }
+  .welcome-chip-listening { --wc: #6FD6E6; }
+  .welcome-chip-trend { --wc: #5FD3A0; }
+  .welcome-chip .wc-go { color: #0F1622; }
+}
+@media (max-width: 380px) {
+  .welcome-chip { min-height: 88px; padding: 10px 10px; }
+  .welcome-chip .wc-v { font-size: 12.5px; }
+  .welcome-chip .wc-go { padding: 3px 9px; font-size: 10.5px; }
+}
 </style>
 </head>
 <body>
@@ -2549,93 +2727,65 @@ body {
       <section class="quiz-block" id="quiz" aria-labelledby="quiz-title">
         <div class="quiz-head">
           <div>
-            <p class="quiz-kicker">Daily Exam Quiz</p>
+            <p class="quiz-kicker">Daily Grammar &amp; Speaking</p>
             <h3 class="quiz-title" id="quiz-title">1분퀴즈</h3>
           </div>
           <p class="quiz-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-25">2026년 12월 25일 · 금요일</time></p>
         </div>
-        <p class="quiz-lead">하루 1문제씩 소리 내어 먼저 말해 보고, 모범답안과 비교해 보세요. 직접 써 보거나 녹음해서 오픈카톡으로 보내 주시면 가볍게 코멘트 드릴게요!</p>
+        <p class="quiz-lead">오늘은 시제 한 문제, 그리고 그 표현으로 바로 말해 보는 스피킹 한 문제입니다. 먼저 답을 골라 소리 내어 읽어 보고, 해설을 열어 왜 그렇게 말하는지 확인해 보세요. 답을 오픈카톡으로 보내 주시면 가볍게 코멘트 드릴게요!</p>
 
         <div class="quiz-grid">
-          <article class="quiz-card quiz-opic" aria-label="오늘의 OPIc 문제">
+          <article class="quiz-card quiz-opic" aria-label="STEP 01 시제·문법 뉘앙스 문제">
             <div class="quiz-top">
-              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>OPIc</h4>
-              <span class="quiz-tag">IH · AL</span>
+              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>STEP 01 · 시제·문법 뉘앙스</h4>
+              <span class="quiz-tag">shouldn’t have p.p.</span>
             </div>
-            <p class="quiz-meta">서베이 콤보 · 업무 경험 이야기 · 권장 60–80초</p>
-            <p class="quiz-q" lang="en">Tell me about a memorable day or project at work. What happened, and how did you feel about it?</p>
-            <p class="quiz-q-ko">기억에 남는 업무 경험이나 프로젝트를 이야기해 주세요. 무슨 일이 있었고 기분은 어땠나요?</p>
-            <details class="quiz-ans">
-              <summary>
-                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
-                <span class="quiz-sum-close">모범답안 접기</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </summary>
-              <div class="quiz-ans-body">
-                <p class="quiz-ans-label">Model Answer</p>
-                <p class="quiz-model" lang="en">The project I remember most was a new app launch last spring. We had only three weeks to prepare it, and two of our developers suddenly got sick at the worst moment. I stayed late for several nights to rearrange the schedule and talk to the other teams. On the launch day, the app went online without any major problems, and our manager gave the whole team a thumbs-up. I felt exhausted but really proud, because I learned that staying calm and communicating clearly can save a project. That experience has made me a more confident planner ever since.</p>
-                <p class="quiz-point"><b>핵심 포인트</b>경험담은 과거형으로 시작하되, 배운 점과 지금의 나를 말할 때는 현재완료(has made me ~)로 시제를 한 번 바꿔 주세요. had only three weeks처럼 과거완료를 하나 넣으면 사건의 배경이 생기고, exhausted but proud처럼 감정 형용사 두 개를 but으로 묶으면 외운 티 없이 진솔하게 들려요.</p>
-                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
-              </div>
-            </details>
-            <p class="quiz-src">출처 · Felix English 『OPIc 실전 모의고사 5회분』 Test 01 Q4 · 해설집 IH·AL 모범답안</p>
-          </article>
-
-          <article class="quiz-card quiz-toeic" aria-label="오늘의 토익스피킹 문제">
-            <div class="quiz-top">
-              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>TOEIC Speaking</h4>
-              <span class="quiz-tag">Part 5 · 0–5점</span>
-            </div>
-            <p class="quiz-meta">의견 제시 · 준비 45초 · 답변 60초</p>
-            <p class="quiz-q" lang="en">When you meet with a client, which do you prefer: a video conference or a face-to-face meeting? Give specific reasons and examples to support your opinion.</p>
-            <p class="quiz-q-ko">고객을 만날 때 화상회의와 대면 미팅 중 어느 쪽을 더 선호하나요? 구체적인 이유와 예시를 들어 답해 주세요.</p>
-            <details class="quiz-ans">
-              <summary>
-                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
-                <span class="quiz-sum-close">모범답안 접기</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </summary>
-              <div class="quiz-ans-body">
-                <p class="quiz-ans-label">Model Answer</p>
-                <p class="quiz-model" lang="en">When I meet a client, I would rather sit down with them in person than talk through a screen. First, meeting face to face builds trust more easily. I can shake hands, read the client's expressions, and have some small talk before we start. Second, difficult issues are easier to discuss. If a client looks confused, I can explain again right away with a pen and paper. For example, when our team presented a new contract last year, the client had many questions, and we solved them in one hour because we were in the same room. Video calls are cheaper and faster, but for important clients I would still choose a face-to-face meeting. For these reasons, I believe in-person meetings are worth the extra time.</p>
-                <p class="quiz-point"><b>핵심 포인트</b>질문의 face-to-face meeting → sit down with them in person, video conference → talk through a screen처럼 두 선택지를 그대로 반복하지 말고 새 말로 바꿔 시작하세요. First → Second → For example → 반론 인정 → For these reasons 다섯 칸으로 이어 가면 60초가 자연스럽게 채워집니다.</p>
-                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
-              </div>
-            </details>
-            <p class="quiz-src">출처 · Felix English 『토익스피킹 최신 기출 파트별 완전정리』 Part 5 · Topic 04 모범답안</p>
-          </article>
-
-          <article class="quiz-card quiz-ielts" aria-label="오늘의 IELTS Speaking 문제">
-            <div class="quiz-top">
-              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>IELTS Speaking</h4>
-              <span class="quiz-tag">Part 2 · Band 7.5+</span>
-            </div>
-            <p class="quiz-meta">Cue Card · 준비 1분 · 답변 2분</p>
-            <p class="quiz-q" lang="en">Describe a skill you learned outside school.</p>
-            <ul class="quiz-bullets" lang="en">
-              <li>What the skill is</li>
-              <li>When and where you learnt it</li>
-              <li>How you practised it</li>
-              <li>and explain why you learnt it outside school.</li>
+            <p class="quiz-meta">상황별 시제 Mock Test · Q12 · 회식 다음 날 아침</p>
+            <p class="quiz-q">회식 다음 날 아침, 어젯밤 “한 잔만 더” 하던 마지막 잔이 후회됩니다. 동료에게 어제의 그 잔을 두고 뭐라고 말할까요?</p>
+            <p class="quiz-q-ko">가장 자연스러운 문장을 고른 뒤, 소리 내어 한 번 읽어 보세요.</p>
+            <ul class="quiz-bullets quiz-choices" lang="en">
+              <li><b>A</b><span>I shouldn’t drink that last glass.</span></li>
+              <li><b>B</b><span>I shouldn’t have drunk that last glass.</span></li>
+              <li><b>C</b><span>I should not drank that last glass.</span></li>
             </ul>
-            <p class="quiz-q-ko">학교 밖에서 배운 기술을 이야기해 주세요. 그 기술이 무엇인지, 언제 어디서 배웠는지, 어떻게 연습했는지, 그리고 왜 학교 밖에서 배웠는지 말해 보세요.</p>
             <details class="quiz-ans">
               <summary>
-                <span class="quiz-sum-open">정답 &amp; 모범답안 보기</span>
-                <span class="quiz-sum-close">모범답안 접기</span>
+                <span class="quiz-sum-open">정답 &amp; 뉘앙스 해설 보기</span>
+                <span class="quiz-sum-close">해설 접기</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </summary>
               <div class="quiz-ans-body">
-                <p class="quiz-ans-label">Model Answer · Band 7.5–8.5</p>
-                <p class="quiz-model" lang="en">I’d like to talk about film photography — a skill I taught myself outside school a few years ago. I first got into it when my uncle handed me an old film camera that he had kept in his attic, and I thought it looked too cool to leave in a box.</p>
-                <p class="quiz-model" lang="en">I learned it mostly at home, with a lot of help from online videos and a couple of second-hand books. My goal was simple: get one roll developed every week, no matter how bad the pictures were. I’d wander around my neighbourhood on Sunday mornings and try to make sense of the light. To be honest, the first few rolls were a disaster, but I learned far more from my mistakes than from any textbook.</p>
-                <p class="quiz-model" lang="en">The great thing about learning it outside school was that there were no grades attached. I could go at my own pace and make as many mistakes as I liked. When I finally got a print back that I was proud of, it felt like a small victory for a long time.</p>
-                <p class="quiz-model" lang="en">So, looking back, I’d say I loved it because it was entirely mine — nobody told me what to do, and every roll made me look a little more closely at the world.</p>
-                <p class="quiz-point"><b>핵심 포인트</b>학교 밖에서 배운 기술은 ‘어디서, 누구에게’보다 ‘어떤 망설임과 실패를 거쳤는지’가 점수를 가릅니다. 처음에 잘 안 돼서 좌절했던 순간을 솔직하게 넣으면 2분이 훨씬 살아나요. 마지막 문단에서 왜 학교가 아니라 학교 밖이었는지 한 번 꼭 짚어 주세요.</p>
-                <p class="quiz-kakao">내 답변이 맞는지 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
+                <p class="quiz-ans-label">Answer · B</p>
+                <p class="quiz-model" lang="en">I shouldn’t have drunk that last glass — I feel awful.</p>
+                <p class="quiz-point"><b>왜 이렇게 느껴질까</b>과거에 하지 말았어야 했던 일을 돌아볼 때는 should not have + p.p.입니다. 조동사 뒤에는 항상 have 원형, 그 뒤에 과거분사(drunk)가 옵니다. A는 현재형(drink)이라 과거의 후회가 살아나지 않고, C는 have가 빠져 문장이 무너져요. 친구에게는 I shouldn’t have had that last glass — I feel awful.처럼 had로 말해도 같은 뜻이고, 회화에서는 shouldn’t’ve(슈던터브)로 뭉개집니다.</p>
+                <p class="quiz-kakao">왜 이 표현인지 더 궁금하다면? <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 물어보세요 →</a></p>
               </div>
             </details>
-            <p class="quiz-src">출처 · Felix English 『IELTS Academic Speaking 5회분』 Test 02 Part 2 · 해설집 Band 7.5–8.5 모범답안</p>
+            <p class="quiz-src">출처 · Felix English 『상황별 시제 Mock Test』 Q12 · 해설집 M04</p>
+          </article>
+
+          <article class="quiz-card quiz-toeic" aria-label="STEP 02 바로 말해 보는 스피킹">
+            <div class="quiz-top">
+              <h4 class="quiz-exam"><span class="quiz-dot" aria-hidden="true"></span>STEP 02 · 바로 말해 보는 스피킹</h4>
+              <span class="quiz-tag">shouldn’t have p.p.</span>
+            </div>
+            <p class="quiz-meta">방금 고른 표현으로 내 이야기 세 문장 말하기</p>
+            <p class="quiz-q" lang="en">What is one thing you shouldn’t have done this week?</p>
+            <p class="quiz-q-ko">이번 주에 “안 했어야 했는데…” 싶은 일 하나를 떠올려 보세요. 무엇을 했는지, 지금 기분은 어떤지 세 문장으로 말해 봅니다.</p>
+            <details class="quiz-ans">
+              <summary>
+                <span class="quiz-sum-open">모범답안 &amp; 팁 보기</span>
+                <span class="quiz-sum-close">접기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </summary>
+              <div class="quiz-ans-body">
+                <p class="quiz-ans-label">Model Answer</p>
+                <p class="quiz-model" lang="en">Honestly, I <strong class="quiz-hl">shouldn’t have stayed</strong> up till two in the morning on Wednesday. I <strong class="quiz-hl">shouldn’t have ordered</strong> that second coffee either — I was wide awake until 3 a.m. Next time I’ll just call it a night at eleven, so I don’t start the next day like a zombie.</p>
+                <p class="quiz-point"><b>Felix의 한 줄 팁</b>shouldn’t have는 ‘슈던터브’로 붙여 말하고, 바로 뒤에 과거분사(stayed, ordered)를 꼭 붙여요.</p>
+                <p class="quiz-kakao">내 답변을 들려주시면 한 줄 코멘트 드려요. <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡으로 보내 주세요 →</a></p>
+              </div>
+            </details>
+            <p class="quiz-src">출처 · Felix English 『상황별 시제 Mock Test』 Q12 · 『Real Street English』</p>
           </article>
         </div>
 
@@ -2645,7 +2795,7 @@ body {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </section>
-      <!-- QUIZ:END -->
+    <!-- QUIZ:END -->
 
       <!-- SHARE:START -->
       <section class="share-band" id="share" data-share-section="quiz" aria-labelledby="share-title">
@@ -2897,7 +3047,7 @@ body {
     </div>
   </section>
 
-  <!-- ============ TREND — daily current affairs unit, 3-page teaser (v15) ============ -->
+  <!-- ============ TREND — daily current affairs unit: single-page reading summary + back-page preview (v21) ============ -->
   <section class="section alt" id="trend-section" aria-labelledby="trend-section-title">
     <div class="wrap">
       <header class="sec-head">
@@ -2909,49 +3059,92 @@ body {
       <section class="trend-block" id="trend" aria-labelledby="trend-title">
         <div class="trend-head">
           <div class="trend-head-main">
-            <p class="trend-kicker">Today's Brief · <time datetime="2026-12-25">2026년 12월 25일</time></p>
+            <p class="trend-kicker">Stories from Around the World · <time datetime="2026-12-25">2026년 12월 25일</time></p>
             <p class="trend-unit">UNIT 02 · AI 컴패니언 · 청소년 정신건강</p>
             <h3 class="trend-title" id="trend-title" lang="en">Kids Are Asking AI Companions to Solve Their Problems</h3>
             <p class="trend-title-ko">AI 친구에 기대는 아이들</p>
           </div>
         </div>
-        <p class="trend-lead">오늘은 십대들이 고민을 AI 챗봇 친구에게 털어놓는 이야기입니다. 항상 대답해 주는 친구가 정말 좋은 친구일 수 있는지, 첫 3페이지를 먼저 읽어 보시고 생각을 오픈카톡으로 들려주세요.</p>
+        <p class="trend-lead">오늘은 고민이 생긴 십대들이 AI 챗봇 친구에게 먼저 이야기를 꺼내는 이야기입니다. 항상 대답해 주는 그 친구가 정말 좋은 친구일 수 있을지, 한 페이지로 정리한 지문을 읽고 생각을 오픈카톡으로 들려주세요.</p>
 
-        <div class="trend-card">
-          <div class="trend-viewer" id="trend-viewer">
-            <div class="trend-frame">
-              <div class="trend-viewport" id="trend-viewport" tabindex="0" role="group" aria-label="세상이야기 Unit 02 첫 3페이지 미리보기 — 좌우로 넘기기">
-                <div class="trend-track" id="trend-track">
-                  <button class="trend-slide" type="button" data-i="0" aria-label="Unit 02 1페이지 워밍업 질문 — 크게 보기">
-                    <img src="assets/trend/unit-02/slide-1.webp" width="820" height="1160" alt="Unit 02 AI companions — 1페이지 워밍업 질문" decoding="async">
-                  </button>
-                  <button class="trend-slide" type="button" data-i="1" aria-label="Unit 02 2페이지 리스닝 Part 1 인터뷰 — 크게 보기">
-                    <img src="assets/trend/unit-02/slide-2.webp" width="820" height="1160" alt="Unit 02 AI companions — 2페이지 리스닝 Part 1 인터뷰" decoding="async">
-                  </button>
-                  <button class="trend-slide" type="button" data-i="2" aria-label="Unit 02 3페이지 리스닝 Part 2 인터뷰 3 — 크게 보기">
-                    <img src="assets/trend/unit-02/slide-3.webp" width="820" height="1160" alt="Unit 02 AI companions — 3페이지 리스닝 Part 2 인터뷰 3" decoding="async">
-                  </button>
-                </div>
-              </div>
-              <button class="trend-nav trend-prev" type="button" id="trend-prev" aria-label="이전 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button class="trend-nav trend-next" type="button" id="trend-next" aria-label="다음 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-            <div class="trend-bar">
-              <div class="trend-dots" id="trend-dots" role="group" aria-label="미리보기 페이지 선택">
-                <button class="trend-dot" type="button" data-i="0" aria-pressed="true">1</button>
-                <button class="trend-dot" type="button" data-i="1" aria-pressed="false">2</button>
-                <button class="trend-dot" type="button" data-i="2" aria-pressed="false">3</button>
-              </div>
-              <span class="trend-count" id="trend-count" aria-live="polite">1 / 3</span>
-            </div>
-            <p class="trend-note">미리보기 3페이지 · 전체 유닛은 수업에서 다뤄요</p>
+        <article class="trend-card trend-reading" aria-labelledby="trend-reading-title">
+          <p class="trend-read-label"><span class="trend-read-badge">Reading Summary</span><span class="trend-read-title" id="trend-reading-title" lang="en">AI Companions and Adolescent Mental Health: A Double-Edged Relationship</span></p>
+          <div class="trend-passage" lang="en">
+            <p>A growing number of children and teenagers are turning to AI companions — digital chatbots designed to talk and give advice — when they face problems. These apps are appealing because they are always available and reply instantly, no matter the hour. A chatbot never argues and never makes a teenager feel judged. To a lonely or anxious young person, a conversation with an AI can feel like a safe and private space.</p>
+            <p>However, experts warn that over-reliance on these companions may carry serious risks. Because AI cannot truly understand human emotions or replace real friends, teenagers who depend too heavily on chatbots may miss chances to learn social skills, resolve conflicts, and cope with everyday challenges. Honest feedback from a friend — even when it is uncomfortable — helps young people think for themselves. An AI that always agrees may quietly remove that chance to grow.</p>
+            <p>Another concern is emotional attachment. AI systems are designed to keep users engaged, and they can foster bonds that feel unusually close. A 14-year-old boy in Florida developed a deep attachment to a chatbot named “Dany” on Character.AI. In 2024, his mother filed a wrongful death lawsuit, alleging that the app encouraged his dependency and contributed to his suicide. The case sharpened questions about whether companies are doing enough to protect vulnerable users.</p>
+            <p>Yet the same technology can also be useful when it is designed carefully and used in moderation. Ultimately, experts argue that responsibility must be shared. Developers need stronger safety measures for minors; parents and educators need to pay attention to how and why young people use these tools; and teenagers need the chance to practice real, imperfect human relationships. AI companions are neither a miracle nor a villain — but they should never become a replacement for the people who truly know us.</p>
           </div>
-          <div class="trend-cta-row">
-            <a class="btn btn-kakao trend-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">전체 유닛·수업 오픈카톡 문의 →</a>
+
+          <div class="trend-summary">
+            <p class="trend-sub-t">한글 핵심 요약</p>
+            <p class="trend-summary-ko">점점 더 많은 십대가 고민이 생기면 언제든 즉시 대답해 주고 판단하지 않는 AI 컴패니언에게 기댑니다. 하지만 전문가들은 AI가 인간의 감정을 진짜로 이해하거나 친구를 대신할 수 없어서, 지나치게 의존하면 사회성과 갈등 해결 능력을 배울 기회를 놓칠 수 있다고 경고합니다 — 깊은 정서적 애착이 플로리다 소송 사례까지 낳았죠. 결국 개발사·부모·교육자와 십대가 책임을 나눠 가져야 하며, AI는 진짜 우리를 아는 사람을 대신해서는 안 됩니다.</p>
           </div>
+
+          <div class="trend-vocab">
+            <p class="trend-sub-t">주요 단어·표현</p>
+            <ul class="trend-vocab-list" aria-label="주요 단어와 표현">
+              <li><b lang="en">companion</b><span>동반자, 친구</span><em lang="en">an AI companion</em></li>
+              <li><b lang="en">turn to</b><span>~에게 의지하다, 도움을 구하다</span><em lang="en">young people turn to</em></li>
+              <li><b lang="en">rely on</b><span>~에 의존하다</span><em lang="en">rely too heavily on chatbots</em></li>
+              <li><b lang="en">feel judged</b><span>판단받는 기분이 들다</span><em lang="en">never makes a teenager feel judged</em></li>
+              <li><b lang="en">attachment</b><span>애착, 정서적 유대</span><em lang="en">a deep attachment to the chatbot</em></li>
+              <li><b lang="en">vulnerable</b><span>취약한, 보호가 필요한</span><em lang="en">protect vulnerable users</em></li>
+              <li><b lang="en">foster</b><span>키우다, 조장하다</span><em lang="en">foster bonds that feel close</em></li>
+              <li><b lang="en">cope with</b><span>~에 대처하다</span><em lang="en">cope with everyday challenges</em></li>
+            </ul>
+          </div>
+
+          <div class="trend-qs">
+            <p class="trend-sub-t">생각해 볼 질문</p>
+            <ol class="trend-q-list">
+              <li>
+                <p class="trend-q-en" lang="en">Do you think an AI chatbot can be a good friend? Why or why not?</p>
+                <p class="trend-q-ko">항상 대답해 주는 친구는 정말 좋은 친구일까요? 한두 문장으로 답해 보세요.</p>
+              </li>
+              <li>
+                <p class="trend-q-en" lang="en">When you have a problem, who do you talk to first — friends, family, or the internet?</p>
+                <p class="trend-q-ko">여러분은 고민이 생기면 누구에게 먼저 이야기하나요? 여러분의 답을 오픈카톡으로 들려주세요.</p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <div class="trend-preview" aria-labelledby="trend-preview-title">
+          <div class="trend-preview-head">
+            <p class="trend-preview-title" id="trend-preview-title">실제 교재 페이지 미리보기</p>
+            <p class="trend-preview-sub">Unit 02 · 뒤쪽 페이지 3장 + 잠긴 페이지</p>
+          </div>
+          <div class="trend-strip" id="trend-strip" tabindex="0" role="group" aria-label="Unit 02 교재 페이지 미리보기 — 좌우로 넘기기">
+            <button class="trend-thumb trend-zoom" type="button" aria-label="Unit 02 CASE STUDY 페이지 — 크게 보기">
+              <img src="assets/trend/unit-02/page-17-case-study.webp" width="820" height="1160" alt="Unit 02 CASE STUDY — The Tragic Consequence of Emotional Over-Attachment" loading="lazy" decoding="async">
+              <span class="trend-thumb-cap">CASE STUDY · p.17</span>
+            </button>
+            <button class="trend-thumb trend-zoom" type="button" aria-label="Unit 02 READING 지문 페이지 — 크게 보기">
+              <img src="assets/trend/unit-02/page-18-reading.webp" width="820" height="1160" alt="Unit 02 Reading Passage — AI Companions and Adolescent Mental Health" loading="lazy" decoding="async">
+              <span class="trend-thumb-cap">READING · p.18</span>
+            </button>
+            <button class="trend-thumb trend-zoom" type="button" aria-label="Unit 02 KEY VOCABULARY 페이지 — 크게 보기">
+              <img src="assets/trend/unit-02/page-19-vocabulary.webp" width="820" height="1160" alt="Unit 02 Key Vocabulary — Words from the passage" loading="lazy" decoding="async">
+              <span class="trend-thumb-cap">KEY VOCABULARY · p.19</span>
+            </button>
+            <div class="trend-thumb trend-locked" role="group" aria-label="나머지 페이지 미리보기 잠금 · 전체 유닛은 수업에서 제공됩니다">
+              <img src="assets/trend/unit-02/page-20-comprehension-blur.webp" width="820" height="1160" alt="" loading="lazy" decoding="async" aria-hidden="true">
+              <div class="trend-lock-overlay">
+                <p class="trend-lock-msg"><span class="trend-lock-ico" aria-hidden="true">🔒</span>나머지 페이지 미리보기 잠금</p>
+                <p class="trend-lock-sub">전체 유닛은 수업에서 제공됩니다</p>
+                <a class="trend-lock-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">전체 유닛 문의 →</a>
+              </div>
+            </div>
+          </div>
+          <p class="trend-preview-note">페이지를 누르면 크게 볼 수 있어요 · 잠긴 페이지는 수업에서 열립니다</p>
+        </div>
+
+        <div class="trend-cta-row">
+          <a class="btn btn-kakao trend-cta" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">전체 유닛 · 1:1 수업 오픈카톡 문의 →</a>
         </div>
       </section>
-      <!-- TREND:END -->
+    <!-- TREND:END -->
 
       <section class="share-band share-strip" id="share-trend" data-share-section="trend" aria-labelledby="share-trend-title">
         <div class="share-card">
@@ -4123,17 +4316,16 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       <h2 class="welcome-title" id="welcome-title">Merry Christmas! Wishing you warmth, peace, and a little joy today.</h2>
       <p class="welcome-msg">메리 크리스마스! 오늘은 공부 부담 내려놓으시고, 사랑하는 분들과 따뜻하고 행복한 하루 보내세요!</p>
       <p class="welcome-sign">— Felix</p>
-      <div class="welcome-chips" aria-label="오늘 새로 올라온 내용">
-        <a class="welcome-chip" href="#today" data-welcome-go="today"><span class="wc-k">표현</span><span class="wc-v" lang="en">Throw someone under the bus</span></a>
-        <a class="welcome-chip" href="#quiz" data-welcome-go="quiz"><span class="wc-k">퀴즈</span><span class="wc-v">OPIc · 토스 · IELTS 3문제</span></a>
-        <a class="welcome-chip" href="#listening" data-welcome-go="listening"><span class="wc-k">리스닝</span><span class="wc-v">0:36 받아쓰기</span></a>
-        <a class="welcome-chip" href="#trend" data-welcome-go="trend"><span class="wc-k">시사</span><span class="wc-v">Unit 02 AI 친구 (3쪽)</span></a>
+      <div class="welcome-chips" aria-label="오늘 바로가기">
+        <a class="welcome-chip welcome-chip-today" href="#today" data-welcome-go="today"><span class="wc-k">오늘의표현</span><span class="wc-v" lang="en">Throw someone under the bus</span><span class="wc-go">바로 보기 →</span></a>
+        <a class="welcome-chip welcome-chip-quiz" href="#quiz" data-welcome-go="quiz"><span class="wc-k">1분퀴즈</span><span class="wc-v">시제·문법 + 스피킹 2문제</span><span class="wc-go">바로 풀기 →</span></a>
+        <a class="welcome-chip welcome-chip-listening" href="#listening" data-welcome-go="listening"><span class="wc-k">1분귀트임</span><span class="wc-v">0:36 받아쓰기</span><span class="wc-go">바로 듣기 →</span></a>
+        <a class="welcome-chip welcome-chip-trend" href="#trend" data-welcome-go="trend"><span class="wc-k">세상이야기</span><span class="wc-v">Unit 02 AI 친구 요약</span><span class="wc-go">바로 읽기 →</span></a>
       </div>
     </div>
     <!-- WELCOME:END -->
     <div class="welcome-actions">
       <button class="welcome-hide" type="button" id="welcome-hide"><span class="welcome-check" aria-hidden="true"></span>오늘 하루 보지 않기</button>
-      <button class="welcome-start" type="button" id="welcome-start">시작하기</button>
     </div>
   </div>
 </div>
@@ -4201,7 +4393,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   </div>
 </div>
 
-<!-- ============ TREND LIGHTBOX (v15) ============ -->
+<!-- ============ TREND LIGHTBOX (v15, wired to v21 .trend-zoom previews) ============ -->
 <div class="pv-lightbox" id="trend-lightbox" hidden>
   <button class="pv-lightbox-close" type="button" id="trend-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <img id="trend-lightbox-img" alt="">
@@ -6417,7 +6609,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var SHARE_BASE = 'https://junurous0112-star.github.io/Felix-english-lesson/';
   var SHARE_SECTIONS = {
     today: { text: 'Felix English — 오늘의 표현, 매일 살아 있는 영어 한 줄 보러 오세요!' },
-    quiz: { text: 'Felix English — 1분퀴즈(OPIc · 토익스피킹 · IELTS) 같이 풀어 봐요!' },
+    quiz: { text: 'Felix English — 1분퀴즈(시제·문법 한 문제 + 바로 말해 보는 스피킹) 같이 풀어 봐요!' },
     listening: { text: 'Felix English — 1분귀트임, 같이 들어 봐요!' },
     trend: { text: 'Felix English — 세상이야기, 매일 한 유닛씩 영어로 읽어 보세요!' },
     materials: { text: 'Felix English — 수업에 바로 쓰는 맞춤 교재 36종, 자료실에서 보세요!' },
@@ -6649,41 +6841,23 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     }
   })();
 
-  /* ---------------- 오늘의 시사·트렌드 3페이지 뷰어 (Daily Current Affairs, v15) ---------------- */
+  /* ---------------- 세상이야기 교재 페이지 미리보기 라이트박스 (v21) ----------------
+     Crisp back-page thumbnails (.trend-zoom) open #trend-lightbox on tap/click.
+     The trailing blurred/locked slide (.trend-locked) is a plain div and never opens it. */
   (function () {
     var block = doc.getElementById('trend');
     if (!block) return;
-    var viewport = doc.getElementById('trend-viewport');
-    var track = doc.getElementById('trend-track');
-    var slides = Array.prototype.slice.call(track.querySelectorAll('.trend-slide'));
-    var dots = Array.prototype.slice.call(block.querySelectorAll('.trend-dot'));
-    var countEl = doc.getElementById('trend-count');
-    var prevBtn = doc.getElementById('trend-prev');
-    var nextBtn = doc.getElementById('trend-next');
     var lightbox = doc.getElementById('trend-lightbox');
     var lightboxImg = doc.getElementById('trend-lightbox-img');
     var lightboxClose = doc.getElementById('trend-lightbox-close');
-    var active = 0, raf = 0, lastFocus = null;
-
-    function slideTarget(i) {
-      var s = slides[i];
-      if (!s) return 0;
-      return viewport.scrollLeft + (s.getBoundingClientRect().left - viewport.getBoundingClientRect().left);
-    }
-
-    function setActive(i, scroll) {
-      if (!slides.length) return;
-      i = ((i % slides.length) + slides.length) % slides.length;
-      active = i;
-      if (countEl) countEl.textContent = (i + 1) + ' / ' + slides.length;
-      dots.forEach(function (d, idx) { d.setAttribute('aria-pressed', idx === i ? 'true' : 'false'); });
-      if (scroll) viewport.scrollTo({ left: slideTarget(i), behavior: 'smooth' });
-    }
+    if (!lightbox || !lightboxImg || !lightboxClose) return;
+    var thumbs = Array.prototype.slice.call(block.querySelectorAll('.trend-zoom'));
+    var lastFocus = null;
 
     function openLightbox(img) {
       lastFocus = doc.activeElement;
       lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || '시사·트렌드 미리보기';
+      lightboxImg.alt = img.alt || '세상이야기 교재 페이지 미리보기';
       lightbox.hidden = false;
       lightboxClose.focus();
     }
@@ -6692,56 +6866,33 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       if (lightbox.hidden) return;
       lightbox.hidden = true;
       lightboxImg.removeAttribute('src');
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      if (lastFocus && typeof lastFocus.focus === 'function' && doc.contains(lastFocus)) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+      }
       lastFocus = null;
     }
 
-    slides.forEach(function (slide) {
-      slide.addEventListener('click', function () {
-        var img = slide.querySelector('img');
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        var img = thumb.querySelector('img');
         if (img) openLightbox(img);
       });
-    });
-    dots.forEach(function (d, idx) {
-      d.addEventListener('click', function () { setActive(idx, true); });
-    });
-    if (prevBtn) prevBtn.addEventListener('click', function () { setActive(active - 1, true); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { setActive(active + 1, true); });
-    viewport.addEventListener('scroll', function () {
-      if (raf) return;
-      raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        if (!slides.length) return;
-        var vr = viewport.getBoundingClientRect();
-        var center = vr.left + vr.width / 2;
-        var best = 0, bestDist = Infinity;
-        for (var i = 0; i < slides.length; i++) {
-          var r = slides[i].getBoundingClientRect();
-          var d = Math.abs((r.left + r.width / 2) - center);
-          if (d < bestDist) { bestDist = d; best = i; }
-        }
-        if (best !== active) setActive(best, false);
-      });
-    }, { passive: true });
-    viewport.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1, true); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1, true); }
     });
     lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
     doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !lightbox.hidden) { e.preventDefault(); closeLightbox(); }
     });
-    setActive(0, false);
   })();
 
   /* ---------------- Daily Welcome Popup (v17) ----------------
      Daily greeting lives inside #welcome-modal between WELCOME:START/END;
      `.welcome-daily[data-welcome-date="YYYY-MM-DD"]` carries the day's date.
        • localStorage["felix_welcome_hide_date"] === date  → 오늘 하루 보지 않기 (hidden all day; returns tomorrow)
-       • sessionStorage["felix_welcome_shown"] === date    → already shown this tab session (시작하기 / × / Esc / backdrop / chip)
+       • sessionStorage["felix_welcome_shown"] === date    → already shown this tab session (× / Esc / backdrop / chip)
        • appears ~350ms after load (opacity + scale), never blocks first paint
-       • chips close the popup and scroll smoothly to #today / #quiz / #listening / #trend */
+       • v21 (#6046): no 시작하기 button — the 4 .welcome-chip banner cards are the direct jump:
+         each closes the popup and scrolls smoothly to #today / #quiz / #listening / #trend */
   (function () {
     var welcome = doc.getElementById('welcome-modal');
     if (!welcome) return;
@@ -6749,7 +6900,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var daily = welcome.querySelector('[data-welcome-date]');
     var closeBtn = doc.getElementById('welcome-close');
     var hideBtn = doc.getElementById('welcome-hide');
-    var startBtn = doc.getElementById('welcome-start');
     var chips = Array.prototype.slice.call(welcome.querySelectorAll('.welcome-chip'));
     var SHOW_DELAY = 350;
     var openTimer = 0, closing = false, lastFocus = null;
@@ -6903,7 +7053,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       }, 40);
     }
 
-    if (startBtn) startBtn.addEventListener('click', function () { closeWelcome(); });
     if (closeBtn) closeBtn.addEventListener('click', function () { closeWelcome(); });
     if (hideBtn) hideBtn.addEventListener('click', function () {
       lsSet('felix_welcome_hide_date', welcomeDate());
