@@ -2428,6 +2428,211 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
+
+/* ==========================================================================
+   v23 — SMART "앱처럼 홈 화면에 추가하기" POPUP (#install-guide-modal)  (2026-12-25)
+   Felix #6240 "홈화면에 추가하는 법도 팝업으로 만들어줘. 쉽게 어른들도
+                이해하기 쉽게 팝업창에 들어갈 때마다 띄워줘.
+                대신 오늘의 퀴즈 팝업에 방해되지 않게"
+   - z-index 65 → sits UNDER #welcome-modal (z-index 70); the script opens it
+     only 600ms after the welcome popup is dismissed, or ~1.2s after load when
+     no welcome popup appears today → the two never overlap.
+   - Hidden when already running as the installed app (display-mode: standalone).
+   - Big senior-friendly 15–17px steps; bottom sheet on phones, centered ≥720px.
+   ========================================================================== */
+.install-guide {
+  position: fixed; inset: 0; z-index: 65;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(24, 34, 58, .46);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity 220ms ease-out;
+}
+.install-guide.is-open { opacity: 1; }
+.install-guide:not(.is-open) { pointer-events: none; }
+@media (min-width: 720px) {
+  .install-guide { align-items: center; padding: 20px 16px; }
+}
+.ig-card {
+  position: relative; width: 100%; max-width: 480px;
+  max-height: calc(100svh - 20px); overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF5 100%);
+  color: var(--text);
+  border: 0; border-radius: 28px 28px 0 0;
+  padding: 18px 18px calc(14px + env(safe-area-inset-bottom));
+  box-shadow: 0 -16px 50px rgba(32, 48, 80, .26);
+  transform: translateY(22px); opacity: .7;
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), opacity 220ms ease-out;
+}
+.install-guide.is-open .ig-card { transform: translateY(0); opacity: 1; }
+.ig-card:focus { outline: none; }
+@media (min-width: 720px) {
+  .ig-card { border-radius: 28px; padding: 24px 24px 20px; box-shadow: 0 24px 60px rgba(32, 48, 80, .24); }
+}
+.ig-close {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #EEF4FF; color: #2F6BFF;
+  transition: transform 120ms ease-out;
+}
+.ig-close:active { transform: scale(.94); }
+.ig-close svg { width: 18px; height: 18px; }
+.ig-close:focus-visible, .ig-tab:focus-visible, .ig-install-btn:focus-visible,
+.ig-hide:focus-visible, .ig-later:focus-visible { outline-color: var(--coral); }
+.ig-kicker {
+  margin: 0; padding-right: 44px;
+  font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.4;
+  color: #2F6BFF;
+}
+.ig-title {
+  margin: 4px 0 0; padding-right: 40px;
+  font-family: var(--sans); font-size: clamp(20px, 5.4vw, 23px); font-weight: 800; line-height: 1.32; letter-spacing: -.03em;
+  color: var(--ink); text-wrap: balance; word-break: keep-all;
+}
+.ig-lead {
+  margin: 6px 0 0; font-size: 15px; line-height: 1.56; color: var(--text);
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.ig-lead b { color: var(--ink); font-weight: 800; }
+
+/* KakaoTalk in-app browser warning */
+.ig-kakao {
+  margin-top: 10px; padding: 11px 13px;
+  background: #FFF4CC; box-shadow: inset 0 0 0 1.5px #F0C33C; border-radius: 18px; color: #4A3600;
+}
+.ig-kakao-t { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.4; color: #3D2C00; word-break: keep-all; }
+.ig-kakao-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.ig-kakao-step {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 6px 11px; border-radius: 12px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(160, 120, 0, .28);
+  font-size: 15px; font-weight: 600; line-height: 1.35; color: #3D2C00; word-break: keep-all;
+}
+.ig-kakao-step i {
+  font-style: normal; width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: #E3A500; color: #FFFFFF; font-size: 13px; font-weight: 800;
+}
+.ig-kakao-step b { font-weight: 800; }
+.ig-kakao-arrow { color: #A57A00; font-weight: 800; font-size: 16px; }
+.ig-kakao-note { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #6A5200; word-break: keep-all; }
+
+/* device switcher tabs */
+.ig-tabs {
+  display: flex; gap: 4px; margin-top: 12px; padding: 4px;
+  background: #EEF4FF; border-radius: 999px;
+}
+.ig-tab {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; flex: 1 1 0; min-width: 0;
+  min-height: 44px; padding: 0 6px; border-radius: 999px;
+  background: transparent; color: var(--quiet);
+  font-family: var(--sans); font-size: 14.5px; font-weight: 700; white-space: nowrap;
+  transition: background 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.ig-tab[aria-selected="true"] {
+  background: #FFFFFF; color: #2F6BFF; box-shadow: 0 2px 8px rgba(47, 107, 255, .16);
+}
+
+/* 3-step panels */
+.ig-panel { padding-top: 10px; }
+.ig-panel-t { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.ig-panel-t b { color: #2F6BFF; font-weight: 800; }
+.ig-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ig-step {
+  display: flex; align-items: center; gap: 11px;
+  min-height: 62px; padding: 9px 13px;
+  background: #F3F7FF; border-radius: 18px;
+}
+.ig-num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #2F6BFF; color: #FFFFFF; font-family: var(--sans); font-size: 15px; font-weight: 800; line-height: 1;
+}
+.ig-ico {
+  flex: none; width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: #DCEAFF; color: #2459D6;
+}
+.ig-ico svg { width: 25px; height: 25px; }
+.ig-step-t { flex: 1 1 auto; min-width: 0; font-size: 16.5px; font-weight: 600; line-height: 1.45; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+.ig-step-t b { font-weight: 800; color: #1747C2; }
+.ig-done {
+  margin: 10px 0 0; padding: 8px 12px; border-radius: 14px;
+  background: #E8F7EF; color: #146C45;
+  font-size: 14.5px; font-weight: 600; line-height: 1.5; text-align: center; word-break: keep-all;
+}
+.ig-done b { font-weight: 800; }
+
+/* Chrome one-tap install button */
+.ig-install-btn {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  width: 100%; min-height: 64px; padding: 10px 16px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #2F6BFF 0%, #5B8CFF 100%); color: #FFFFFF;
+  font-family: var(--sans); font-size: 19px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: 0 8px 20px rgba(47, 107, 255, .28);
+  transition: transform 120ms ease-out;
+}
+.ig-install-btn:active { transform: scale(.98); }
+.ig-install-emoji { font-size: 21px; line-height: 1; }
+.ig-install-note { margin: 9px 0 0; font-size: 14.5px; line-height: 1.55; text-align: center; color: var(--quiet); word-break: keep-all; }
+.ig-install-note b { color: var(--ink); font-weight: 800; }
+
+/* footer actions */
+.ig-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+}
+.ig-hide {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 4px; margin-left: -4px;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--quiet); white-space: nowrap;
+}
+.ig-check {
+  width: 16px; height: 16px; border-radius: 4px; flex: none;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong); background: transparent;
+}
+.ig-later {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; flex: none;
+  min-height: 46px; padding: 0 20px; border-radius: 999px;
+  background: #EEF4FF; color: #2F6BFF;
+  font-family: var(--sans); font-size: 15px; font-weight: 800;
+  transition: transform 120ms ease-out;
+}
+.ig-later:active { transform: scale(.97); }
+@media (max-width: 360px) {
+  .ig-card { padding: 16px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .ig-lead { font-size: 14.5px; }
+  .ig-kakao-note { font-size: 13.5px; }
+  .ig-step { gap: 9px; padding: 10px 11px; }
+  .ig-step-t { font-size: 15.5px; }
+  .ig-ico { width: 42px; height: 42px; }
+  .ig-tab { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-guide, .ig-card { transition: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .ig-card { background: linear-gradient(180deg, #202C42 0%, #1B2537 100%); box-shadow: 0 -16px 50px rgba(0, 0, 0, .55); }
+  .ig-close { background: #243149; color: #8AB0FF; }
+  .ig-kicker { color: #8AB0FF; }
+  .ig-kakao { background: #3A3216; box-shadow: inset 0 0 0 1.5px #8C7220; color: #FFE9A8; }
+  .ig-kakao-t { color: #FFE9A8; }
+  .ig-kakao-step { background: #2A2513; box-shadow: inset 0 0 0 1px rgba(255, 220, 120, .22); color: #FFE9A8; }
+  .ig-kakao-note { color: #E7CE84; }
+  .ig-tabs { background: #182233; }
+  .ig-tab { color: #A9B6CE; }
+  .ig-tab[aria-selected="true"] { background: #2B3A56; color: #EEF3FF; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+  .ig-panel-t b { color: #8AB0FF; }
+  .ig-step { background: #243149; }
+  .ig-ico { background: rgba(138, 176, 255, .16); color: #8AB0FF; }
+  .ig-step-t b { color: #9CC0FF; }
+  .ig-done { background: rgba(95, 211, 160, .14); color: #7BE3B6; }
+  .ig-install-note b { color: #EEF3FF; }
+  .ig-later { background: #243149; color: #8AB0FF; }
+  .ig-hide { color: #A9B6CE; }
+}
 </style>
 </head>
 <body>
@@ -4313,6 +4518,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     <p class="foot-big">Felix English, <em>your dream starts here.</em></p>
     <div class="foot-install">
       <p>이 사이트를 홈 화면에 추가하면 앱처럼 열립니다. Android Chrome: 메뉴 ⋮ → ‘앱 설치’ 또는 ‘홈 화면에 추가’ · iPhone Safari: 공유 → ‘홈 화면에 추가’.</p>
+      <button class="btn btn-ghost foot-install-guide" type="button" id="install-guide-open">앱처럼 홈 화면에 추가 방법 보기</button>
       <button class="btn btn-ghost" type="button" id="install-btn" hidden>홈 화면에 앱으로 설치</button>
     </div>
     <div class="foot-row">
@@ -4358,6 +4564,111 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     <!-- WELCOME:END -->
     <div class="welcome-actions">
       <button class="welcome-hide" type="button" id="welcome-hide"><span class="welcome-check" aria-hidden="true"></span>오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INSTALL GUIDE POPUP (v23) ============ -->
+<div class="install-guide" id="install-guide-modal" hidden>
+  <div class="ig-card" id="install-guide-card" role="dialog" aria-modal="true" aria-labelledby="ig-title" tabindex="-1">
+    <button class="ig-close" type="button" id="ig-close" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="ig-kicker">Felix English · 앱처럼 쓰는 방법</p>
+    <h2 class="ig-title" id="ig-title">홈 화면에 추가하면 앱처럼 열려요</h2>
+    <p class="ig-lead">바탕화면에 <b>Felix English</b> 아이콘이 생겨서, 다음부터는 한 번에 쏙 들어오실 수 있어요. 아래 세 단계만 따라 해 주세요.</p>
+
+    <div class="ig-kakao" id="ig-kakao" hidden>
+      <p class="ig-kakao-t">잠깐! 지금은 카카오톡 안에서 보고 계세요</p>
+      <div class="ig-kakao-steps">
+        <span class="ig-kakao-step"><i>1</i>우측 하단 <b>⋮</b> 누르기</span>
+        <span class="ig-kakao-arrow" aria-hidden="true">→</span>
+        <span class="ig-kakao-step"><i>2</i><b>‘다른 브라우저로 열기’</b> 누르기</span>
+      </div>
+      <p class="ig-kakao-note">다른 브라우저로 열면 이 안내가 다시 떠요. 그때 아래 방법을 그대로 따라 하시면 돼요.</p>
+    </div>
+
+    <div class="ig-tabs" role="tablist" aria-label="내 휴대폰 고르기">
+      <button class="ig-tab" type="button" role="tab" id="ig-tab-samsung" data-ig-device="samsung" aria-controls="ig-panel-samsung" aria-selected="false">갤럭시 삼성</button>
+      <button class="ig-tab" type="button" role="tab" id="ig-tab-chrome" data-ig-device="chrome" aria-controls="ig-panel-chrome" aria-selected="false">갤럭시 크롬</button>
+      <button class="ig-tab" type="button" role="tab" id="ig-tab-ios" data-ig-device="ios" aria-controls="ig-panel-ios" aria-selected="false">아이폰</button>
+    </div>
+
+    <div class="ig-panel" id="ig-panel-samsung" role="tabpanel" aria-labelledby="ig-tab-samsung" data-ig-panel="samsung" hidden>
+      <p class="ig-panel-t">갤럭시 · <b>삼성 인터넷</b>에서 이렇게 해요</p>
+      <ol class="ig-steps">
+          <li class="ig-step">
+            <span class="ig-num">1</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+            <span class="ig-step-t">화면 <b>아래쪽</b>의 <b>≡ 메뉴</b>를 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">2</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M12 8v7M8.5 11.5h7"/></svg></span>
+            <span class="ig-step-t"><b>‘현재 페이지 추가’</b>를 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">3</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/></svg></span>
+            <span class="ig-step-t"><b>‘홈 화면’</b>을 고르고 <b>‘추가’</b>를 눌러요</span>
+          </li>
+      </ol>
+      <p class="ig-done">이제 바탕화면에 <b>Felix English</b> 아이콘이 생겨요!</p>
+    </div>
+
+    <div class="ig-panel" id="ig-panel-chrome" role="tabpanel" aria-labelledby="ig-tab-chrome" data-ig-panel="chrome" hidden>
+      <p class="ig-panel-t">갤럭시 · <b>크롬(Chrome)</b>에서 이렇게 해요</p>
+      <div class="ig-chrome-one" id="ig-chrome-one" hidden>
+        <button class="ig-install-btn" type="button" id="ig-install-btn"><span class="ig-install-emoji" aria-hidden="true">📲</span> 앱으로 바로 추가하기</button>
+        <p class="ig-install-note">버튼을 한 번 누르면 <b>‘설치’</b> 확인 창이 떠요. <b>‘설치’</b>를 눌러 주세요.</p>
+      </div>
+      <div class="ig-chrome-fallback" id="ig-chrome-fallback">
+        <ol class="ig-steps">
+          <li class="ig-step">
+            <span class="ig-num">1</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg></span>
+            <span class="ig-step-t">화면 <b>오른쪽 위 ⋮</b>를 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">2</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M12 8v7M8.5 11.5h7"/></svg></span>
+            <span class="ig-step-t"><b>‘홈 화면에 추가’</b>를 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">3</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+            <span class="ig-step-t"><b>‘추가’</b>를 눌러요</span>
+          </li>
+        </ol>
+      </div>
+      <p class="ig-done">이제 바탕화면에 <b>Felix English</b> 아이콘이 생겨요!</p>
+    </div>
+
+    <div class="ig-panel" id="ig-panel-ios" role="tabpanel" aria-labelledby="ig-tab-ios" data-ig-panel="ios" hidden>
+      <p class="ig-panel-t">아이폰 · <b>사파리(Safari)</b>에서 이렇게 해요</p>
+      <ol class="ig-steps">
+          <li class="ig-step">
+            <span class="ig-num">1</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="M8 7l4-3.5L16 7"/><path d="M6 11v8.5h12V11"/></svg></span>
+            <span class="ig-step-t">화면 <b>아래쪽 공유 버튼(□↑)</b>을 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">2</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/><path d="M12 12v5M9.5 14.5h5"/></svg></span>
+            <span class="ig-step-t"><b>‘홈 화면에 추가’</b>를 눌러요</span>
+          </li>
+          <li class="ig-step">
+            <span class="ig-num">3</span>
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="ig-step-t"><b>오른쪽 위 ‘추가’</b>를 눌러요</span>
+          </li>
+      </ol>
+      <p class="ig-done">이제 바탕화면에 <b>Felix English</b> 아이콘이 생겨요!</p>
+    </div>
+
+    <div class="ig-actions">
+      <button class="ig-hide" type="button" id="ig-hide"><span class="ig-check" aria-hidden="true"></span>오늘 하루 보지 않기</button>
+      <button class="ig-later" type="button" id="ig-later">다음에 할게요</button>
     </div>
   </div>
 </div>
@@ -6073,14 +6384,14 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var countEl = doc.getElementById('mat-count');
   var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var MAT_CATS = [
+    { key: 'speaking', name: '일반영어회화', sub: 'Real Street English · 길거리 영어 · 패러프레이징', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4h2.5A7.5 7.5 0 0 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' },
+    { key: 'trend', name: '시사 · 트렌드', sub: '27주제 시사 교재 · AI 대화', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5l5.5-5.5 3.5 3.5 7.5-8"/><path d="M15.5 7.5h4.5V12"/></svg>' },
+    { key: 'grammar', name: '문법 · 시제', sub: '12시제 · 명사구 3틀 · 조동사·가정법', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5L11 4.5h2l6 15"/><path d="M7.6 14.5h8.8"/></svg>' },
+    { key: 'vocab', name: '어휘', sub: '초·중·고급 필수단어장 400', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 2-2z"/></svg>' },
+    { key: 'books', name: '단행본', sub: 'World Raw English · Slang & Idioms', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.2 4.5 4 4.5v13c4.2 0 6.5.5 8 2 1.5-1.5 3.8-2 8-2v-13c-4.2 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg>' },
     { key: 'toeic', name: '토익스피킹', sub: '파트 1–5 정리 · 모의고사 5회분', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>' },
     { key: 'opic', name: 'OPIc', sub: '레벨별 전략 · 롤플레이 · 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>' },
-    { key: 'ielts', name: 'IELTS', sub: '리딩·리스닝·스피킹 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></svg>' },
-    { key: 'speaking', name: '일반영어회화', sub: 'Real Street English · 길거리 영어 · 패러프레이징', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4h2.5A7.5 7.5 0 0 1 20.5 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' },
-    { key: 'grammar', name: '문법 · 시제', sub: '12시제 · 명사구 3틀 · 조동사·가정법', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5L11 4.5h2l6 15"/><path d="M7.6 14.5h8.8"/></svg>' },
-    { key: 'trend', name: '시사 · 트렌드', sub: '27주제 시사 교재 · AI 대화', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5l5.5-5.5 3.5 3.5 7.5-8"/><path d="M15.5 7.5h4.5V12"/></svg>' },
-    { key: 'vocab', name: '어휘', sub: '초·중·고급 필수단어장 400', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 2-2z"/></svg>' },
-    { key: 'books', name: '단행본', sub: 'World Raw English · Slang & Idioms', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.2 4.5 4 4.5v13c4.2 0 6.5.5 8 2 1.5-1.5 3.8-2 8-2v-13c-4.2 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg>' }
+    { key: 'ielts', name: 'IELTS', sub: '리딩·리스닝·스피킹 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></svg>' }
   ];
   var currentFilter = null; /* null = category hub; 'all' or a category key = drill-down */
   var lastCat = null;
@@ -6731,6 +7042,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
+    window.__felixInstallPrompt = e; /* v23 — install guide one-tap button shares it */
+    doc.dispatchEvent(new CustomEvent('felix:install-available'));
     if (installBtn) installBtn.hidden = false;
   });
 
@@ -6740,6 +7053,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(function () {
         deferredPrompt = null;
+        window.__felixInstallPrompt = null;
+        doc.dispatchEvent(new CustomEvent('felix:install-available'));
         installBtn.hidden = true;
       });
     });
@@ -6747,6 +7062,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
+    window.__felixInstallPrompt = null;
+    doc.dispatchEvent(new CustomEvent('felix:install-available'));
     if (installBtn) installBtn.hidden = true;
   });
 
@@ -7038,6 +7355,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       lastFocus = doc.activeElement;
       welcome.hidden = false;
       doc.body.classList.add('modal-open');
+      /* v23 — the install guide hides itself if the welcome popup opens again */
+      try { doc.dispatchEvent(new CustomEvent('felix:welcome-open')); } catch (e) {}
       /* next two frames so the opacity/scale transition runs from the initial state */
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
@@ -7063,6 +7382,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       window.setTimeout(function () {
         welcome.hidden = true;
         closing = false;
+        /* v23 — let the install guide know the welcome popup is gone */
+        try { doc.dispatchEvent(new CustomEvent('felix:welcome-closed')); } catch (e) {}
         if (lastFocus && typeof lastFocus.focus === 'function' && doc.contains(lastFocus)) {
           try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
         }
@@ -7173,6 +7494,221 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var link = e.target && e.target.closest ? e.target.closest('a[data-section]') : null;
     if (link) setActive(link.getAttribute('data-section'));
   });
+})();
+</script>
+<script>
+/* v23 — 스마트 "앱처럼 홈 화면에 추가하기" 안내 팝업 (#install-guide-modal)
+   Felix #6240 "홈화면에 추가하는 법도 팝업으로 만들어줘. 쉽게 어른들도 이해하기
+   쉽게 팝업창에 들어갈 때마다 띄워줘. 대신 오늘의 퀴즈 팝업에 방해되지 않게"
+   · never auto-shown when already running as the installed app (standalone)
+   · never overlaps #welcome-modal: opens 600ms after the welcome popup is dismissed,
+     or ~1.2s after load when no welcome popup appears today
+   · once per browser session (sessionStorage felix_install_shown = KST date)
+   · 오늘 하루 보지 않기 → localStorage felix_install_hide_date = KST date (next day resets)
+   · device auto-detect → tab (갤럭시 삼성 / 갤럭시 크롬 / 아이폰) + KakaoTalk card
+   · Android Chrome beforeinstallprompt → one-tap "앱으로 바로 추가하기" */
+(function () {
+  'use strict';
+  var doc = document;
+  var root = doc.getElementById('install-guide-modal');
+  if (!root) return;
+  var card = doc.getElementById('install-guide-card');
+  var closeBtn = doc.getElementById('ig-close');
+  var hideBtn = doc.getElementById('ig-hide');
+  var laterBtn = doc.getElementById('ig-later');
+  var openBtn = doc.getElementById('install-guide-open');
+  var kakaoCard = doc.getElementById('ig-kakao');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.ig-tab'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.ig-panel'));
+  var chromeOne = doc.getElementById('ig-chrome-one');
+  var chromeFallback = doc.getElementById('ig-chrome-fallback');
+  var bigInstallBtn = doc.getElementById('ig-install-btn');
+  var welcome = doc.getElementById('welcome-modal');
+  var matModal = doc.getElementById('mat-modal');
+
+  function kstToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()); }
+    catch (e) {
+      var n = new Date();
+      var k = new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+      return k.getFullYear() + '-' + ('0' + (k.getMonth() + 1)).slice(-2) + '-' + ('0' + k.getDate()).slice(-2);
+    }
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+
+  /* ---------------- device / browser detect ---------------- */
+  var UA = String(window.navigator.userAgent || '');
+  var isKakao = /KAKAOTALK/i.test(UA);
+  var isSamsung = /SamsungBrowser/i.test(UA);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(UA);
+  var isAndroidChrome = isAndroid && /Chrome\/\d+/i.test(UA) && !isSamsung && !isKakao && !/EdgA|OPR\/|Firefox/i.test(UA);
+  var autoDevice = isIOS ? 'ios' : isSamsung ? 'samsung' : isAndroidChrome ? 'chrome' : 'samsung';
+
+  if (kakaoCard) {
+    if (isKakao) kakaoCard.removeAttribute('hidden');
+    else kakaoCard.setAttribute('hidden', '');
+  }
+
+  function hasPrompt() { return !!window.__felixInstallPrompt; }
+  function refreshChrome() {
+    if (!chromeOne || !chromeFallback) return;
+    if (hasPrompt()) { chromeOne.removeAttribute('hidden'); chromeFallback.setAttribute('hidden', ''); }
+    else { chromeOne.setAttribute('hidden', ''); chromeFallback.removeAttribute('hidden'); }
+  }
+  function showDevice(dev) {
+    if (!dev) return;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-ig-device') === dev ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      if (p.getAttribute('data-ig-panel') === dev) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+    refreshChrome();
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showDevice(t.getAttribute('data-ig-device')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var i = tabs.indexOf(t);
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      next.focus();
+      showDevice(next.getAttribute('data-ig-device'));
+    });
+  });
+  showDevice(autoDevice);
+
+  if (bigInstallBtn) bigInstallBtn.addEventListener('click', function () {
+    var p = window.__felixInstallPrompt;
+    if (!p) { refreshChrome(); return; }
+    try { p.prompt(); } catch (e) {}
+    var choice = p.userChoice;
+    if (choice && typeof choice.then === 'function') {
+      choice.then(function () {
+        window.__felixInstallPrompt = null;
+        var fbtn = doc.getElementById('install-btn');
+        if (fbtn) fbtn.hidden = true;
+        refreshChrome();
+      });
+    }
+  });
+  doc.addEventListener('felix:install-available', refreshChrome);
+  window.addEventListener('appinstalled', function () { window.__felixInstallPrompt = null; refreshChrome(); });
+
+  /* ---------------- open / close ---------------- */
+  var closing = false, lastFocus = null;
+  function isOpen() { return !root.hidden && root.classList.contains('is-open'); }
+  function welcomeShowing() { return !!(welcome && !welcome.hidden); }
+  function matShowing() { return !!(matModal && !matModal.hidden); }
+
+  function openGuide() {
+    if (!root.hidden) return;
+    if (welcomeShowing() || matShowing()) return;   /* never overlap another popup */
+    showDevice(autoDevice);   /* always reopen on the visitor's own phone guide */
+    lastFocus = doc.activeElement;
+    ssSet('felix_install_shown', kstToday());
+    root.hidden = false;
+    doc.body.classList.add('modal-open');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { if (!root.hidden) root.classList.add('is-open'); });
+    });
+    if (card) window.setTimeout(function () {
+      if (!root.hidden) { try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); } }
+    }, 60);
+  }
+  function closeGuide() {
+    if (root.hidden || closing) return;
+    closing = true;
+    root.classList.remove('is-open');
+    window.setTimeout(function () {
+      root.hidden = true;
+      closing = false;
+      if (!welcomeShowing() && !matShowing()) doc.body.classList.remove('modal-open');
+      if (lastFocus && typeof lastFocus.focus === 'function' && doc.contains(lastFocus)) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      lastFocus = null;
+    }, 200);
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+  if (laterBtn) laterBtn.addEventListener('click', closeGuide);
+  if (hideBtn) hideBtn.addEventListener('click', function () {
+    lsSet('felix_install_hide_date', kstToday());
+    ssSet('felix_install_shown', kstToday());
+    closeGuide();
+  });
+  if (openBtn) openBtn.addEventListener('click', function () { openGuide(); });
+  root.addEventListener('click', function (e) { if (e.target === root) closeGuide(); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); closeGuide(); return; }
+    if (e.key === 'Tab' && isOpen() && card) {
+      var f = Array.prototype.slice.call(card.querySelectorAll('button, a[href]')).filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (doc.activeElement === first || doc.activeElement === card)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  /* if the daily welcome popup opens again (day switch / tab return), hide this at once */
+  doc.addEventListener('felix:welcome-open', function () {
+    if (root.hidden) return;
+    root.classList.remove('is-open');
+    root.hidden = true;
+    closing = false;
+  });
+
+  /* ---------------- auto show ---------------- */
+  function autoEligible() {
+    if (isStandalone()) return false;
+    var today = kstToday();
+    if (lsGet('felix_install_hide_date') === today) return false;
+    if (ssGet('felix_install_shown') === today) return false;
+    return true;
+  }
+  function onWelcomeClosed() {
+    window.setTimeout(function () {
+      if (welcomeShowing()) { /* welcomed again meanwhile → wait for the next close */
+        doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
+        return;
+      }
+      if (autoEligible()) openGuide();
+    }, 600);
+  }
+  (function scheduleAuto() {
+    if (!autoEligible()) return;
+    var started = Date.now();
+    if (welcomeShowing()) {
+      doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
+      return;
+    }
+    var welcomed = false;
+    var fallback = window.setTimeout(function () {
+      if (welcomed || welcomeShowing()) return;
+      if (autoEligible()) openGuide();
+    }, 1200);
+    var poll = window.setInterval(function () {
+      if (welcomeShowing()) {
+        welcomed = true;
+        window.clearInterval(poll);
+        window.clearTimeout(fallback);
+        doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
+      } else if (Date.now() - started > 1100) {
+        window.clearInterval(poll);
+      }
+    }, 80);
+  })();
 })();
 </script>
 </body>
