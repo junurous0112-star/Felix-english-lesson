@@ -3691,6 +3691,8 @@ body {
    - Any other <audio>/<video> starting to play (capture-phase 'play' listener)
      pauses the BGM at once and leaves it off until the visitor taps again.
    - v33 — AUTO-START BGM (Felix #6793 "누군가가 접속하면 자동으로 켜지게 설정해")
+   - v34 — per-session off switch in sessionStorage (felix_bgm_session_off); every new visit
+     auto-starts (Felix #6918 / #6923), legacy localStorage felix_bgm_pref cleared on load.
    ========================================================================== */
 #bgm-audio { display: none; }
 #bgm-toggle {
@@ -9867,15 +9869,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <script>
-/* v33 — Auto-start cafe-jazz BGM on arrival (immediate + first-gesture fallback)
+/* v33/v34 — Auto-start cafe-jazz BGM on arrival (immediate + first-gesture fallback)
    Felix #6757: "첫번째 곡으로 배경에 입혀봐. 리스닝할 땐 자동 꺼지게."
    Felix #6793: "누군가가 접속하면 자동으로 켜지게 설정해"
+   Felix #6918 / #6923: "Bgm자동 안켜지는데? 새로고침해도" · "들어갈때마다 자동으로
+                        계속 플레이되게 해야지"
    · #bgm-toggle toggles #bgm-audio (loop, volume 0.22, preload="auto").
-   · Default preference for a visitor with no saved value is ON (felix_bgm_pref
-     === null → auto-start). An explicit 'off' (the pill was tapped off) is
-     respected on load and on every later tap.
-   · Attempt 1 — on load, if pref !== 'off' and no other media is playing,
-     call bgm.play(). Where the browser allows it, the pill turns BGM ON.
+   · v34 — preference is per-session now: sessionStorage.felix_bgm_session_off = '1'
+     only when the visitor taps the pill OFF. A new visit / new tab / reload after a
+     fresh visit starts enabled: auto-start is ON by default every time the visitor
+     arrives. Legacy localStorage.felix_bgm_pref is ignored and cleared on load.
+   · Attempt 1 — on load, if this session has not been switched off and no other
+     media is playing, call bgm.play(). Where the browser allows it, the pill turns
+     BGM ON.
    · Attempt 2 — if play() rejects (NotAllowedError on mobile), the rejection
      is swallowed silently (zero console errors) and one-time capture
      listeners (pointerdown, touchstart, click, keydown) stay on document. The
@@ -9895,13 +9901,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var btn = doc.getElementById('bgm-toggle');
   if (!audio || !btn) return;
 
-  var PREF_KEY = 'felix_bgm_pref';
+  var LEGACY_PREF_KEY = 'felix_bgm_pref';
+  var SESSION_OFF_KEY = 'felix_bgm_session_off';
   var BGM_VOLUME = 0.22;
   var disarmFallback = null;
 
-  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-  function prefOff() { return lsGet(PREF_KEY) === 'off'; }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssDel(k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
+  /* v34 — older builds stored an 'off' switch in localStorage; never let it mute a new visit */
+  function clearLegacyPref() { try { window.localStorage.removeItem(LEGACY_PREF_KEY); } catch (e) {} }
+  function prefOff() { return ssGet(SESSION_OFF_KEY) === '1'; }
+
+  clearLegacyPref();
 
   audio.volume = BGM_VOLUME;
   audio.loop = true;
@@ -9928,7 +9940,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   function start(userInitiated) {
     audio.volume = BGM_VOLUME;
-    if (userInitiated) { dropFallback(); lsSet(PREF_KEY, 'on'); }
+    if (userInitiated) { dropFallback(); ssDel(SESSION_OFF_KEY); }
     var p;
     try { p = audio.play(); } catch (e) { paint(); return; }
     if (p && typeof p.then === 'function') {
@@ -9938,7 +9950,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   }
 
   function stop(saveOff) {
-    if (saveOff) { dropFallback(); lsSet(PREF_KEY, 'off'); }
+    if (saveOff) { dropFallback(); ssSet(SESSION_OFF_KEY, '1'); }
     try { audio.pause(); } catch (e) {}
     paint();
   }
