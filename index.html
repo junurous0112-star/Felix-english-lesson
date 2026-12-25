@@ -9841,7 +9841,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       sel.addEventListener('change', function () { if (sel.value) selectDate(sec, sel.value); });
     }
 
-    /* 첫 기록일(오늘 하나뿐) → 칩 대신 "아직은 오늘 기록 하나뿐이에요" */
+    /* 아카이브가 1개뿐일 때 → 칩 대신 "아직은 오늘 기록 하나뿐이에요" */
     if (chips.length <= 1) bar.classList.add('is-first-day');
 
     bar.addEventListener('click', function (e) {
