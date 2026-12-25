@@ -2633,6 +2633,265 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
   .ig-later { background: #243149; color: #8AB0FF; }
   .ig-hide { color: #A9B6CE; }
 }
+
+/* ==========================================================================
+   v24 — APP-LIKE MULTI-VIEW HASH ROUTER + HOME LIVE REVIEW TICKER  (2026-12-25)
+   Felix #6344 "홈페이지에 한페이지에서 밑으로 스크롤 다운하면 모든게 보이게 하지말고.
+                메인페이지는 메인페이지만 나오게. 그리고 분류를 누르면 페이지가 바뀌고
+                누른 그 분류페이지만 나오게. 그리고 메인페이지는 리뷰가 라이브처럼
+                살아있도록 있는 리뷰들을 2-3초 단위로 계속 바뀌면서 보여지게.
+                그리고 리뷰섹션은 그대로 두고 눌러서 들어가면 다 볼수있게"
+   - Each top-level section sits in its own .route-view[data-route] inside <main>;
+     only the active route is rendered (hidden attribute) — hash-driven, Back/Forward
+     and direct shareable URLs included.
+   - #home = hero + soomgo banner + #live-review-home + #home-hub (8 quick cards).
+   - Every subpage starts with a crisp "← 홈으로" pill.
+   - Home live review card rotates the real 5-star Soomgo reviews every 2.8s.
+   ========================================================================== */
+
+/* ---------- 0) v24 — grown-up clean white tone · 3D clay illustrations removed (Felix #6376)
+   "그리고 배경이 밝고 산뜻한건 좋은데, 애 같은 그림. 중간에 책상 이런건 빼자.
+    그냥 밝은 화이트 톤느낌만"
+   - hero-desk.webp + 6 spot-*.webp figures are gone from the DOM; no placeholder boxes.
+   - Hero: copy left, wave + 차례 right (no art column). Section heads span the full width.
+   - Light mode backgrounds nudge toward clean white / whisper-soft pastel. ---------- */
+/* Route switches jump to the top instantly — no smooth-scroll animation (JS scrollIntoView({behavior:'smooth'}) still animates). */
+html { scroll-behavior: auto; }
+.hero-inner { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 6.4fr) minmax(0, 4.8fr);
+    grid-template-areas: "copy side";
+    align-items: center; gap: 22px 48px;
+  }
+  .hero-copy { grid-area: copy; }
+  .hero-side { grid-area: side; }
+}
+.chapter-head { grid-template-columns: auto minmax(0, 1fr); }
+.sec-head { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .sec-head { max-width: 780px; } }
+@media (min-width: 860px) {
+  .today-head { grid-column: 1; grid-row: 1; align-self: start; }
+}
+@media (prefers-color-scheme: light) {
+  .hero {
+    background:
+      radial-gradient(640px 420px at 92% 4%, rgba(255, 183, 3, .16), transparent 62%),
+      radial-gradient(620px 420px at 4% 98%, rgba(34, 181, 115, .10), transparent 60%),
+      linear-gradient(135deg, #F8FBFF 0%, #FBF9FF 48%, #FFFCF6 100%);
+  }
+  #philosophy.chapter.alt { background: linear-gradient(180deg, #F3F8FF 0%, #FEFCFF 100%); }
+  #quiz-section { background: linear-gradient(180deg, #FFFCF4 0%, #FFFEFB 100%); }
+  #listening-section { background: linear-gradient(180deg, #F2FBF7 0%, #FCFEFD 100%); }
+  #news-section { background: linear-gradient(180deg, #F2F8FF 0%, #FCFDFF 100%); }
+  #trend-section { background: linear-gradient(180deg, #FFF6F0 0%, #FFFCF9 100%); }
+  #notice-section { background: linear-gradient(180deg, #FFF8F1 0%, #FFFDFA 100%); }
+  #materials.chapter.alt { background: linear-gradient(180deg, #F0FBF5 0%, #FBFEFD 100%); }
+  #community.chapter { background: linear-gradient(180deg, #FFF9F2 0%, #FFFDFB 100%); }
+  .today-band { background: radial-gradient(520px 300px at 100% 0%, rgba(255, 183, 3, .13), transparent 70%), linear-gradient(180deg, #FFF9F2 0%, #FFFDFA 100%); }
+  .soomgo-band { background: linear-gradient(180deg, #F0FAF5 0%, #FCFEFD 100%); }
+}
+
+/* ---------- 1) Route views ---------- */
+.route-view[hidden] { display: none !important; }
+.route-view.is-view-active { animation: felixViewIn 260ms ease-out both; }
+@keyframes felixViewIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .route-view.is-view-active { animation: none; } }
+
+.route-topbar { padding-top: 14px; }
+@media (min-width: 720px) { .route-topbar { padding-top: 22px; } }
+.route-back {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 40px; padding: 0 15px 0 12px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); text-decoration: none;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong), 0 3px 10px rgba(32, 48, 80, .06);
+  transition: transform 120ms ease-out, background-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.route-back:hover { background: #EEF4FF; box-shadow: inset 0 0 0 1.5px rgba(47, 107, 255, .32), 0 4px 12px rgba(47, 107, 255, .12); }
+.route-back:active { transform: scale(.97); }
+.route-back-arrow { font-size: 16px; line-height: 1; color: #2F6BFF; }
+@media (prefers-color-scheme: dark) {
+  .route-back { background: #1E2B42; box-shadow: inset 0 0 0 1.5px rgba(120, 160, 255, .26), 0 3px 10px rgba(0, 0, 0, .3); }
+  .route-back:hover { background: #243149; }
+  .route-back-arrow { color: #8AB0FF; }
+}
+
+/* ---------- 2) Home — live rotating review card (#live-review-home) ---------- */
+.live-rev-band {
+  position: relative;
+  padding-block: clamp(36px, 5.2vw, 64px);
+  background: linear-gradient(180deg, #FFF7F0 0%, #FFFCF8 100%);
+}
+.live-rev-card {
+  position: relative;
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(255, 183, 3, .16), rgba(255, 183, 3, 0) 55%),
+    linear-gradient(135deg, #FFFFFF 0%, #FFF8F0 100%);
+  border: 1px solid rgba(255, 107, 74, .16);
+  border-radius: 26px;
+  padding: clamp(18px, 2.6vw, 28px) clamp(18px, 2.6vw, 30px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.live-rev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.live-rev-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: #B8391C; }
+.live-rev-live { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 7px; border-radius: 999px; background: #D93F22; color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; line-height: 1.3; }
+.live-rev-dot { width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; animation: liveRevPulse 1.5s ease-in-out infinite; }
+@keyframes liveRevPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+.live-rev-score { margin: 0; display: inline-flex; align-items: center; gap: 4px; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.live-rev-star { color: #E8A100; font-size: 14px; line-height: 1; }
+.live-rev-avg { font-weight: 800; color: var(--ink); font-size: 13.5px; }
+.live-rev-score b { font-weight: 800; }
+.live-rev-title { margin: 8px 0 0; font-family: var(--sans); font-weight: 800; font-size: clamp(18px, 2.3vw, 22px); line-height: 1.3; letter-spacing: -.03em; color: var(--ink); }
+.live-rev-slide {
+  display: block; margin-top: 10px; text-decoration: none; color: inherit;
+  transition: opacity 190ms ease-out, transform 190ms ease-out;
+}
+.live-rev-slide.is-out { opacity: 0; transform: translateY(-8px); }
+.live-rev-slide.is-enter { opacity: 0; transform: translateY(10px); transition: none; }
+.live-rev-quote {
+  display: flex; align-items: center;
+  margin: 0; padding: 0; border: 0;
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(15.5px, 1.4vw + 10.2px, 19px);
+  line-height: 1.62; letter-spacing: -.015em; color: var(--ink);
+  text-align: left; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty;
+  min-height: calc(1.62em * 5);
+  transition: color 140ms ease-out;
+}
+.live-rev-slide:hover .live-rev-quote { color: #2F6BFF; }
+.live-rev-by { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px 7px; margin-top: 8px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); white-space: nowrap; }
+.live-rev-stars { flex: none; color: #E8A100; font-size: 12px; letter-spacing: .06em; }
+.live-rev-who { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: var(--text); }
+.live-rev-date { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; }
+.live-rev-src { flex: none; display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: #EAF9F2; color: #0F7A5F; font-size: 10.5px; font-weight: 800; }
+.live-rev-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.live-rev-nav { display: inline-flex; align-items: center; gap: 8px; }
+.live-rev-btn {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1; padding-bottom: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+  transition: transform 120ms ease-out, background-color 140ms ease-out;
+}
+.live-rev-btn:hover { background: #EEF4FF; }
+.live-rev-btn:active { transform: scale(.94); }
+.live-rev-pos { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; }
+.live-rev-all {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 40px; padding: 0 15px; border-radius: 999px;
+  background: linear-gradient(135deg, #2F6BFF 0%, #5B8CFF 100%); color: #FFFFFF;
+  font-family: var(--sans); font-size: 13px; font-weight: 800; letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(47, 107, 255, .26);
+  transition: transform 120ms ease-out;
+}
+.live-rev-all:active { transform: scale(.97); }
+@media (min-width: 700px) {
+  .live-rev-quote { min-height: calc(1.62em * 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-rev-slide { transition: none; }
+  .live-rev-dot { animation: none; }
+}
+
+/* ---------- 3) Home — 8-section quick hub (#home-hub) ---------- */
+.home-hub-band {
+  position: relative;
+  padding-block: clamp(40px, 5.8vw, 76px);
+  background: linear-gradient(180deg, #F0F6FF 0%, #F8FBFF 100%);
+  border-top: 1px solid var(--rule);
+}
+.hub-head { margin-bottom: clamp(16px, 2.2vw, 22px); }
+.hub-kicker { margin: 0; font-family: var(--sans); font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #2F6BFF; }
+.hub-title { margin: 5px 0 0; font-family: var(--sans); font-weight: 800; font-size: clamp(22px, 3vw, 30px); line-height: 1.25; letter-spacing: -.03em; color: var(--ink); }
+.hub-desc { margin: 7px 0 0; font-size: 14.5px; line-height: 1.62; color: var(--quiet); text-align: left; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+@media (min-width: 760px) { .hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+.hub-card {
+  --hub-c: #2F6BFF;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-width: 0; padding: 13px 12px 12px; border-radius: 22px;
+  text-decoration: none; color: var(--ink);
+  background: color-mix(in srgb, var(--hub-c) 10%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hub-c) 22%, transparent), var(--shadow-card);
+  transition: transform 140ms ease-out, box-shadow 160ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.hub-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hub-c) 46%, transparent), 0 12px 24px color-mix(in srgb, var(--hub-c) 18%, transparent); }
+.hub-card:active { transform: scale(.985); }
+.hub-card[data-hub="notice"] { --hub-c: #4F46E5; }
+.hub-card[data-hub="community"] { --hub-c: #E0569B; }
+.hub-card[data-hub="today"] { --hub-c: #FF6B4A; }
+.hub-card[data-hub="quiz"] { --hub-c: #E08A00; }
+.hub-card[data-hub="listening"] { --hub-c: #0E9FB3; }
+.hub-card[data-hub="news"] { --hub-c: #2F6BFF; }
+.hub-card[data-hub="trend"] { --hub-c: #17905C; }
+.hub-card[data-hub="materials"] { --hub-c: #6D4C7D; }
+.hub-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: color-mix(in srgb, var(--hub-c) 16%, var(--paper)); color: var(--hub-c); }
+.hub-ico svg { width: 22px; height: 22px; }
+.hub-new {
+  position: absolute; top: 10px; right: 10px;
+  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px;
+  background: #D93F22; color: #FFFFFF;
+  font-family: var(--sans); font-size: 9.5px; font-weight: 800; letter-spacing: .05em; line-height: 1.35;
+}
+.hub-new[hidden] { display: none; }
+.hub-name { margin-top: 4px; font-family: var(--sans); font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--ink); }
+.hub-hint {
+  flex: 1 1 auto; font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet);
+  word-break: keep-all; overflow-wrap: break-word; text-align: left;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hub-go {
+  align-self: flex-start; margin-top: 3px;
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--hub-c) 14%, transparent); color: var(--hub-c);
+  font-family: var(--sans); font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; white-space: nowrap;
+}
+.hub-about-row { display: flex; justify-content: center; margin-top: 16px; }
+.hub-about {
+  display: inline-flex; align-items: center; gap: 11px;
+  width: 100%; max-width: 520px; padding: 11px 14px; border-radius: 20px;
+  text-decoration: none; color: var(--ink); background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong), var(--shadow-card);
+  transition: transform 140ms ease-out, box-shadow 160ms ease-out;
+}
+.hub-about:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px rgba(47, 107, 255, .4), 0 12px 24px rgba(47, 107, 255, .12); }
+.hub-about:active { transform: scale(.985); }
+.hub-about-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, #2F6BFF 10%, #FF6B4A 115%); color: #FFFFFF; font-family: var(--sans); font-weight: 800; font-size: 18px; }
+.hub-about-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.hub-about-k { font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #2F6BFF; }
+.hub-about-t { font-family: var(--sans); font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.hub-about-go { flex: none; color: #2F6BFF; font-size: 18px; font-weight: 800; }
+@media (max-width: 360px) {
+  .hub-card { padding: 12px 10px 11px; }
+  .hub-name { font-size: 14.5px; }
+  .hub-hint { font-size: 11.5px; }
+}
+@media (prefers-color-scheme: dark) {
+  .live-rev-band { background: linear-gradient(180deg, #241E2A 0%, #141B29 100%); }
+  .live-rev-card { background: radial-gradient(120% 150% at 100% 0%, rgba(255, 183, 3, .12), rgba(255, 183, 3, 0) 55%), linear-gradient(135deg, #202C42 0%, #1A2437 100%); border-color: rgba(255, 146, 121, .22); }
+  .live-rev-kicker { color: #FF9279; }
+  .live-rev-live { background: #FF9279; color: #26130A; }
+  .live-rev-dot { background: #26130A; }
+  .live-rev-btn:hover { background: #243149; }
+  .live-rev-src { background: rgba(95, 211, 160, .14); color: #7BE3B6; }
+  .live-rev-slide:hover .live-rev-quote { color: #9DBBFF; }
+  .home-hub-band { background: linear-gradient(180deg, #152033 0%, #131A26 100%); }
+  .hub-kicker, .hub-about-k, .hub-about-go { color: #8AB0FF; }
+  .hub-card[data-hub="notice"] { --hub-c: #A5B4FC; }
+  .hub-card[data-hub="community"] { --hub-c: #F49BC7; }
+  .hub-card[data-hub="today"] { --hub-c: #FF9279; }
+  .hub-card[data-hub="quiz"] { --hub-c: #FFC65C; }
+  .hub-card[data-hub="listening"] { --hub-c: #6FD6E6; }
+  .hub-card[data-hub="news"] { --hub-c: #8AB0FF; }
+  .hub-card[data-hub="trend"] { --hub-c: #5FD3A0; }
+  .hub-card[data-hub="materials"] { --hub-c: #C7A0D6; }
+  .hub-new { background: #FF9279; color: #26130A; }
+}
 </style>
 </head>
 <body>
@@ -2640,7 +2899,7 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
 
 <header class="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="Felix English — 맨 위로">
+    <a class="brand" href="#home" data-route-link="home" aria-label="Felix English — 홈으로">
       <span class="brand-mark" aria-hidden="true">F</span>
       <span class="brand-word">Felix English</span>
     </a>
@@ -2661,6 +2920,9 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
 </header>
 
 <main id="main">
+
+  <!-- v24 route view: only the active route is visible -->
+  <div class="route-view" data-route="home" id="route-home">
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
@@ -2688,9 +2950,6 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         </ul>
       </div>
 
-      <figure class="hero-art">
-        <img src="assets/img/hero-desk.webp" width="960" height="540" alt="" decoding="async" fetchpriority="high">
-      </figure>
 
       <div class="hero-side">
         <div class="wave" id="hero-wave" aria-hidden="true"></div>
@@ -2723,10 +2982,124 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  <!-- ============ LIVE REVIEW TICKER (v24) — real 5-star Soomgo reviews rotate every 2.8s ============ -->
+  <section class="live-rev-band" id="live-review-home" aria-labelledby="live-rev-title">
+    <div class="wrap">
+      <div class="live-rev-card" id="live-rev-card">
+        <div class="live-rev-head">
+          <p class="live-rev-kicker"><span class="live-rev-live"><span class="live-rev-dot" aria-hidden="true"></span>LIVE</span><span>실제 수강생 후기</span></p>
+          <p class="live-rev-score" aria-label="숨고 평균 별점 4.9점, 실제 수강생 후기 56개"><span class="live-rev-star" aria-hidden="true">★</span><b class="live-rev-avg" id="live-rev-avg">4.9</b><span class="live-rev-count">후기 <b id="live-rev-total">56</b>개</span></p>
+        </div>
+        <h2 class="live-rev-title" id="live-rev-title">수업을 들은 분들이 직접 남긴 이야기</h2>
+        <a class="live-rev-slide" id="live-rev-slide" href="#community" data-route-link="community" data-review-id="6aa8c31b34972779238b4ba1">
+          <blockquote class="live-rev-quote" id="live-rev-quote">첫 시범수업 때 원하는 목표를 말씀드렸고 그에 맞춰 제 속도에 맞는 커리큘럼으로 진행해주셔서 만족스럽게 수업하고 있습니다!!</blockquote>
+          <span class="live-rev-by">
+            <span class="live-rev-stars" aria-hidden="true">★★★★★</span>
+            <span class="live-rev-who" id="live-rev-who">정** · 영어 과외</span>
+            <span class="live-rev-date" id="live-rev-date">2026.09.15</span>
+            <span class="live-rev-src">숨고</span>
+          </span>
+        </a>
+        <div class="live-rev-foot">
+          <div class="live-rev-nav">
+            <button class="live-rev-btn" id="live-rev-prev" type="button" aria-label="이전 후기">‹</button>
+            <span class="live-rev-pos" id="live-rev-pos" aria-hidden="true">1 / 21</span>
+            <button class="live-rev-btn" id="live-rev-next" type="button" aria-label="다음 후기">›</button>
+          </div>
+          <a class="live-rev-all" href="#community" data-route-link="community">전체 56개 후기 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOME HUB — 8-section quick navigation (v24) ============ -->
+  <section class="home-hub-band" id="home-hub" aria-labelledby="home-hub-title">
+    <div class="wrap">
+      <header class="hub-head">
+        <p class="hub-kicker">Explore · 바로가기</p>
+        <h2 class="hub-title" id="home-hub-title">어떤 페이지로 갈까요?</h2>
+        <p class="hub-desc">분류를 누르면 그 페이지만 열립니다. 보고 싶은 카드를 골라 주세요.</p>
+      </header>
+      <div class="hub-grid" role="group" aria-label="8개 분류 바로가기">
+        <a class="hub-card" href="#notice" data-hub="notice" data-route-link="notice">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 3V7L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17 5a9 9 0 0 1 0 14"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">공지사항</span>
+          <span class="hub-hint" data-hub-hint="notice">수업 공지 · 일정 · 규정</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#community" data-hub="community" data-route-link="community">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h3A7.5 7.5 0 0 1 21 11.5Z"/><path d="M8.5 11.5h7M8.5 15h4.5"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">솔직리뷰</span>
+          <span class="hub-hint" data-hub-hint="community">실제 후기 56개 · ★4.9</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#today" data-hub="today" data-route-link="today">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">오늘의표현</span>
+          <span class="hub-hint" data-hub-hint="today">Throw someone under the bus.</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#quiz" data-hub="quiz" data-route-link="quiz">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4 2.4c-.8.5-1.4 1.1-1.4 2.1"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">1분퀴즈</span>
+          <span class="hub-hint" data-hub-hint="quiz">시제·문법 + 스피킹 2문제</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#listening" data-hub="listening" data-route-link="listening">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.2" height="6" rx="1.6"/><rect x="16.8" y="14" width="4.2" height="6" rx="1.6"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">1분귀트임</span>
+          <span class="hub-hint" data-hub-hint="listening">1분 받아쓰기 · 매일 새 대화</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#news" data-hub="news" data-route-link="news">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 13h7M7 16h4"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">간밤의 뉴스</span>
+          <span class="hub-hint" data-hub-hint="news">세계 뉴스 6분야 · 오디오 브리핑</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#trend" data-hub="trend" data-route-link="trend">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">세상이야기</span>
+          <span class="hub-hint" data-hub-hint="trend">AI 친구에 기대는 아이들</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#materials" data-hub="materials" data-route-link="materials">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">수업자료실</span>
+          <span class="hub-hint" data-hub-hint="materials">수업자료 36종 · 8개 분류</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+      </div>
+      <div class="hub-about-row">
+        <a class="hub-about" href="#about" data-route-link="about">
+          <span class="hub-about-ico" aria-hidden="true">F</span>
+          <span class="hub-about-copy"><span class="hub-about-k">About Felix</span><span class="hub-about-t">강사 소개 · 철학 보기</span></span>
+          <span class="hub-about-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- /route-home -->
+
+  <div class="route-view" data-route="today" id="route-today" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
   <section class="today-band" id="today" aria-labelledby="today-title">
     <div class="wrap today-grid">
-      <figure class="spot today-spot"><img src="assets/img/spot-today.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       <!-- DAILY:START -->
       <div class="today-head">
         <p class="today-kicker">Today's Expression</p>
@@ -2780,6 +3153,15 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
       </section>
     </div>
   </section>
+
+  </div> <!-- /route-today -->
+
+  <div class="route-view" data-route="about" id="route-about" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
 
   <!-- ============ 01 ABOUT ============ -->
   <section class="chapter" id="about" aria-labelledby="about-title">
@@ -3011,10 +3393,18 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-about -->
+
+  <div class="route-view" data-route="quiz" id="route-quiz" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ QUIZ — independent section (v10) ============ -->
   <section class="section" id="quiz-section" aria-label="1분퀴즈">
     <div class="wrap">
-      <figure class="spot spot-banner"><img src="assets/img/spot-quiz-listen.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       <!-- QUIZ:START -->
       <section class="quiz-block" id="quiz" aria-labelledby="quiz-title">
         <div class="quiz-head">
@@ -3117,10 +3507,18 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-quiz -->
+
+  <div class="route-view" data-route="listening" id="route-listening" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ LISTENING — independent section (v10) ============ -->
   <section class="section alt" id="listening-section" aria-label="1분귀트임">
     <div class="wrap">
-      <figure class="spot spot-banner"><img src="assets/img/spot-quiz-listen.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
 <!-- LISTENING:START -->
       <section class="listen-block" id="listening" aria-labelledby="listen-title">
         <div class="listen-head">
@@ -3265,6 +3663,15 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
   </section>
 
 
+  </div> <!-- /route-listening -->
+
+  <div class="route-view" data-route="news" id="route-news" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ NEWS — 간밤의 뉴스 6분야 (v18) ============ -->
   <section class="section" id="news-section" aria-labelledby="news-title">
     <div class="wrap">
@@ -3272,7 +3679,6 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         <p class="sec-kicker">Morning World News · <time datetime="2026-12-25">2026년 12월 25일</time></p>
         <h2 class="sec-title" id="news-title">간밤의 뉴스</h2>
         <p class="sec-desc">간밤에 세계에서 일어난 주요 뉴스를 경제 · 문화 · 엔터테인먼트 · 사회 · 건강 · 스포츠 여섯 분야로 골라, 쉬운 영어로 읽습니다. 매일 오전 6시에 새 소식으로 업데이트됩니다.</p>
-        <figure class="spot"><img src="assets/img/spot-news-trend.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       </header>
 
       <!-- v19 — 간밤의 뉴스 오디오 브리핑 (assets/audio/news-YYYY-MM-DD.mp3, PRE-CACHE 제외) -->
@@ -3340,13 +3746,21 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-news -->
+
+  <div class="route-view" data-route="trend" id="route-trend" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ TREND — daily current affairs unit: single-page reading summary + back-page preview (v21) ============ -->
   <section class="section alt" id="trend-section" aria-labelledby="trend-section-title">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker">Stories from Around the World</p>
         <h2 class="sec-title" id="trend-section-title">세상이야기</h2>
-        <figure class="spot"><img src="assets/img/spot-news-trend.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       </header>
 <!-- TREND:START -->
       <section class="trend-block" id="trend" aria-labelledby="trend-title">
@@ -3475,6 +3889,15 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-trend -->
+
+  <div class="route-view" data-route="notice" id="route-notice" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ NOTICE — 공지사항 전용 코너 (v18) ============ -->
   <section class="section" id="notice-section" aria-labelledby="notice-title">
     <div class="wrap">
@@ -3482,7 +3905,6 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         <p class="sec-kicker">Notice · Class Information</p>
         <h2 class="sec-title" id="notice-title">공지사항</h2>
         <p class="sec-desc">수업 진행 방식과 일정 변경·환불 규정, 교재 이용 안내, 부산·울산 최신 시험 일정을 한곳에 모았습니다.</p>
-        <figure class="spot"><img src="assets/img/spot-notice.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       </header>
       <!-- NOTICE:START -->
       <div class="notice-list" id="notice" data-updated="2026-12-25">
@@ -3604,6 +4026,15 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-notice -->
+
+  <div class="route-view" data-route="materials" id="route-materials" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ 03 MATERIALS ============ -->
   <section class="chapter alt" id="materials" aria-labelledby="materials-title">
     <div class="wrap">
@@ -3611,7 +4042,6 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         <p class="chapter-no" aria-hidden="true">03</p>
         <h2 class="chapter-title" id="materials-title">강의 업데이트 &amp; 수업자료실 <span class="en">Lectures &amp; Materials</span></h2>
         <p class="chapter-desc">수업에 바로 쓰고 있는 최신 커리큘럼과 자료입니다. 카테고리를 눌러 골라 보고, 카드를 누르면 구성과 미리보기가 열립니다.</p>
-        <figure class="spot"><img src="assets/img/spot-materials.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       </header>
 
       <!-- Category hub (v10 default view) -->
@@ -3675,6 +4105,15 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
     </div>
   </section>
 
+  </div> <!-- /route-materials -->
+
+  <div class="route-view" data-route="community" id="route-community" hidden>
+    <div class="route-topbar">
+      <div class="wrap">
+        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
+      </div>
+    </div>
+
   <!-- ============ 04 Q&A & REVIEWS ============ -->
   <section class="chapter" id="community" aria-labelledby="community-title">
     <div class="wrap">
@@ -3682,7 +4121,6 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         <p class="chapter-no" aria-hidden="true">04</p>
         <h2 class="chapter-title" id="community-title">솔직리뷰 <span class="en">Reviews &amp; Q&amp;A</span></h2>
         <p class="chapter-desc">수업 상담·자료 요청은 카카오톡 오픈채팅으로 바로 받고, 자주 묻는 질문과 수강 후기, 가벼운 질문·후기 메모를 한곳에 모았습니다.</p>
-        <figure class="spot"><img src="assets/img/spot-community.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       </header>
 
       <div class="qa-contact">
@@ -4511,6 +4949,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       </section>
     </div>
   </section>
+
+  </div> <!-- /route-community -->
 </main>
 
 <footer class="site-foot">
@@ -4535,7 +4975,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         <a href="#philosophy">4대 철학</a>
         <a href="#materials">수업자료실</a>
         <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡 문의</a>
-        <a href="#top">맨 위로</a>
+        <a href="#home" data-scroll-top="1">맨 위로</a>
       </nav>
       <p class="foot-copy">© 2026 Felix English · 안주현 (Felix) · 최근 업데이트 2026. 12. 25.</p>
     </div>
@@ -7395,6 +7835,11 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       var id = String(hash || '').replace(/^#/, '');
       closeWelcome();
       if (!id) return;
+      /* v24 — the quick-jump banners switch route pages through the hash router */
+      if (window.__felixRouter && typeof window.__felixRouter.go === 'function') {
+        window.__felixRouter.go(id);
+        return;
+      }
       var target = doc.getElementById(id);
       if (!target) return;
       try {
@@ -7471,29 +7916,21 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     if (link) map[k] = link;
     if (link && el) targets.push({ k: k, el: el });
   });
-  function setActive(k) {
+  /* v24 — the hash router (#route-*) owns the active pill; no scroll observer any more */
+  window.__felixNavActive = function (k) {
+    var target = map[k];
+    if (!target && k === 'about') target = nav.querySelector('a.nav-extra[href="#about"]');
     nav.querySelectorAll('a.is-active').forEach(function (x) { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
-    if (map[k]) { map[k].classList.add('is-active'); map[k].setAttribute('aria-current', 'true'); }
-  }
-  function clearActive() {
-    nav.querySelectorAll('a.is-active').forEach(function (x) { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
-  }
-  if ('IntersectionObserver' in window && targets.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        if (e.target.id === 'top') { clearActive(); return; }
-        for (var i = 0; i < targets.length; i++) { if (targets[i].el === e.target) { setActive(targets[i].k); break; } }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    targets.forEach(function (t) { io.observe(t.el); });
-    var hero = document.getElementById('top');
-    if (hero) io.observe(hero);
-  }
-  nav.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a[data-section]') : null;
-    if (link) setActive(link.getAttribute('data-section'));
-  });
+    if (!target) return;
+    target.classList.add('is-active');
+    target.setAttribute('aria-current', 'true');
+    /* keep the active tab in view on the mobile horizontal tab strip */
+    if (target.offsetParent !== null && nav.scrollWidth > nav.clientWidth + 4) {
+      var nr = nav.getBoundingClientRect(), tr = target.getBoundingClientRect();
+      var left = nav.scrollLeft + (tr.left - nr.left) - (nr.width - tr.width) / 2;
+      try { nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); } catch (e) { nav.scrollLeft = Math.max(0, left); }
+    }
+  };
 })();
 </script>
 <script>
@@ -7709,6 +8146,446 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       }
     }, 80);
   })();
+})();
+</script>
+
+<script>
+/* v24 — 앱처럼 한 화면씩 전환하는 해시 라우터
+   #home · #notice · #community · #today · #quiz · #listening · #news · #trend · #materials · #about
+   Felix #6344 — "메인페이지는 메인페이지만 나오게. 그리고 분류를 누르면 페이지가 바뀌고
+                 누른 그 분류페이지만 나오게."
+   · only the active .route-view[data-route] renders (hidden attribute)
+   · Back/Forward + direct shareable URLs (#quiz, #community …) work; old single-page
+     share anchors (#share-today, #quiz-section, #soomgo, #philosophy …) resolve to their route
+   · every route change scrolls to the top and pauses audio in the view being left
+   · same-route link clicks just bring the reader back to the top */
+(function () {
+  'use strict';
+  var doc = document;
+  var views = Array.prototype.slice.call(doc.querySelectorAll('.route-view[data-route]'));
+  if (!views.length) return;
+
+  var VALID = {};
+  views.forEach(function (v) { VALID[v.getAttribute('data-route')] = v; });
+
+  /* old single-page anchors → route (old shared links keep working) */
+  var ALIASES = {
+    home: 'home', top: 'home', soomgo: 'home', 'live-review-home': 'home', 'home-hub': 'home',
+    notice: 'notice', 'notice-section': 'notice',
+    community: 'community', 'share-community': 'community', faq: 'community', reviews: 'community',
+    today: 'today', 'share-today': 'today',
+    quiz: 'quiz', 'quiz-section': 'quiz', share: 'quiz',
+    listening: 'listening', 'listening-section': 'listening', 'share-listening': 'listening',
+    news: 'news', 'news-section': 'news',
+    trend: 'trend', 'trend-section': 'trend', 'share-trend': 'trend',
+    materials: 'materials', 'materials-section': 'materials', 'share-materials': 'materials',
+    about: 'about', philosophy: 'about', 'about-section': 'about'
+  };
+
+  function clean(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+
+  function hashKey() {
+    var raw = String(window.location.hash || '').replace(/^#/, '');
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    return raw.trim().toLowerCase();
+  }
+
+  function resolve(raw) {
+    if (!raw) return 'home';
+    if (ALIASES[raw]) return ALIASES[raw];
+    var el = doc.getElementById(raw);
+    if (el) {
+      var view = el.closest ? el.closest('.route-view[data-route]') : null;
+      if (view && VALID[view.getAttribute('data-route')]) return view.getAttribute('data-route');
+    }
+    if (raw.indexOf('share-') === 0) {
+      var k = raw.slice(6);
+      if (ALIASES[k]) return ALIASES[k];
+    }
+    return 'home';
+  }
+
+  var current = '';
+  var routeFns = [];
+
+  function pauseMedia(activeView) {
+    Array.prototype.forEach.call(doc.querySelectorAll('.route-view audio, .route-view video'), function (m) {
+      if (activeView && activeView.contains(m)) return;
+      try { if (!m.paused) m.pause(); } catch (e) {}
+    });
+  }
+
+  /* instant jump to the top — html { scroll-behavior: smooth } must not animate a route switch */
+  function jumpTop() {
+    var root = doc.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+
+  /* live NEW badge on each home hub card — same data source as the top nav tab */
+  function paintHubNew() {
+    Array.prototype.forEach.call(doc.querySelectorAll('.hub-card[data-hub]'), function (card) {
+      var badge = card.querySelector('.hub-new');
+      if (!badge) return;
+      var key = card.getAttribute('data-hub');
+      var link = doc.querySelector('.site-nav a[data-section="' + key + '"]');
+      var ymd = link ? String(link.getAttribute('data-updated') || '') : '';
+      var show = false;
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+      if (m) {
+        var d = new Date(+m[1], +m[2] - 1, +m[3]);
+        var now = new Date();
+        var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var age = Math.round((t0 - d) / 86400000);
+        var seen = '';
+        try { seen = window.localStorage.getItem('felix_seen_' + key) || ''; } catch (e) {}
+        show = age <= 2 && (!seen || seen < ymd);
+      }
+      badge.hidden = !show;
+    });
+  }
+
+  /* live short hints on the home hub cards, read straight from today's content */
+  function paintHubHints() {
+    function setHint(key, text) {
+      if (!text) return;
+      var el = doc.querySelector('.hub-hint[data-hub-hint="' + key + '"]');
+      if (el && el.textContent !== text) el.textContent = text;
+    }
+    var nItems = doc.querySelectorAll('#notice .notice-item').length;
+    if (nItems) setHint('notice', '공지 ' + nItems + '건 · 수업 일정·규정');
+    var total = doc.querySelector('.soomgo-count b');
+    var avg = doc.querySelector('.soomgo-avg');
+    if (total) setHint('community', '실제 후기 ' + clean(total.textContent) + '개 · ★' + (avg ? clean(avg.textContent) : '4.9'));
+    var expr = doc.querySelector('#today .today-expr');
+    if (expr) setHint('today', clean(expr.textContent));
+    var tag = doc.querySelector('#quiz .quiz-tag');
+    if (tag) setHint('quiz', '오늘 주제 · ' + clean(tag.textContent));
+    var unit = doc.querySelector('#listening .listen-unit-name');
+    if (unit) setHint('listening', clean(unit.textContent));
+    var nCards = doc.querySelectorAll('#news .news-card').length;
+    var nTime = doc.querySelector('#news-section .sec-kicker time');
+    if (nCards) {
+      var dd = nTime ? String(nTime.getAttribute('datetime') || '').slice(5).replace('-', '.') : '';
+      setHint('news', '세계 뉴스 ' + nCards + '분야' + (dd ? ' · ' + dd : ''));
+    }
+    var tko = doc.querySelector('#trend .trend-title-ko');
+    if (tko) setHint('trend', clean(tko.textContent));
+    var all = doc.getElementById('mat-view-all');
+    var cats = doc.querySelectorAll('#mat-hub-grid .mat-cat-card').length;
+    if (all && cats) {
+      var mm = /(\d+)\s*종/.exec(all.textContent || '');
+      setHint('materials', '수업자료 ' + (mm ? mm[1] : '36') + '종 · ' + cats + '개 분류');
+    }
+  }
+
+  function showRoute(route, opts) {
+    opts = opts || {};
+    if (!VALID[route]) route = 'home';
+    var changed = route !== current;
+    views.forEach(function (v) {
+      var on = v.getAttribute('data-route') === route;
+      v.hidden = !on;
+      v.classList.toggle('is-view-active', on);
+    });
+    current = route;
+    var activeView = VALID[route];
+    pauseMedia(activeView);
+    try { if (typeof window.__felixNavActive === 'function') window.__felixNavActive(route); } catch (e) {}
+    if (!opts.keepScroll) {
+      jumpTop();
+      window.requestAnimationFrame(function () {
+        if ((window.pageYOffset || doc.documentElement.scrollTop || 0) > 0) jumpTop();
+      });
+      /* an alias hash (#soomgo, #live-review-home …) can make the browser retry its own
+         fragment scroll right after the handler reveals the view → reset once more */
+      window.setTimeout(function () {
+        if ((window.pageYOffset || doc.documentElement.scrollTop || 0) > 0) jumpTop();
+      }, 90);
+    }
+    paintHubNew();
+    doc.documentElement.setAttribute('data-route', route);
+    if (changed) {
+      routeFns.forEach(function (fn) { try { fn(route); } catch (e) {} });
+      try { doc.dispatchEvent(new CustomEvent('felix:route', { detail: { route: route } })); } catch (e) {}
+    }
+  }
+
+  function sync() {
+    var raw = hashKey();
+    if (raw === 'main') { /* skip link — stay on the current page, jump to the top */
+      jumpTop();
+      return;
+    }
+    var route = resolve(raw);
+    if (raw && raw !== route && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + route); } catch (e) {}
+    }
+    showRoute(route);
+  }
+
+  function go(key) {
+    var raw = String(key || '').replace(/^#/, '').trim().toLowerCase();
+    var route = resolve(raw);
+    var want = '#' + route;
+    var h = String(window.location.hash || '');
+    if (h !== want) {
+      /* pushState: keeps Back/Forward working without the browser's own fragment scroll */
+      if (window.history && history.pushState) {
+        try { history.pushState(null, '', want); } catch (e) { window.location.hash = want; return; }
+      } else {
+        window.location.hash = want;
+        return;
+      }
+    }
+    showRoute(route);
+  }
+
+  doc.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a) return;
+    if (a.hasAttribute('data-scroll-top')) {
+      e.preventDefault();
+      jumpTop();
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#' || a.getAttribute('target') || a.hasAttribute('download')) return;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var raw = href.slice(1).toLowerCase();
+    if (!raw) return;
+    e.preventDefault(); /* v24 — every in-page link goes through the router (no native fragment scroll) */
+    if (raw === 'main') { jumpTop(); return; }
+    go(raw);
+  });
+
+  window.addEventListener('hashchange', sync);
+  window.addEventListener('popstate', sync);
+  window.addEventListener('visibilitychange', paintHubNew);
+  try { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; } catch (e) {}
+
+  window.__felixRouter = {
+    go: go,
+    refresh: sync,
+    current: function () { return current; },
+    onRoute: function (fn) { if (typeof fn === 'function') routeFns.push(fn); }
+  };
+
+  paintHubHints();
+  paintHubNew();
+  sync();
+})();
+</script>
+<script>
+/* v24 — 메인페이지 라이브 리뷰 카드 (#live-review-home)
+   Felix #6344 — "메인페이지는 리뷰가 라이브처럼 살아있도록 있는 리뷰들을 2-3초 단위로
+                 계속 바뀌면서 보여지게. 그리고 리뷰섹션은 그대로 두고 눌러서 들어가면 다 볼수있게"
+   · pulls the real 5-star Soomgo reviews straight from #soomgo-reviews (the single 1-star
+     review stays in #community only; all 56 reviews stay untouched)
+   · rotates every 2.8s with a fade + slide swap (no auto-rotation under prefers-reduced-motion)
+   · pauses on hover / touch / focus, and whenever #home is not the active route
+   · ‹ › buttons step manually; tapping the quote or "전체 56개 후기 보기 →" opens #community */
+(function () {
+  'use strict';
+  var doc = document;
+  var card = doc.getElementById('live-rev-card');
+  if (!card) return;
+  var slide = doc.getElementById('live-rev-slide');
+  var quoteEl = doc.getElementById('live-rev-quote');
+  var whoEl = doc.getElementById('live-rev-who');
+  var dateEl = doc.getElementById('live-rev-date');
+  var posEl = doc.getElementById('live-rev-pos');
+  var avgEl = doc.getElementById('live-rev-avg');
+  var totalEl = doc.getElementById('live-rev-total');
+  var prevBtn = doc.getElementById('live-rev-prev');
+  var nextBtn = doc.getElementById('live-rev-next');
+  if (!slide || !quoteEl) return;
+
+  var INTERVAL = 2800;
+  var MAX_LEN = 104;
+
+  /* 5-star Soomgo reviews picked for the home showcase (warm, punchy; newest first).
+     Quote text, author, field and date are read from the actual review cards in #community,
+     so the showcase always mirrors the page's real reviews. */
+  var FEATURED = [
+    '6aa8c31b34972779238b4ba1',
+    '66eb5c7e884b142ecb1c249a',
+    '6a5b3b3c53e9d7e944ce1e20',
+    '6768e7e8ff696a24b91e569c',
+    '6a153b9b954a9db09f7affc2',
+    '6980a189813b10c0d5c69076',
+    '66fdb5dac633f197b71c76bc',
+    '67de0872a5cc4b9995207006',
+    '63c4ade36f091ee77b0eed7e',
+    '636d431a8d4a06fa450dde35',
+    '66258e7f8dbfb59e1a183759',
+    '66cf3ce8645b90a8421bad1a',
+    '64726e0110cdf32db311a190',
+    '63e6a3d4d1d954d3ff0f6772',
+    '63294d17d96c0b1d7e0d1390',
+    '6303a4b5c42d14eb040ca673',
+    '62e4907650c01991680c456d',
+    '62d3291c355029b0ae0c0b86',
+    '62d37eb17115b1b31d0c0cf0',
+    '6359fc1312cab914470da743',
+    '63d5d588a053b80c100f2442'
+  ];
+
+  function clean(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+
+  function tidyQuote(raw) {
+    var t = clean(raw);
+    if (!t) return '';
+    if (t.length <= MAX_LEN) return t;
+    var parts = t.match(/[^.!?。！？]+[.!?。！？]+["”’')\]]*\s*/g) || [];
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      var next = clean(out + ' ' + parts[i]);
+      if (next.length > MAX_LEN) break;
+      out = next;
+    }
+    if (out.length >= 36) return out;
+    var cut = t.slice(0, MAX_LEN - 1);
+    var sp = cut.lastIndexOf(' ');
+    if (sp > MAX_LEN * 0.55) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,.;:!?~]+$/, '') + '…';
+  }
+
+  function readReview(art) {
+    var text = '';
+    Array.prototype.forEach.call(art.querySelectorAll('.review-text'), function (p) { text += ' ' + p.textContent; });
+    var quote = tidyQuote(text);
+    if (!quote) return null;
+    var fieldEl = art.querySelector('.review-field');
+    var by = art.querySelector('.review-by');
+    var author = '';
+    if (by && by.childNodes && by.childNodes.length) author = clean(by.childNodes[0].textContent).replace(/[\s·•]+$/, '');
+    var time = by ? by.querySelector('time') : null;
+    return {
+      id: art.getAttribute('data-review-id') || '',
+      quote: quote,
+      author: author || '수강생',
+      field: fieldEl ? clean(fieldEl.textContent) : '',
+      date: time ? clean(time.textContent) : ''
+    };
+  }
+
+  var reviewNodes = Array.prototype.slice.call(doc.querySelectorAll('#soomgo-reviews .review'));
+  var fiveStar = [];
+  var byId = {};
+  reviewNodes.forEach(function (art) {
+    var stars = art.querySelector('.stars');
+    var label = stars ? (stars.getAttribute('aria-label') || '') : '';
+    var rm = /별점\s*([0-9.]+)\s*점/.exec(label);
+    var rating = rm ? parseFloat(rm[1]) : 5;
+    if (rating < 5) return; /* the single 1-star review stays in #community only */
+    var item = readReview(art);
+    if (!item) return;
+    fiveStar.push(item);
+    if (item.id) byId[item.id] = item;
+  });
+
+  var slides = [];
+  var used = {};
+  FEATURED.forEach(function (id) {
+    if (byId[id] && !used[id]) { slides.push(byId[id]); used[id] = true; }
+  });
+  if (slides.length < 4) slides = fiveStar.slice();
+
+  var avgSrc = doc.querySelector('.soomgo-avg');
+  var totalSrc = doc.querySelector('.soomgo-count b');
+  if (avgEl && avgSrc) avgEl.textContent = clean(avgSrc.textContent) || '4.9';
+  if (totalEl && totalSrc) totalEl.textContent = clean(totalSrc.textContent) || '56';
+
+  var idx = 0;
+  var animating = false;
+  var timer = 0;
+  var hoverPaused = false, touchPaused = false, focusPaused = false;
+  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(reduceMQ && reduceMQ.matches); }
+
+  function paint(i) {
+    var s = slides[i];
+    if (!s) return;
+    quoteEl.textContent = s.quote;
+    if (whoEl) whoEl.textContent = s.author + (s.field ? ' · ' + s.field : '');
+    if (dateEl) dateEl.textContent = s.date;
+    if (posEl) posEl.textContent = (i + 1) + ' / ' + slides.length;
+    slide.setAttribute('data-review-id', s.id || '');
+  }
+
+  function show(i, immediate) {
+    if (!slides.length) return;
+    i = ((i % slides.length) + slides.length) % slides.length;
+    if (immediate || reduced()) { idx = i; paint(i); return; }
+    if (animating) return;
+    animating = true;
+    slide.classList.add('is-out');
+    window.setTimeout(function () {
+      idx = i;
+      paint(i);
+      slide.classList.remove('is-out');
+      slide.classList.add('is-enter');
+      void slide.offsetWidth;
+      slide.classList.remove('is-enter');
+      window.setTimeout(function () { animating = false; }, 220);
+    }, 190);
+  }
+
+  function routeNow() {
+    if (window.__felixRouter && typeof window.__felixRouter.current === 'function') return window.__felixRouter.current();
+    return 'home';
+  }
+  function shouldRun() {
+    if (slides.length < 2) return false;
+    if (reduced()) return false;
+    if (hoverPaused || touchPaused || focusPaused) return false;
+    if (doc.hidden) return false;
+    if (routeNow() !== 'home') return false;
+    var v = card.closest ? card.closest('.route-view') : null;
+    if (v && v.hidden) return false;
+    return true;
+  }
+  function stop() { if (timer) { window.clearInterval(timer); timer = 0; } }
+  function start() { stop(); if (!shouldRun()) return; timer = window.setInterval(function () { show(idx + 1); }, INTERVAL); }
+  function resync() { if (shouldRun()) { if (!timer) start(); } else stop(); }
+
+  card.addEventListener('mouseenter', function () { hoverPaused = true; stop(); });
+  card.addEventListener('mouseleave', function () { hoverPaused = false; resync(); });
+  card.addEventListener('touchstart', function () { touchPaused = true; stop(); }, { passive: true });
+  function endTouch() { window.setTimeout(function () { touchPaused = false; resync(); }, 2500); }
+  card.addEventListener('touchend', endTouch, { passive: true });
+  card.addEventListener('touchcancel', endTouch, { passive: true });
+  card.addEventListener('focusin', function () { focusPaused = true; stop(); });
+  card.addEventListener('focusout', function () {
+    window.setTimeout(function () {
+      if (!card.contains(doc.activeElement)) { focusPaused = false; resync(); }
+    }, 0);
+  });
+
+  function manual(step) {
+    show(idx + step);
+    if (timer) { stop(); start(); }
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function () { manual(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { manual(1); });
+
+  doc.addEventListener('felix:route', function () {
+    hoverPaused = false; touchPaused = false; focusPaused = false;
+    if (routeNow() === 'home') resync(); else stop();
+  });
+  doc.addEventListener('visibilitychange', resync);
+  if (reduceMQ) {
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', resync);
+    else if (reduceMQ.addListener) reduceMQ.addListener(resync);
+  }
+
+  if (slides.length) { idx = 0; paint(0); }
+  resync();
 })();
 </script>
 </body>
