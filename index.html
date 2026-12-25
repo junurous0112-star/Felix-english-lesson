@@ -3685,9 +3685,12 @@ body {
             bars (animation stops under prefers-reduced-motion).
    - Hidden cleanly while a modal / lightbox is open (body.modal-open or
      body.bgm-hidden set by the v32 observer).
-   - #bgm-audio: loop · preload="none" · volume 0.22 (never precached in sw.js).
+   - #bgm-audio: loop · volume 0.22 (never precached in sw.js). v33: preload="auto"
+     and default preference ON — auto-starts on arrival, with a silent
+     first-gesture fallback when the browser blocks autoplay.
    - Any other <audio>/<video> starting to play (capture-phase 'play' listener)
      pauses the BGM at once and leaves it off until the visitor taps again.
+   - v33 — AUTO-START BGM (Felix #6793 "누군가가 접속하면 자동으로 켜지게 설정해")
    ========================================================================== */
 #bgm-audio { display: none; }
 #bgm-toggle {
@@ -6101,7 +6104,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 </div>
 
 <!-- ============ v32 — COZY CAFE-JAZZ BGM TOGGLE (assets/audio/bgm-cafe-jazz.mp3) ============ -->
-<audio id="bgm-audio" src="assets/audio/bgm-cafe-jazz.mp3" loop preload="none"></audio>
+<audio id="bgm-audio" src="assets/audio/bgm-cafe-jazz.mp3" loop preload="auto"></audio>
 <button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
   <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="bgm-label" aria-hidden="true"><span class="bgm-lbl-off">♪ BGM</span><span class="bgm-lbl-on">BGM ON</span></span>
@@ -9675,12 +9678,23 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <script>
-/* v32 — Cozy cafe-jazz BGM toggle + auto-pause when listening/news audio starts
+/* v33 — Auto-start cafe-jazz BGM on arrival (immediate + first-gesture fallback)
    Felix #6757: "첫번째 곡으로 배경에 입혀봐. 리스닝할 땐 자동 꺼지게."
-   · #bgm-toggle toggles #bgm-audio (loop, volume 0.22, preload="none").
-   · Preference: localStorage["felix_bgm_pref"] = 'on' | 'off'; when it was 'on'
-     a returning visitor gets a gentle start on their first tap — a rejected
-     play() promise is swallowed quietly (no console errors).
+   Felix #6793: "누군가가 접속하면 자동으로 켜지게 설정해"
+   · #bgm-toggle toggles #bgm-audio (loop, volume 0.22, preload="auto").
+   · Default preference for a visitor with no saved value is ON (felix_bgm_pref
+     === null → auto-start). An explicit 'off' (the pill was tapped off) is
+     respected on load and on every later tap.
+   · Attempt 1 — on load, if pref !== 'off' and no other media is playing,
+     call bgm.play(). Where the browser allows it, the pill turns BGM ON.
+   · Attempt 2 — if play() rejects (NotAllowedError on mobile), the rejection
+     is swallowed silently (zero console errors) and one-time capture
+     listeners (pointerdown, touchstart, click, keydown) stay on document. The
+     visitor's very first interaction anywhere starts the BGM — unless it is
+     the pill itself (its own click handles it) or an audio/video control (a
+     listening / news play button must not be talked over).
+   · Fallback listeners are dropped the moment playback succeeds, the visitor
+     turns BGM off, or another media element starts playing.
    · Capture-phase 'play' listener: ANY other <audio>/<video> (today's or an
      archived 1분귀트임 / 간밤의 뉴스 swapped in by the v26 date switcher, or a
      future clip) pauses the BGM immediately and leaves it off until the
@@ -9694,10 +9708,11 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   var PREF_KEY = 'felix_bgm_pref';
   var BGM_VOLUME = 0.22;
-  var interrupted = false;
+  var disarmFallback = null;
 
-  function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function prefOff() { return lsGet(PREF_KEY) === 'off'; }
 
   audio.volume = BGM_VOLUME;
   audio.loop = true;
@@ -9708,9 +9723,23 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
   }
 
+  function otherMediaPlaying() {
+    var els = doc.querySelectorAll('audio, video');
+    for (var i = 0; i < els.length; i++) {
+      var m = els[i];
+      if (m === audio) continue;
+      if (!m.paused && !m.ended) return true;
+    }
+    return false;
+  }
+
+  function dropFallback() {
+    if (disarmFallback) disarmFallback();
+  }
+
   function start(userInitiated) {
     audio.volume = BGM_VOLUME;
-    if (userInitiated) lsSet(PREF_KEY, 'on');
+    if (userInitiated) { dropFallback(); lsSet(PREF_KEY, 'on'); }
     var p;
     try { p = audio.play(); } catch (e) { paint(); return; }
     if (p && typeof p.then === 'function') {
@@ -9720,7 +9749,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   }
 
   function stop(saveOff) {
-    if (saveOff) lsSet(PREF_KEY, 'off');
+    if (saveOff) { dropFallback(); lsSet(PREF_KEY, 'off'); }
     try { audio.pause(); } catch (e) {}
     paint();
   }
@@ -9742,33 +9771,64 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     if (!t || t === audio) return;
     var tag = t.tagName;
     if (tag !== 'AUDIO' && tag !== 'VIDEO') return;
+    dropFallback(); /* never start BGM over media the visitor just began */
     if (!audio.paused) {
-      interrupted = true;
       try { audio.pause(); } catch (err) {}
       paint();
     }
   }, true);
 
-  /* — returning visitor who turned BGM on last time: gentle start on first gesture — */
-  if (lsGet(PREF_KEY) === 'on') {
-    (function armGentleStart() {
-      var done = false;
-      function kick(e) {
-        if (done) return;
-        done = true;
-        doc.removeEventListener('pointerdown', kick, true);
-        doc.removeEventListener('touchstart', kick, true);
-        doc.removeEventListener('keydown', kick, true);
-        if (interrupted) return;
-        var t = e && e.target;
-        if (t && t.closest && t.closest('#bgm-toggle')) return; /* the pill's own click starts it */
-        if (audio.paused) start(false);
+  /* — first-gesture fallback (armed only when the load-time play() was blocked) — */
+  function armFirstGesture() {
+    if (disarmFallback || prefOff()) return;
+    var done = false;
+    var starting = false;
+    var EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    function cleanup() {
+      if (done) return;
+      done = true;
+      EVENTS.forEach(function (ev) { doc.removeEventListener(ev, kick, true); });
+      disarmFallback = null;
+    }
+    function kick(e) {
+      if (done || starting) return;
+      if (prefOff()) { cleanup(); return; }
+      var t = e && e.target;
+      if (t && t.closest) {
+        if (t.closest('#bgm-toggle')) return;      /* the pill's own click handles it */
+        if (t.closest('audio, video')) return;     /* listening / news play button — leave BGM off */
       }
-      doc.addEventListener('pointerdown', kick, true);
-      doc.addEventListener('touchstart', kick, true);
-      doc.addEventListener('keydown', kick, true);
-    })();
+      if (otherMediaPlaying()) { cleanup(); return; }
+      if (!audio.paused) { cleanup(); return; }
+      starting = true;
+      var p;
+      try { p = audio.play(); } catch (err) { starting = false; return; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () { starting = false; cleanup(); paint(); },
+               function () { starting = false; paint(); }); /* still blocked → stay armed */
+      } else {
+        starting = false; cleanup(); paint();
+      }
+    }
+    disarmFallback = cleanup;
+    EVENTS.forEach(function (ev) { doc.addEventListener(ev, kick, true); });
   }
+
+  /* — Attempt 1: immediate autoplay on arrival (default preference = ON) — */
+  function autoStart() {
+    if (prefOff()) { paint(); return; }
+    if (otherMediaPlaying()) { paint(); return; }
+    var p;
+    try { p = audio.play(); } catch (e) { paint(); armFirstGesture(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { paint(); }, function () { paint(); armFirstGesture(); });
+    } else {
+      paint();
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', autoStart, { once: true });
+  else autoStart();
 
   /* — hide the pill whenever a modal / lightbox is open — */
   (function syncSuppressed() {
