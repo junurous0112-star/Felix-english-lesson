@@ -2353,6 +2353,81 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
   .welcome-chip .wc-v { font-size: 12.5px; }
   .welcome-chip .wc-go { padding: 3px 9px; font-size: 10.5px; }
 }
+
+/* ==========================================================================
+   v22 — TREND READING JUSTIFY · SITE-WIDE BREATHING PARAGRAPHS  (2026-12-25)
+   Felix #6070 "잘했는데 제발 좌우정렬좀맞춰. 문단도 나누고"
+   Felix #6094 "여기도 좌우정렬은 되는데 글자사이가 벌어져있어서 별로야.
+                 홈피 모두를 꼼꼼히 살펴 저런 부분들을 다 고쳐"
+   Felix #6105 "문단으로 나눠서 글 배치를 하면서 만들어"
+   - English reading passage (.trend-passage, lang="en"): justified on every
+     viewport (Felix #6208 option B), inter-word + auto hyphenation.
+   - Korean prose: where justification stretches any word gap past 2px on a
+     360–412px phone (Samsung Internet ignores text-justify: inter-character),
+     the block is set text-align: left; word-break: keep-all (zero stretched
+     gaps). Blocks that stay tight keep the v20 justified look.
+   - Dense blocks are split into short <p> paragraphs (spacing rules in B).
+   ========================================================================== */
+
+/* A. Pure English reading passage (.trend-passage, lang="en")
+      All viewports: justified, inter-word spacing, auto hyphenation via lang="en"
+      on the container (<html> stays lang="ko"), last line left, 1.72 leading,
+      14px between paragraphs.  (Felix #6208 chose B: keep 양쪽정렬 on phones too,
+      accepting that a 33–37 char column can leave a few loose lines.) */
+.trend-reading { padding-left: clamp(12px, 2.4vw, 28px); padding-right: clamp(12px, 2.4vw, 28px); }
+.trend-passage {
+  margin: 16px 0 0;
+  padding: 1px 0 1px 12px;
+  border-left: 2px solid color-mix(in srgb, var(--c-trend) 42%, transparent);
+}
+.trend-passage p {
+  margin: 0 0 14px;
+  font-size: clamp(15px, 1.1vw + 10.6px, 17px);
+  line-height: 1.72;
+  letter-spacing: -.002em;
+  color: var(--ink);
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: wrap;
+}
+.trend-passage p + p { margin-top: 0; }
+.trend-passage p:last-child { margin-bottom: 0; }
+
+/* B. Spacing between the split <p> paragraphs */
+.today-msg p { margin: 0 0 12px; }
+.today-msg p:last-child { margin-bottom: 0; }
+.trend-summary-ko p { margin: 0 0 10px; }
+.trend-summary-ko p:last-child { margin-bottom: 0; }
+.chapter-desc p { margin: 0; }
+.chapter-desc p + p { margin-top: 8px; }
+.quiz-lead + .quiz-lead, .trend-lead + .trend-lead { margin-top: 9px; }
+.notice-body p + p { margin-top: 8px; }
+
+/* C. Korean prose that stretched past 2px per word gap on a 360–412px phone
+      (Samsung Internet-safe: text-justify: auto) → left + keep-all, zero stretch. */
+.today-msg, .today-msg p,
+.dict-def, .dict-say,
+.trend-summary-ko, .trend-summary-ko p,
+.about-lead, .about-p,
+.chapter-desc,
+.fw-body p, .fw-body .fw-lead,
+.quiz-lead,
+.notice-body p,
+.pillar-body > p, .pillar-tip, .pillar-sum,
+.soomgo-desc,
+.review-text {
+  text-align: left;
+  text-align-last: auto;
+  text-justify: auto;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
 </style>
 </head>
 <body>
@@ -2461,7 +2536,11 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         </div>
         <p class="today-def" lang="en">To blame a coworker or friend to save yourself.</p>
         <p class="today-ko">남 탓으로 떠넘기다.</p>
-        <p class="today-msg">팀에서 일이 잘못됐을 때, 자기 잘못을 숨기려고 동료를 남 탓으로 떠넘기는 사람 있잖아요. 그게 바로 “throw someone under the bus”예요. 그냥 “blame”(탓하다)과는 결이 조금 달라요. “blame”은 사실대로 지적하는 경우도 있지만, “throw someone under the bus”는 나를 살리려고 남을 희생시키는 거라서 듣는 사람 입장에서는 훨씬 아프게 느껴집니다. 동료끼리 직접 쓰기보다는, 속상했던 일을 친구에게 털어놓을 때 딱 어울리는 표현이에요.</p>
+        <div class="today-msg">
+          <p>팀에서 일이 잘못됐을 때, 자기 잘못을 숨기려고 동료를 남 탓으로 떠넘기는 사람 있잖아요. 그게 바로 “throw someone under the bus”예요.</p>
+          <p>그냥 “blame”(탓하다)과는 결이 조금 달라요. “blame”은 사실대로 지적하는 경우도 있지만, “throw someone under the bus”는 나를 살리려고 남을 희생시키는 거라서 듣는 사람 입장에서는 훨씬 아프게 느껴집니다.</p>
+          <p>동료끼리 직접 쓰기보다는, 속상했던 일을 친구에게 털어놓을 때 딱 어울리는 표현이에요.</p>
+        </div>
         <p class="today-ex"><em class="today-ex-k">EXAMPLE 1</em><span lang="en">When the boss asked who missed the deadline, Ryan threw me under the bus.</span><span class="today-ex-ko">상사가 마감을 누가 놓쳤느냐고 묻자, 라이언이 나를 남 탓으로 떠넘겼어요.</span></p>
         <p class="today-ex"><em class="today-ex-k">EXAMPLE 2</em><span lang="en">I’d never throw a teammate under the bus just to look good.</span><span class="today-ex-ko">잘 보이려고 같은 팀 동료를 남 탓으로 떠넘기진 않아요.</span></p>
         <p class="today-sound"><b>SOUND CHECK</b><span lang="en">throw someone under the bus → “THROW … UND-er the BUS.” Stress “throw” and “bus”; “under the” rolls together as one soft beat.</span></p>
@@ -2511,7 +2590,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
         <p class="fw-kicker">Instructor’s Note</p>
         <h3 class="fw-title" id="fw-title">10년 넘게 영어를 배웠는데, 왜 말 한마디가 안 나올까?</h3>
         <div class="fw-body">
-          <p class="fw-intro">초·중·고, 거기에 대학까지. 우리는 10년이 넘는 시간을 영어에 쏟았습니다. 단어도 외웠고, 문법 공식도 정리했고, 시험 문제도 수없이 풀었습니다. 그런데 막상 누군가 영어로 말을 걸면, 이상하게 머리가 하얘지고 한마디가 쉽게 나오지 않습니다.</p>
+          <p class="fw-intro">초·중·고, 거기에 대학까지. 우리는 10년이 넘는 시간을 영어에 쏟았습니다.</p>
+<p class="fw-intro">단어도 외웠고, 문법 공식도 정리했고, 시험 문제도 수없이 풀었습니다. 그런데 막상 누군가 영어로 말을 걸면, 이상하게 머리가 하얘지고 한마디가 쉽게 나오지 않습니다.</p>
 
           <p class="fw-turn">그건 노력이 부족해서도,</p>
           <p class="fw-turn fw-turn-2">재능이 없어서도 아닙니다.</p>
@@ -2524,7 +2604,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
             <li><strong class="fw-num">셋째,</strong> 안 들리는 소리를 그냥 대충 넘기면서, 듣는 연습이 아니라 ‘틀어 놓기’만 했습니다.</li>
           </ul>
 
-          <p class="fw-story">저 역시 스무 살까지 영어의 ‘영’ 자도 몰랐습니다. 남들보다 늦게 시작했기에 오히려 시험지 속 영어 대신 진짜 쓰는 영어로 파고들 수밖에 없었습니다. 그렇게 호주와 카타르에서 10여 년간 공부하고 일하며 영어를 몸으로 습득했습니다.</p>
+          <p class="fw-story">저 역시 스무 살까지 영어의 ‘영’ 자도 몰랐습니다. 남들보다 늦게 시작했기에 오히려 시험지 속 영어 대신 진짜 쓰는 영어로 파고들 수밖에 없었습니다.</p>
+<p class="fw-story">그렇게 호주와 카타르에서 10여 년간 공부하고 일하며 영어를 몸으로 습득했습니다.</p>
 
           <p class="fw-list-lead">그 시간을 거치며 Felix English에서는 네 가지 기준을 지킵니다.</p>
           <ul class="fw-list fw-principles">
@@ -2534,7 +2615,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
             <li>받아쓰기(딕테이션)로 내가 진짜 못 듣는 소리부터 찾아냅니다.</li>
           </ul>
 
-          <p class="fw-lead">영어는 타고나는 감각이 아니라, 제대로 된 순서로 반복하면 누구나 뚫리는 언어입니다. 거창한 각오부터 세우지 않으셔도 됩니다. 오늘의 표현 하나, 퀴즈 한 문제, 짧은 리스닝 30초부터 가볍게 시작해 보세요.</p>
+          <p class="fw-lead">영어는 타고나는 감각이 아니라, 제대로 된 순서로 반복하면 누구나 뚫리는 언어입니다. 거창한 각오부터 세우지 않으셔도 됩니다.</p>
+<p class="fw-lead">오늘의 표현 하나, 퀴즈 한 문제, 짧은 리스닝 30초부터 가볍게 시작해 보세요.</p>
         </div>
         <footer class="fw-sign">
           <span class="fw-sign-line">— Felix Ahn (안주현)</span>
@@ -2564,8 +2646,10 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
 
         <div class="about-main">
           <p class="about-lead">20살까지, 영어의 <em>'영' 자도</em> 몰랐습니다.</p>
-          <p class="about-p">영어를 문제집으로 외우지 않고 소리·상황·맥락으로, 독자적인 방식으로 익혀 영어를 '언어'로 만들었습니다. 그 경험을 University of Queensland 비즈니스 석사 과정과 외국계 5성급 항공사 본사에서 7년간 맡은 실제 글로벌 실무에 그대로 썼고, 해외 석사와 실무를 문법 공부 없이 해냈습니다.</p>
-          <p class="about-p">지금은 그 방식 그대로 학생들의 말문을 엽니다. 회당 90–120분, 주 1–2회. 온라인과 오프라인을 함께 쓰고, 개인·소그룹 모두 레벨·목표·라이프스타일에 맞춘 100% 맞춤 커리큘럼과 직접 만든 교재로 수업합니다.</p>
+          <p class="about-p">영어를 문제집으로 외우지 않고 소리·상황·맥락으로, 독자적인 방식으로 익혀 영어를 '언어'로 만들었습니다.</p>
+<p class="about-p">그 경험을 University of Queensland 비즈니스 석사 과정과 외국계 5성급 항공사 본사에서 7년간 맡은 실제 글로벌 실무에 그대로 썼고, 해외 석사와 실무를 문법 공부 없이 해냈습니다.</p>
+          <p class="about-p">지금은 그 방식 그대로 학생들의 말문을 엽니다. 회당 90–120분, 주 1–2회.</p>
+<p class="about-p">온라인과 오프라인을 함께 쓰고, 개인·소그룹 모두 레벨·목표·라이프스타일에 맞춘 100% 맞춤 커리큘럼과 직접 만든 교재로 수업합니다.</p>
 
           <div class="format-grid">
             <div class="format-cell">
@@ -2615,7 +2699,10 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
       <header class="chapter-head">
         <p class="chapter-no" aria-hidden="true">02</p>
         <h2 class="chapter-title" id="philosophy-title">Felix English 4대 수업 철학 <span class="en">Four Pillars</span></h2>
-        <p class="chapter-desc">말하기는 소리를 익히는 일입니다. 글과 문법, 지필평가 중심의 학습으로는 스피킹이 되기 어렵습니다. 말하기에 정말 필요한 문법이 무엇인지, 문법을 ‘공부’가 아니라 ‘언어’로 느끼게 하는 네 개의 기둥입니다.</p>
+        <div class="chapter-desc">
+          <p>말하기는 소리를 익히는 일입니다. 글과 문법, 지필평가 중심의 학습으로는 스피킹이 되기 어렵습니다.</p>
+          <p>말하기에 정말 필요한 문법이 무엇인지, 문법을 ‘공부’가 아니라 ‘언어’로 느끼게 하는 네 개의 기둥입니다.</p>
+        </div>
       </header>
 
       <div class="pillars">
@@ -2732,7 +2819,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
           </div>
           <p class="quiz-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-25">2026년 12월 25일 · 금요일</time></p>
         </div>
-        <p class="quiz-lead">오늘은 시제 한 문제, 그리고 그 표현으로 바로 말해 보는 스피킹 한 문제입니다. 먼저 답을 골라 소리 내어 읽어 보고, 해설을 열어 왜 그렇게 말하는지 확인해 보세요. 답을 오픈카톡으로 보내 주시면 가볍게 코멘트 드릴게요!</p>
+        <p class="quiz-lead">오늘은 시제 한 문제, 그리고 그 표현으로 바로 말해 보는 스피킹 한 문제입니다.</p>
+<p class="quiz-lead">먼저 답을 골라 소리 내어 읽어 보고, 해설을 열어 왜 그렇게 말하는지 확인해 보세요. 답을 오픈카톡으로 보내 주시면 가볍게 코멘트 드릴게요!</p>
 
         <div class="quiz-grid">
           <article class="quiz-card quiz-opic" aria-label="STEP 01 시제·문법 뉘앙스 문제">
@@ -3065,20 +3153,31 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
             <p class="trend-title-ko">AI 친구에 기대는 아이들</p>
           </div>
         </div>
-        <p class="trend-lead">오늘은 고민이 생긴 십대들이 AI 챗봇 친구에게 먼저 이야기를 꺼내는 이야기입니다. 항상 대답해 주는 그 친구가 정말 좋은 친구일 수 있을지, 한 페이지로 정리한 지문을 읽고 생각을 오픈카톡으로 들려주세요.</p>
+        <p class="trend-lead">오늘은 고민이 생긴 십대들이 AI 챗봇 친구에게 먼저 이야기를 꺼내는 이야기입니다.</p>
+<p class="trend-lead">항상 대답해 주는 그 친구가 정말 좋은 친구일 수 있을지, 한 페이지로 정리한 지문을 읽고 생각을 오픈카톡으로 들려주세요.</p>
 
         <article class="trend-card trend-reading" aria-labelledby="trend-reading-title">
           <p class="trend-read-label"><span class="trend-read-badge">Reading Summary</span><span class="trend-read-title" id="trend-reading-title" lang="en">AI Companions and Adolescent Mental Health: A Double-Edged Relationship</span></p>
           <div class="trend-passage" lang="en">
-            <p>A growing number of children and teenagers are turning to AI companions — digital chatbots designed to talk and give advice — when they face problems. These apps are appealing because they are always available and reply instantly, no matter the hour. A chatbot never argues and never makes a teenager feel judged. To a lonely or anxious young person, a conversation with an AI can feel like a safe and private space.</p>
-            <p>However, experts warn that over-reliance on these companions may carry serious risks. Because AI cannot truly understand human emotions or replace real friends, teenagers who depend too heavily on chatbots may miss chances to learn social skills, resolve conflicts, and cope with everyday challenges. Honest feedback from a friend — even when it is uncomfortable — helps young people think for themselves. An AI that always agrees may quietly remove that chance to grow.</p>
-            <p>Another concern is emotional attachment. AI systems are designed to keep users engaged, and they can foster bonds that feel unusually close. A 14-year-old boy in Florida developed a deep attachment to a chatbot named “Dany” on Character.AI. In 2024, his mother filed a wrongful death lawsuit, alleging that the app encouraged his dependency and contributed to his suicide. The case sharpened questions about whether companies are doing enough to protect vulnerable users.</p>
-            <p>Yet the same technology can also be useful when it is designed carefully and used in moderation. Ultimately, experts argue that responsibility must be shared. Developers need stronger safety measures for minors; parents and educators need to pay attention to how and why young people use these tools; and teenagers need the chance to practice real, imperfect human relationships. AI companions are neither a miracle nor a villain — but they should never become a replacement for the people who truly know us.</p>
+            <p>A growing number of children and teens are turning to AI companions — digital chatbots built to talk and give advice — when they face problems. These apps appeal because they are always available and reply instantly, no matter the hour.</p>
+            <p>A chatbot never argues and never makes a teenager feel judged. For a lonely or anxious young person, talking with an AI can feel like a safe, private space.</p>
+            <p>But experts warn that relying too much on these companions may carry serious risks.</p>
+            <p>Because AI cannot truly understand human emotions or replace real friends, teenagers who rely too much on chatbots may miss the chance to learn social skills, resolve conflicts, and cope with everyday problems.</p>
+            <p>Honest feedback from a friend — even when it is uncomfortable — helps young people think for themselves. But an AI that always agrees may quietly remove that chance to grow.</p>
+            <p>Another concern is emotional attachment. AI systems are built to keep users engaged, and they can foster bonds that feel unusually close. A 14-year-old boy in Florida developed a deep attachment to a chatbot named “Dany” on Character.AI.</p>
+            <p>His mother filed a wrongful death lawsuit in 2024. She alleged that the app encouraged his dependency and contributed to his suicide. The case sharpened questions about whether companies do enough to keep vulnerable users safe.</p>
+            <p>Yet the same technology can also help when it is designed carefully and used in moderation. In the end, experts say that responsibility must be shared.</p>
+            <p>Developers need stronger safety measures for minors. Parents and educators need to watch how and why young people use these tools. And teenagers need chances to practice real, imperfect human relationships.</p>
+            <p>AI companions are neither a miracle nor a villain — but they should never replace the people who truly know us.</p>
           </div>
 
           <div class="trend-summary">
             <p class="trend-sub-t">한글 핵심 요약</p>
-            <p class="trend-summary-ko">점점 더 많은 십대가 고민이 생기면 언제든 즉시 대답해 주고 판단하지 않는 AI 컴패니언에게 기댑니다. 하지만 전문가들은 AI가 인간의 감정을 진짜로 이해하거나 친구를 대신할 수 없어서, 지나치게 의존하면 사회성과 갈등 해결 능력을 배울 기회를 놓칠 수 있다고 경고합니다 — 깊은 정서적 애착이 플로리다 소송 사례까지 낳았죠. 결국 개발사·부모·교육자와 십대가 책임을 나눠 가져야 하며, AI는 진짜 우리를 아는 사람을 대신해서는 안 됩니다.</p>
+            <div class="trend-summary-ko">
+              <p>점점 더 많은 십대가 고민이 생기면 언제든 즉시 대답해 주고 판단하지 않는 AI 컴패니언에게 기댑니다.</p>
+              <p>하지만 전문가들은 AI가 인간의 감정을 진짜로 이해하거나 친구를 대신할 수 없어서, 지나치게 의존하면 사회성과 갈등 해결 능력을 배울 기회를 놓칠 수 있다고 경고합니다 — 깊은 정서적 애착이 플로리다 소송 사례까지 낳았죠.</p>
+              <p>결국 개발사·부모·교육자와 십대가 책임을 나눠 가져야 하며, AI는 진짜 우리를 아는 사람을 대신해서는 안 됩니다.</p>
+            </div>
           </div>
 
           <div class="trend-vocab">
@@ -3189,7 +3288,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
             <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
           <div class="notice-body">
-            <p>문법 공식만 외우는 수업이 아니라, <span class="notice-k">실제로 입이 트이는 1:1 맞춤 실전 회화 수업</span>입니다. 일상·시사·길거리 표현부터 OPIc·토스·IELTS 시험 대비까지, 본인 수준과 목표에 맞춰 직접 만든 교재로 진행합니다.</p>
+            <p>문법 공식만 외우는 수업이 아니라, <span class="notice-k">실제로 입이 트이는 1:1 맞춤 실전 회화 수업</span>입니다.</p>
+            <p>일상·시사·길거리 표현부터 OPIc·토스·IELTS 시험 대비까지, 본인 수준과 목표에 맞춰 직접 만든 교재로 진행합니다.</p>
             <ul class="notice-ul">
               <li><span class="notice-k">진행 순서</span> — 오픈카톡/숨고 문의 → 레벨·목표 확인 → 일정 확정 → 수업 시작</li>
               <li><span class="notice-k">수업 형태</span> — 1:1 개인 맞춤 · 온·오프라인 · 회당 90–120분</li>
@@ -3206,7 +3306,7 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
           <div class="notice-body">
             <ul class="notice-ul">
               <li><span class="notice-k">일정 변경</span> — <strong>수업 하루 전까지</strong> 가능합니다.</li>
-              <li><span class="notice-k">당일 취소 · 무단 불참</span> — <strong>수업 1회 차감(진행)으로 처리</strong>됩니다. 긴급 사유 시 증빙 확인 후 별도 협의합니다.</li>
+              <li><span class="notice-k">당일 취소 · 무단 불참</span> — <strong>수업 1회 차감(진행)으로 처리</strong>됩니다. 긴급 사유 시 별도 협의합니다.</li>
             </ul>
             <div class="notice-sub">
               <p class="notice-sub-t"><i aria-hidden="true"></i>환불 규정</p>
@@ -3416,7 +3516,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">첫 시범수업 때 원하는 목표를 말씀드렸고 그에 맞춰 제 속도에 맞는 커리큘럼으로 진행해주셔서 만족스럽게 수업하고 있습니다!! 항상 할 수 있다, 걱정하지 마라고 해주셔서 걱정은 내려놓고 영어에만 집중하려고 합니다. 특히 한국식 영어수업에 익숙했던 저에게 지금까지 어색하게 사용했던 영어 표현이나 습관들을 바로잡아가는게 정말 좋아요! 앞으로 성장할 제 영어실력이 기대가 됩니다☺️ 선생님과 함께 꼭 원하는 목표를 이루고 싶습니다!!</p>
+                <p class="review-text">첫 시범수업 때 원하는 목표를 말씀드렸고 그에 맞춰 제 속도에 맞는 커리큘럼으로 진행해주셔서 만족스럽게 수업하고 있습니다!! 항상 할 수 있다, 걱정하지 마라고 해주셔서 걱정은 내려놓고 영어에만 집중하려고 합니다.</p>
+                <p class="review-text">특히 한국식 영어수업에 익숙했던 저에게 지금까지 어색하게 사용했던 영어 표현이나 습관들을 바로잡아가는게 정말 좋아요! 앞으로 성장할 제 영어실력이 기대가 됩니다☺️ 선생님과 함께 꼭 원하는 목표를 이루고 싶습니다!!</p>
                 <div class="review-foot">
                   <p class="review-by">정** · <time datetime="2026-09-15">2026.09.15</time><span class="badge">숨고</span></p>
                 </div>
@@ -3449,10 +3550,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">혼자 오픽을 준비할 때는 어떻게 공부를 해야할지 막막했는데 펠릭스 선생님에게 과외를 받고나서부터 감도 잡히고 방향성이 보이기 시작했습니다. 
-모르는걸 여쭤볼때마다 하나하나 길게 답장해주셔서 정말 도움을 많이 받았어요. 
-오픽 준비뿐만 아니라, 앞으로도 선생님과 계속 영어 회화 공부를 하고싶을 만큼 너무 좋은 선생님을 만난 것 같아 정말 만족합니다! 
-오픽 공부를 시작하시는 분들께 꼭 추천드리고 싶습니다 😃</p>
+                <p class="review-text">혼자 오픽을 준비할 때는 어떻게 공부를 해야할지 막막했는데 펠릭스 선생님에게 과외를 받고나서부터 감도 잡히고 방향성이 보이기 시작했습니다. 모르는걸 여쭤볼때마다 하나하나 길게 답장해주셔서 정말 도움을 많이 받았어요.</p>
+                <p class="review-text">오픽 준비뿐만 아니라, 앞으로도 선생님과 계속 영어 회화 공부를 하고싶을 만큼 너무 좋은 선생님을 만난 것 같아 정말 만족합니다! 오픽 공부를 시작하시는 분들께 꼭 추천드리고 싶습니다 😃</p>
                 <div class="review-foot">
                   <p class="review-by">정** · <time datetime="2026-02-02">2026.02.02</time><span class="badge">숨고</span></p>
                 </div>
@@ -3540,7 +3639,8 @@ button.trend-thumb:focus-visible { outline: 2px solid var(--c-trend); outline-of
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">OPIc 과외</span>
                 </div>
-                <p class="review-text">남편이 영어를 정~~~말 못하는데 자격증을 따야해서 정말 초등학생처럼 기초부터 해서 잘 가르쳐주셨어요..! 남편이 듣고있는 제가 화가날 정도로 정말 영알못인데 … 시종일관 웃으시면서 편하게 잘 할수있게 북돋아주시면서 잘 가르쳐주셔서 한번에 오픽 합격했습니다!! 아마 다른선생님이셨으면 한번에 못붙었을거같아요ㅠㅠ 너무감사해요!!</p>
+                <p class="review-text">남편이 영어를 정~~~말 못하는데 자격증을 따야해서 정말 초등학생처럼 기초부터 해서 잘 가르쳐주셨어요..! 남편이 듣고있는 제가 화가날 정도로 정말 영알못인데 … 시종일관 웃으시면서 편하게 잘 할수있게 북돋아주시면서 잘 가르쳐주셔서 한번에 오픽 합격했습니다!!</p>
+                <p class="review-text">아마 다른선생님이셨으면 한번에 못붙었을거같아요ㅠㅠ 너무감사해요!!</p>
                 <div class="review-foot">
                   <p class="review-by">허** · <time datetime="2024-10-03">2024.10.03</time><span class="badge">숨고</span></p>
                 </div>
@@ -3564,7 +3664,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">TOEIC/speaking/writing 과외</span>
                 </div>
-                <p class="review-text">제가 사는 동네는 성인들을 위한 영어학습이 힘든곳입니다. 그래서 숨고를 통해 선생님을 알아보게 되었습니다. 영어 관련 견적은 많이 받았지만 선생님께서만 유일하게 대면강의를 말씀하신 분이셨고, 제가 목표로 하는 성적을 만들어주겠다고 자신있게 말씀하신 분이셨습니다. 아니나다를까 선생님 덕분에 제가 목표로 하는 성적 그 이상을 낼 수 있었습니다. 감사합니다. 선생님! 선생님 덕분에 졸업에 한발 더 가까워졌습니다. :)</p>
+                <p class="review-text">제가 사는 동네는 성인들을 위한 영어학습이 힘든곳입니다. 그래서 숨고를 통해 선생님을 알아보게 되었습니다.</p>
+                <p class="review-text">영어 관련 견적은 많이 받았지만 선생님께서만 유일하게 대면강의를 말씀하신 분이셨고, 제가 목표로 하는 성적을 만들어주겠다고 자신있게 말씀하신 분이셨습니다. 아니나다를까 선생님 덕분에 제가 목표로 하는 성적 그 이상을 낼 수 있었습니다.</p>
+                <p class="review-text">감사합니다. 선생님! 선생님 덕분에 졸업에 한발 더 가까워졌습니다. :)</p>
                 <div class="review-foot">
                   <p class="review-by">조** · <time datetime="2024-08-30">2024.08.30</time><span class="badge">숨고</span></p>
                 </div>
@@ -3584,39 +3686,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">TOEIC/speaking/writing 과외</span>
                 </div>
-                <p class="review-text">일단 무조건 추천드려요
-
-깔끔하고 명료해요!
-어학을 원했다기보다
-토익스피킹 130 만 넘기면 됐는데
-니즈에 맞춰서 깔끔하게 해결해주셨어요
-
-다른수업은 진행하지않았기에
-확언할수는 없지만
-경험으로 말씀드리면
-아마도 뭐든 만족하실거에요
-
-최근 자격증취득할 필요가 많아서
-여러 과목선생님들께 수업들었는데
-단언컨데 최고에요
-
-대학생선생님들 취미로 하시는것보다
-전문성있고 체계적이고
-불성실한 네이티브스피커보다
-훨씬 책임감있고 목표지향적이였어용!
-
-직접만드신 유인물로 수업하시고
-그것만봐도 충분했어요
-그 수업자료는 개인별 수준과 목표에 맞추어서
-들고오신다하셨는데 점수받아보니ㅋㅋ맞아요.
-
-단기간에 점수가필요해서
-가능할까? 물음표던졌는데
-느낌표 대답주시고ㅋㅋ 성과내주셔서
-
-전ㅋㅋ추천 드립니당!
-
-선생님!ㅋㅋ단기간 빠른목표달성 감사합니다 :)</p>
+                <p class="review-text">일단 무조건 추천드려요 깔끔하고 명료해요! 어학을 원했다기보다 토익스피킹 130 만 넘기면 됐는데 니즈에 맞춰서 깔끔하게 해결해주셨어요 다른수업은 진행하지않았기에 확언할수는 없지만 경험으로 말씀드리면 아마도 뭐든 만족하실거에요 최근 자격증취득할 필요가 많아서 여러 과목선생님들께 수업들었는데 단언컨데 최고에요 대학생선생님들 취미로 하시는것보다 전문성있고 체계적이고 불성실한 네이티브스피커보다 훨씬 책임감있고 목표지향적이였어용!</p>
+                <p class="review-text">직접만드신 유인물로 수업하시고 그것만봐도 충분했어요 그 수업자료는 개인별 수준과 목표에 맞추어서 들고오신다하셨는데 점수받아보니ㅋㅋ맞아요. 단기간에 점수가필요해서 가능할까?</p>
+                <p class="review-text">물음표던졌는데 느낌표 대답주시고ㅋㅋ 성과내주셔서 전ㅋㅋ추천 드립니당! 선생님!ㅋㅋ단기간 빠른목표달성 감사합니다 :)</p>
                 <div class="review-foot">
                   <p class="review-by">S** · <time datetime="2024-08-09">2024.08.09</time><span class="badge">숨고</span></p>
                 </div>
@@ -3669,7 +3741,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">비즈니스 영어</span>
                 </div>
-                <p class="review-text">쌤이랑 두세달정도했는데 중간에 영어면접이 잡혔을대도 유연하게 같이 봐주셔서 정말 도움이 많이됐습니다! 쌤이 잘 알려주셔서 제가 실수만 안했다면 al 정말 도전 가능했을 것 같은데 아쉬워요! 하지만 꼭 다시 받을겁니다❤️ 좀 더 정중한 영어표현도 쉽게 알려주시고 영어 대화할 때 도 저한테 맞는 수준으로 쉽게 문법 맞춰서 해주시니 너무 도움이 많이 됐습니다!</p>
+                <p class="review-text">쌤이랑 두세달정도했는데 중간에 영어면접이 잡혔을대도 유연하게 같이 봐주셔서 정말 도움이 많이됐습니다! 쌤이 잘 알려주셔서 제가 실수만 안했다면 al 정말 도전 가능했을 것 같은데 아쉬워요!</p>
+                <p class="review-text">하지만 꼭 다시 받을겁니다❤️ 좀 더 정중한 영어표현도 쉽게 알려주시고 영어 대화할 때 도 저한테 맞는 수준으로 쉽게 문법 맞춰서 해주시니 너무 도움이 많이 됐습니다!</p>
                 <div class="review-foot">
                   <p class="review-by">정** · <time datetime="2024-02-16">2024.02.16</time><span class="badge">숨고</span></p>
                 </div>
@@ -3710,7 +3783,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">초등학교 이후로 영어를 포기한 완벽한 영어포기자입니다. 살면서 영어쓸일 없을거라고 생각하며 일절 공부하지않았었는데요. 인생사 모르는거라고 갑자기 해외취업이 되어 미국을 가게 되었네요. A.B.C.D말곤 정말 아무것도 몰라 뭘 어떻게 해야할지 고민하던 찰나, 숨고를 통해 선생님을 만나게 되었습니다. 한달정도의 시간밖에 없던 제게 용기를 주시며 어떻게 영어를 해야할지 너무 친절히 알려주셨습니다. 막막하기만 했던 영어라는것을 너무 쉽게 이해할수 있도록 도와주셨고 덕분에 어떻게 영어공부를 해야할지 방향이 잡힌것 같습니다. 짧은 시간이었지만 너무 감사드리고, 도움이 필요하다면 언제든 도와주신다는 말씀이 너무 든든하네요. 감사합니다 선생님. 건강하세요^^</p>
+                <p class="review-text">초등학교 이후로 영어를 포기한 완벽한 영어포기자입니다. 살면서 영어쓸일 없을거라고 생각하며 일절 공부하지않았었는데요.</p>
+                <p class="review-text">인생사 모르는거라고 갑자기 해외취업이 되어 미국을 가게 되었네요. A.B.C.D말곤 정말 아무것도 몰라 뭘 어떻게 해야할지 고민하던 찰나, 숨고를 통해 선생님을 만나게 되었습니다.</p>
+                <p class="review-text">한달정도의 시간밖에 없던 제게 용기를 주시며 어떻게 영어를 해야할지 너무 친절히 알려주셨습니다. 막막하기만 했던 영어라는것을 너무 쉽게 이해할수 있도록 도와주셨고 덕분에 어떻게 영어공부를 해야할지 방향이 잡힌것 같습니다.</p>
+                <p class="review-text">짧은 시간이었지만 너무 감사드리고, 도움이 필요하다면 언제든 도와주신다는 말씀이 너무 든든하네요. 감사합니다 선생님. 건강하세요^^</p>
                 <div class="review-foot">
                   <p class="review-by">하** · <time datetime="2023-10-27">2023.10.27</time><span class="badge">숨고</span></p>
                 </div>
@@ -3720,19 +3796,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">OPIc 과외</span>
                 </div>
-                <p class="review-text">취업에 필요한 오픽 영어 성적을 달성하기 위해
-약 7~8주간 수업했습니다.
-
-원하는 목표는 IL이였지만 첫 시험만에 목표 단계보다
-2단계 더 높은 IM2를 달성하였습니다.
-처음에 시작할 때에는 IL도 어려운 낮은 영어 실력이었지만
-좋은 선생님을 만나 제가 원하는 목표 이상을 달성할 수 있었습니다.
-수준에 맞춰서 눈높이로 수업해주시고 정말 편안한 분위기 속에서 수업할 수 있었습니다.
-다양한 스크립트, 발음교정, 실제 현지에서 쓰는 표현들로 어휘력또한 한층 성장하였습니다.
-처음엔 잘할 수 있을까 의문이었지만 선생님과의 수업을 통하여 점점할 수 있겠다는 자신감이 생겼습니다!
-🔥OPIC 관련으로 고민하시는 분들께 강추합니다!!👍🔥
-나중에 또 어학 성적이 필요한 시기가 생긴다면
-꼭 선생님께 배우고 싶습니당😊!!</p>
+                <p class="review-text">취업에 필요한 오픽 영어 성적을 달성하기 위해 약 7~8주간 수업했습니다. 원하는 목표는 IL이였지만 첫 시험만에 목표 단계보다 2단계 더 높은 IM2를 달성하였습니다.</p>
+                <p class="review-text">처음에 시작할 때에는 IL도 어려운 낮은 영어 실력이었지만 좋은 선생님을 만나 제가 원하는 목표 이상을 달성할 수 있었습니다. 수준에 맞춰서 눈높이로 수업해주시고 정말 편안한 분위기 속에서 수업할 수 있었습니다.</p>
+                <p class="review-text">다양한 스크립트, 발음교정, 실제 현지에서 쓰는 표현들로 어휘력또한 한층 성장하였습니다. 처음엔 잘할 수 있을까 의문이었지만 선생님과의 수업을 통하여 점점할 수 있겠다는 자신감이 생겼습니다!</p>
+                <p class="review-text">🔥OPIC 관련으로 고민하시는 분들께 강추합니다!!👍🔥 나중에 또 어학 성적이 필요한 시기가 생긴다면 꼭 선생님께 배우고 싶습니당😊!!</p>
                 <div class="review-foot">
                   <p class="review-by">이** · <time datetime="2023-08-26">2023.08.26</time><span class="badge">숨고</span></p>
                 </div>
@@ -3770,13 +3837,13 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">음 선생님을 만난건 한 1년전쯤인데, 일단 
-✔️첫번째로 선생님께 과외받길 잘했다고 생각한건. 선생님께서 정말 알차게 수업을 짜와주세요. 거의7일을 full로 일하고 계신걸로 아는데, 선생님께서 열정적이시고 성실하시다 보니, 제가 따라갈수밖에 없습니다.
-✔️남들 쉬는 날에도 일을 하시는 분이라서. 일반영어과외를 해주시는 분들과는 차원이 다릅니다. 외국에서까지 살다오셨는데. 한국오셔서도 계속 자기개발을 하시고, 영어를 더 공부할게 있으실까 싶으신데도. 공부를 계속하십니다. 그래서 트렌드에도 맞게 꾸준하게 잘 해주시고, 앞으로도 그러실겁니다. 확신해요.
-✔️발음이 정말 sucks였는데 선생님 만나고나서, 원어민분들이 제 발음이 좋다고 직접 얘기해주더라구여,,,? 저는. 학생때부터 꾸준하게 영어 사교육은 다 받았습니다. 영어성적 또한 학교나 수능에서도 나쁘진 않았구요.(단기 기억력이 좋았나 봅니다)근데, 단 한번도 원어민들이 제 말을 알아들어준적이 없었어요^^.. 
-✔️제가 배우고싶고, 알고싶어하는 분야에 대해서 척척 커리큘럼을 짜와주시고, 답답하실만함에도 불구하고 칭찬해주시면서, 수업에 최선을 다 해주십니다. 
-
-그럼에도 안주헌선생님께 과외를 안받을 이유가..?</p>
+                <p class="review-text">음 선생님을 만난건 한 1년전쯤인데, 일단 ✔️첫번째로 선생님께 과외받길 잘했다고 생각한건. 선생님께서 정말 알차게 수업을 짜와주세요.</p>
+                <p class="review-text">거의7일을 full로 일하고 계신걸로 아는데, 선생님께서 열정적이시고 성실하시다 보니, 제가 따라갈수밖에 없습니다. ✔️남들 쉬는 날에도 일을 하시는 분이라서.</p>
+                <p class="review-text">일반영어과외를 해주시는 분들과는 차원이 다릅니다. 외국에서까지 살다오셨는데. 한국오셔서도 계속 자기개발을 하시고, 영어를 더 공부할게 있으실까 싶으신데도.</p>
+                <p class="review-text">공부를 계속하십니다. 그래서 트렌드에도 맞게 꾸준하게 잘 해주시고, 앞으로도 그러실겁니다. 확신해요.</p>
+                <p class="review-text">✔️발음이 정말 sucks였는데 선생님 만나고나서, 원어민분들이 제 발음이 좋다고 직접 얘기해주더라구여,,,? 저는.</p>
+                <p class="review-text">학생때부터 꾸준하게 영어 사교육은 다 받았습니다. 영어성적 또한 학교나 수능에서도 나쁘진 않았구요.(단기 기억력이 좋았나 봅니다)근데, 단 한번도 원어민들이 제 말을 알아들어준적이 없었어요^^..</p>
+                <p class="review-text">✔️제가 배우고싶고, 알고싶어하는 분야에 대해서 척척 커리큘럼을 짜와주시고, 답답하실만함에도 불구하고 칭찬해주시면서, 수업에 최선을 다 해주십니다. 그럼에도 안주헌선생님께 과외를 안받을 이유가..?</p>
                 <div class="review-foot">
                   <p class="review-by">최** · <time datetime="2023-08-15">2023.08.15</time><span class="badge">숨고</span></p>
                 </div>
@@ -3786,32 +3853,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">‘2달째‘ 선생님께 ‘스피킹 위주로 수업’받고 정말 만족하며 다니고 있는 직장인입니다.👍
-선생님을 못만났더라면 영어를 제대로 배울 수 있었을까 싶습니다.
-저도 놀랄 정도로 한 달 전에 비해 영어실력도 많이 늘었습니다.
-
-
-
-수업뿐만 아니라 영어공부하는 마인드나 여러팁들도 많이 알려주셔서 영어를 배우는 것 이상이라는 생각도 듭니다.
-
-2달 동앙 수업받아보고 진짜 느끼고 있는 
-이 수업의 큰 장점 4가지는
-
-✅‘실제 현지에서 쓰는 리스닝 파일’을 매주 받고 딕테이션 + 수업시간에 상세한 보충설명
-
-✅스피킹, 리스닝, 라이팅 등 한곳에만 매몰되있지 않은 ‘입체적인 수업 시스템’
-
-✅나에게 딱 맞게 배워가는 상황에 따라 ‘1:1 맞춤형 교재’로 수업 
-
-✅수업시간 외에도 언제든지 질문하고 답변받을 수 있는 ‘내 손안에 선생님(?)’
-
-
-
-뭐 그냥 요즘 외국 유튜브 보고 따라하면 되는거 아닌가 했었는데 주시는 내용들이 정말 한국에서 잘 배울 수 없는 실용적인 내용으로 알려주십니다.
-
-배울려고 고민하시는 분들 있으시다면
-주저말고 선생님께 상담해보고 배워보세요☺️
-저는 계속 선생님께 배워가고 싶네요!</p>
+                <p class="review-text">‘2달째‘ 선생님께 ‘스피킹 위주로 수업’받고 정말 만족하며 다니고 있는 직장인입니다.👍 선생님을 못만났더라면 영어를 제대로 배울 수 있었을까 싶습니다. 저도 놀랄 정도로 한 달 전에 비해 영어실력도 많이 늘었습니다.</p>
+                <p class="review-text">수업뿐만 아니라 영어공부하는 마인드나 여러팁들도 많이 알려주셔서 영어를 배우는 것 이상이라는 생각도 듭니다. 2달 동앙 수업받아보고 진짜 느끼고 있는 이 수업의 큰 장점 4가지는 ✅‘실제 현지에서 쓰는 리스닝 파일’을 매주 받고 딕테이션 + 수업시간에 상세한 보충설명 ✅스피킹, 리스닝, 라이팅 등 한곳에만 매몰되있지 않은 ‘입체적인 수업 시스템’ ✅나에게 딱 맞게 배워가는 상황에 따라 ‘1:1 맞춤형 교재’로 수업 ✅수업시간 외에도 언제든지 질문하고 답변받을 수 있는 ‘내 손안에 선생님(?)’ 뭐 그냥 요즘 외국 유튜브 보고 따라하면 되는거 아닌가 했었는데 주시는 내용들이 정말 한국에서 잘 배울 수 없는 실용적인 내용으로 알려주십니다.</p>
+                <p class="review-text">배울려고 고민하시는 분들 있으시다면 주저말고 선생님께 상담해보고 배워보세요☺️ 저는 계속 선생님께 배워가고 싶네요!</p>
                 <div class="review-foot">
                   <p class="review-by">신** · <time datetime="2023-06-24">2023.06.24</time><span class="badge">숨고</span></p>
                 </div>
@@ -3831,12 +3875,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">영어에 대한 무서움을 조금씩 걷어내고 있는 중입니다.
-부풀림 없이 개개인에 맞는 수준을 찾고 그에 맞는 과제를 내주십니다.
-덕분에 부족한 부분이 무엇인지에 대해서 쉽게 인지할 수 있었습니다.
-1달동안 주 1회 2시간이라는 시간이 짧다고 느껴질만큼 재미있으며
-지속해서 공부해 나가려고합니다. 덕분에 영어에 대한 자신감이 붙었고
-정말 많은 도움이 될거라 예상됩니다.</p>
+                <p class="review-text">영어에 대한 무서움을 조금씩 걷어내고 있는 중입니다. 부풀림 없이 개개인에 맞는 수준을 찾고 그에 맞는 과제를 내주십니다.</p>
+                <p class="review-text">덕분에 부족한 부분이 무엇인지에 대해서 쉽게 인지할 수 있었습니다. 1달동안 주 1회 2시간이라는 시간이 짧다고 느껴질만큼 재미있으며 지속해서 공부해 나가려고합니다.</p>
+                <p class="review-text">덕분에 영어에 대한 자신감이 붙었고 정말 많은 도움이 될거라 예상됩니다.</p>
                 <div class="review-foot">
                   <p class="review-by">정** · <time datetime="2023-05-16">2023.05.16</time><span class="badge">숨고</span></p>
                 </div>
@@ -3867,20 +3908,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">비즈니스 영어</span>
                 </div>
-                <p class="review-text">취미와 자기계발을 위해서 많은 고민 끝에 시작했는데 정말 좋은 선생님을 만나 즐겁게 수업중입니다.
-
-직접 만들어오시는 교재와 
-체계적인 커리큘럼, 수준에 맞춰서 진행하고
-자신감을 높여주는 좋은 선생님이세요.
-
-덕분에 영어에 대한 자신감도 많이 올라가고 있고, 발음교정도 많이 받았어요.
-매 시간마다 오늘은 뭘 배울까 기대도 되는 즐거운 수업이에요.
-시간이나 장소도 배려를 많이 해주시고
-편안한 분위기에서 부담없이 진행해주셔서
-수업이 즐거워요
-앞으로도 좋은 수업 부탁드리고,
-저도 열공하는 학생이 되겠습니다ㅎㅎ^^♡
-저희 선생님 강추합니닷!!</p>
+                <p class="review-text">취미와 자기계발을 위해서 많은 고민 끝에 시작했는데 정말 좋은 선생님을 만나 즐겁게 수업중입니다. 직접 만들어오시는 교재와 체계적인 커리큘럼, 수준에 맞춰서 진행하고 자신감을 높여주는 좋은 선생님이세요.</p>
+                <p class="review-text">덕분에 영어에 대한 자신감도 많이 올라가고 있고, 발음교정도 많이 받았어요. 매 시간마다 오늘은 뭘 배울까 기대도 되는 즐거운 수업이에요.</p>
+                <p class="review-text">시간이나 장소도 배려를 많이 해주시고 편안한 분위기에서 부담없이 진행해주셔서 수업이 즐거워요 앞으로도 좋은 수업 부탁드리고, 저도 열공하는 학생이 되겠습니다ㅎㅎ^^♡ 저희 선생님 강추합니닷!!</p>
                 <div class="review-foot">
                   <p class="review-by">임** · <time datetime="2023-02-27">2023.02.27</time><span class="badge">숨고</span></p>
                 </div>
@@ -3953,7 +3983,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">시범수업 받으면서 선생님이 영어 가르치는 방식이나 생각이 제가 추구하는 방향과 너무 잘 맞아서 바로 수업등록 했어요! 선생님이 외국에서 일도 하고 오래있다 오셔서 현지에서 진짜 사용하는 표현들 바로바로 배울 수 있어서 너무 좋고, 수업도 제가 원하는 방향대로 최대한 맞춰서 해주셔서 좋아요! 영어로 고민이신 분들께 너무너무 추천드립니다~~!</p>
+                <p class="review-text">시범수업 받으면서 선생님이 영어 가르치는 방식이나 생각이 제가 추구하는 방향과 너무 잘 맞아서 바로 수업등록 했어요!</p>
+                <p class="review-text">선생님이 외국에서 일도 하고 오래있다 오셔서 현지에서 진짜 사용하는 표현들 바로바로 배울 수 있어서 너무 좋고, 수업도 제가 원하는 방향대로 최대한 맞춰서 해주셔서 좋아요!</p>
+                <p class="review-text">영어로 고민이신 분들께 너무너무 추천드립니다~~!</p>
                 <div class="review-foot">
                   <p class="review-by">김** · <time datetime="2023-01-16">2023.01.16</time><span class="badge">숨고</span></p>
                 </div>
@@ -3963,7 +3995,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">일단 맞춤형으로 수업을 준비해주셔서 너무 좋습니다. 딱딱한 교재로 수업하는게 아니라 현지 영어위주로 직접 만들어 오시니, 뭔가 관리를 확실히 받는다는 느낌이 듭니다. 영어를 언어로 써 배우는데 최적화 된 수업이라는 느낌이 듭니다. 수업도 너무 재밌게 해주셔서 시간 가는줄 모르겠네요. 확실히 선생님의 방법으로 공부를 하니까, 새로움을 느낍니다. 펠릭스쌤..좀 짱인 듯 합니다^^</p>
+                <p class="review-text">일단 맞춤형으로 수업을 준비해주셔서 너무 좋습니다. 딱딱한 교재로 수업하는게 아니라 현지 영어위주로 직접 만들어 오시니, 뭔가 관리를 확실히 받는다는 느낌이 듭니다.</p>
+                <p class="review-text">영어를 언어로 써 배우는데 최적화 된 수업이라는 느낌이 듭니다. 수업도 너무 재밌게 해주셔서 시간 가는줄 모르겠네요.</p>
+                <p class="review-text">확실히 선생님의 방법으로 공부를 하니까, 새로움을 느낍니다. 펠릭스쌤..좀 짱인 듯 합니다^^</p>
                 <div class="review-foot">
                   <p class="review-by">이** · <time datetime="2022-12-14">2022.12.14</time><span class="badge">숨고</span></p>
                 </div>
@@ -3973,11 +4007,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">선생님 만난 후 제 영어인생이 바뀌었습니다. 그간 20년 넘게 영어를 배워왔지만 항상 머릿속에서 이게 맞나? 이건가? 했었는데, 선생님과 공부를 시작한 후로 진정한 영어를 알게 되었어요!!
-성적을 내기위한 보여주기식 영어가 아닌 언어로서의 영어. 이제는 어딜가도 누구를 만나도 자신있게 영어를 뱉습니다. 
-어떻게 감사드려야할지 모르겠습니다.
-선생님의 수업 평생 듣고 싶어요!!! 최고입니다!!!
-감사해요!!</p>
+                <p class="review-text">선생님 만난 후 제 영어인생이 바뀌었습니다. 그간 20년 넘게 영어를 배워왔지만 항상 머릿속에서 이게 맞나?</p>
+                <p class="review-text">이건가? 했었는데, 선생님과 공부를 시작한 후로 진정한 영어를 알게 되었어요!! 성적을 내기위한 보여주기식 영어가 아닌 언어로서의 영어.</p>
+                <p class="review-text">이제는 어딜가도 누구를 만나도 자신있게 영어를 뱉습니다. 어떻게 감사드려야할지 모르겠습니다. 선생님의 수업 평생 듣고 싶어요!!! 최고입니다!!! 감사해요!!</p>
                 <div class="review-foot">
                   <p class="review-by">정** · <time datetime="2022-12-12">2022.12.12</time><span class="badge">숨고</span></p>
                 </div>
@@ -3987,12 +4019,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">드디어 리뷰를 쓰는 칸을 찾았네요..^^ 수업 전에 3시간 가량의 충분한 상담을 해주셨고, 제가 필요한 영어 수업의 방식대로 진행해주셔서 너무 좋습니다. 
-수업도 너무 재미있어서 2시간이 너무 빨리 지나가는 듯 합니다. 현재는 영어면접을 준비중인데 정말 면접관처럼 시뮬레이션도 하시고, 저보다 더 많이 준비하시고 응원해주셔서 너무 감사합니다. 
-늘 학생의 입장을 너무 잘 헤아려주시고 친절하게 수업해주셔서 너무 감사합니다. 저의 평생 영어과외선생님을 만나게 된 것 같아 너무 감사합니다. 
-수업방식이 너무 입체적이고 활동적이라 딸 영어과외도 부탁드렸는데 딸도 선생님의 수업방식에 진심 만족하고 있습니다. 
-
-앞으로도 잘 부탁드립니다~ </p>
+                <p class="review-text">드디어 리뷰를 쓰는 칸을 찾았네요..^^ 수업 전에 3시간 가량의 충분한 상담을 해주셨고, 제가 필요한 영어 수업의 방식대로 진행해주셔서 너무 좋습니다. 수업도 너무 재미있어서 2시간이 너무 빨리 지나가는 듯 합니다.</p>
+                <p class="review-text">현재는 영어면접을 준비중인데 정말 면접관처럼 시뮬레이션도 하시고, 저보다 더 많이 준비하시고 응원해주셔서 너무 감사합니다. 늘 학생의 입장을 너무 잘 헤아려주시고 친절하게 수업해주셔서 너무 감사합니다.</p>
+                <p class="review-text">저의 평생 영어과외선생님을 만나게 된 것 같아 너무 감사합니다. 수업방식이 너무 입체적이고 활동적이라 딸 영어과외도 부탁드렸는데 딸도 선생님의 수업방식에 진심 만족하고 있습니다. 앞으로도 잘 부탁드립니다~</p>
                 <div class="review-foot">
                   <p class="review-by">김** · <time datetime="2022-12-09">2022.12.09</time><span class="badge">숨고</span></p>
                 </div>
@@ -4055,7 +4084,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">토익 및 시험 용 영어만 배우다 진짜 영어를 배우기 시작했습니다. 회화 실력은 초보인데 마음만 급해서 어떻게 시작해야 할 지 모르는 상태였습니다.그런데 선생님께서 어디가 부족한 지 파악해 개인 맞춤형 수업으로 커리큘럼을 짜오셔서 진행해 수업을 이끌어 주셔서, 믿고 실력이 한층 올라가는데 느껴집니다. 확실히 외국에서 공부하고 오셔서 그런지 실생활에서는 이렇게 쓴다 좀 더 자연스러운 영어를 구사하도록 도와주십니다. 전문가에서 내가 올바른 길로 가고 있는지 진단 받는 것도 중요 한거 같습니다. </p>
+                <p class="review-text">토익 및 시험 용 영어만 배우다 진짜 영어를 배우기 시작했습니다. 회화 실력은 초보인데 마음만 급해서 어떻게 시작해야 할 지 모르는 상태였습니다.그런데 선생님께서 어디가 부족한 지 파악해 개인 맞춤형 수업으로 커리큘럼을 짜오셔서 진행해 수업을 이끌어 주셔서, 믿고 실력이 한층 올라가는데 느껴집니다.</p>
+                <p class="review-text">확실히 외국에서 공부하고 오셔서 그런지 실생활에서는 이렇게 쓴다 좀 더 자연스러운 영어를 구사하도록 도와주십니다. 전문가에서 내가 올바른 길로 가고 있는지 진단 받는 것도 중요 한거 같습니다.</p>
                 <div class="review-foot">
                   <p class="review-by">희** · <time datetime="2022-08-26">2022.08.26</time><span class="badge">숨고</span></p>
                 </div>
@@ -4065,7 +4095,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                   <span class="review-field">영어 과외</span>
                 </div>
-                <p class="review-text">제가 잘 안되고 어려워 하는 부분을 정확하게 짚어내서 알려주시는데 정말 만족스러웠습니다!! 가려운 곳을 긁어주시는 느낌!!😆 첫 수업을 해 봤는데 앞으로 선생님과 수업을 지속적으로 해 나가면 제 영어실력이 확실히 좋아질 것이라는 믿음이 팍팍 생깁니다!! 정말 꼼꼼하시고 제 맞춤으로 수업 해 주시는것에 감동받았어요!! 앞으로도 잘부탁드려요 선생님~~^^</p>
+                <p class="review-text">제가 잘 안되고 어려워 하는 부분을 정확하게 짚어내서 알려주시는데 정말 만족스러웠습니다!! 가려운 곳을 긁어주시는 느낌!!😆 첫 수업을 해 봤는데 앞으로 선생님과 수업을 지속적으로 해 나가면 제 영어실력이 확실히 좋아질 것이라는 믿음이 팍팍 생깁니다!!</p>
+                <p class="review-text">정말 꼼꼼하시고 제 맞춤으로 수업 해 주시는것에 감동받았어요!! 앞으로도 잘부탁드려요 선생님~~^^</p>
                 <div class="review-foot">
                   <p class="review-by">신** · <time datetime="2022-08-23">2022.08.23</time><span class="badge">숨고</span></p>
                 </div>
@@ -4084,7 +4115,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                 <div class="review-top">
                   <span class="stars" aria-label="별점 5점"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg></span>
                 </div>
-                <p class="review-text">영어 자체에 대한 자신이 없어서 전체적인 관리와 레벨에 대한 객관적인 평가가 필요하다고 느꼈습니다. 십여년 공부하였으나 한국식 영어 교육만 받아 외국인 앞에서는 말 한마디 못하는 신세였지만, 선생님의 수업을 들으면서 영어자체에 대한 자신감이 생기고 있습니다. 발음,문법 뿐만 아니라, 외국에서 생활하다 오셔서 그런지 실제로 쓰이는 영어 회화로 직접 자료를 만들어오셔서 영어식 사고를 가질 수 있게 도와주십니다. 앞으로 받을 수업이 기대되는 요즘입니다.!</p>
+                <p class="review-text">영어 자체에 대한 자신이 없어서 전체적인 관리와 레벨에 대한 객관적인 평가가 필요하다고 느꼈습니다. 십여년 공부하였으나 한국식 영어 교육만 받아 외국인 앞에서는 말 한마디 못하는 신세였지만, 선생님의 수업을 들으면서 영어자체에 대한 자신감이 생기고 있습니다.</p>
+                <p class="review-text">발음,문법 뿐만 아니라, 외국에서 생활하다 오셔서 그런지 실제로 쓰이는 영어 회화로 직접 자료를 만들어오셔서 영어식 사고를 가질 수 있게 도와주십니다. 앞으로 받을 수업이 기대되는 요즘입니다.!</p>
                 <div class="review-foot">
                   <p class="review-by">사** · <time datetime="2022-07-22">2022.07.22</time><span class="badge">숨고</span></p>
                 </div>
