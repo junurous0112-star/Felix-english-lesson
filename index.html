@@ -3008,8 +3008,10 @@ html { scroll-behavior: auto; }
   .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 759px) {
+  /* v32 — Felix #6769 "수업자료실 좌측 하단으로 넣어. 중간말고"
+     the 9th card sits bottom-LEFT in the 2-column mobile grid (no centering, same width) */
   .hub-card[data-hub="materials"] {
-    grid-column: 1 / -1; justify-self: center; width: calc(50% - 5.5px);
+    grid-column: 1; justify-self: stretch; width: auto; margin: 0;
   }
 }
 @media (prefers-color-scheme: dark) {
@@ -3674,6 +3676,76 @@ body {
    - MATERIALS: the two per-item placeholder fields were dropped from all 36 entries.
    - Dead pill CSS removed. Colors / routes / markers unchanged.
    ========================================================================== */
+/* ==========================================================================
+   v32 — COZY CAFE-JAZZ BGM  (2026-12-25 · Felix #6757)
+   Felix: "첫번째 곡으로 배경에 입혀봐. 리스닝할 땐 자동 꺼지게."
+   - #bgm-toggle: fixed bottom-right pill, z-index 60, ivory + dusty light blue.
+     Off  : #FFFEFC paper · 1px solid #E7E3DA · soft shadow · muted ♪ BGM.
+     On   : #EAF1F7 mist · 1px solid #5B82A6 · #3F6282 ink · tiny equalizer
+            bars (animation stops under prefers-reduced-motion).
+   - Hidden cleanly while a modal / lightbox is open (body.modal-open or
+     body.bgm-hidden set by the v32 observer).
+   - #bgm-audio: loop · preload="none" · volume 0.22 (never precached in sw.js).
+   - Any other <audio>/<video> starting to play (capture-phase 'play' listener)
+     pauses the BGM at once and leaves it off until the visitor taps again.
+   ========================================================================== */
+#bgm-audio { display: none; }
+#bgm-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 60;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 0 15px 0 13px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--quiet);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 800; letter-spacing: .02em; line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(48, 62, 78, .10), 0 1px 2px rgba(48, 62, 78, .06);
+  transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 0s linear 0s,
+              background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+#bgm-toggle:hover { border-color: var(--rule-strong); color: var(--ink); }
+#bgm-toggle:active { transform: scale(.96); }
+#bgm-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#bgm-toggle[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--slate);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 18px rgba(91, 130, 166, .16), 0 1px 2px rgba(48, 62, 78, .05);
+}
+#bgm-toggle .bgm-lbl-on { display: none; }
+#bgm-toggle[aria-pressed="true"] .bgm-lbl-off { display: none; }
+#bgm-toggle[aria-pressed="true"] .bgm-lbl-on { display: inline; }
+.bgm-eq { display: none; align-items: flex-end; gap: 2px; height: 12px; }
+#bgm-toggle[aria-pressed="true"] .bgm-eq { display: inline-flex; }
+.bgm-eq i {
+  display: block; width: 2.5px; border-radius: 2px; background: currentColor;
+  height: 4px;
+  animation: bgm-eq 820ms ease-in-out infinite alternate;
+}
+.bgm-eq i:nth-child(1) { animation-delay: -520ms; }
+.bgm-eq i:nth-child(2) { animation-delay: -260ms; }
+.bgm-eq i:nth-child(3) { animation-delay: -80ms; }
+@keyframes bgm-eq {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm-eq i { animation: none; height: 7px; }
+  .bgm-eq i:nth-child(2) { height: 11px; }
+  #bgm-toggle, #bgm-toggle:active { transition: none; transform: none; }
+}
+body.modal-open #bgm-toggle,
+body.bgm-hidden #bgm-toggle {
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px) scale(.96);
+  transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s linear 160ms;
+}
+@media (max-width: 759px) {
+  /* v32 — extra footer breathing room so the last line clears the fixed BGM pill */
+  .site-foot { padding-bottom: calc(clamp(26px, 4vw, 36px) + env(safe-area-inset-bottom) + 68px); }
+}
 </style>
 </head>
 <body>
@@ -6027,6 +6099,13 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   <button class="pv-lightbox-close" type="button" id="trend-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <img id="trend-lightbox-img" alt="">
 </div>
+
+<!-- ============ v32 — COZY CAFE-JAZZ BGM TOGGLE (assets/audio/bgm-cafe-jazz.mp3) ============ -->
+<audio id="bgm-audio" src="assets/audio/bgm-cafe-jazz.mp3" loop preload="none"></audio>
+<button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+  <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="bgm-label" aria-hidden="true"><span class="bgm-lbl-off">♪ BGM</span><span class="bgm-lbl-on">BGM ON</span></span>
+</button>
 
 <script>
 (function () {
@@ -9593,6 +9672,121 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     back: restoreToday,
     current: function (sec) { return current[sec] || ''; }
   };
+})();
+</script>
+<script>
+/* v32 — Cozy cafe-jazz BGM toggle + auto-pause when listening/news audio starts
+   Felix #6757: "첫번째 곡으로 배경에 입혀봐. 리스닝할 땐 자동 꺼지게."
+   · #bgm-toggle toggles #bgm-audio (loop, volume 0.22, preload="none").
+   · Preference: localStorage["felix_bgm_pref"] = 'on' | 'off'; when it was 'on'
+     a returning visitor gets a gentle start on their first tap — a rejected
+     play() promise is swallowed quietly (no console errors).
+   · Capture-phase 'play' listener: ANY other <audio>/<video> (today's or an
+     archived 1분귀트임 / 간밤의 뉴스 swapped in by the v26 date switcher, or a
+     future clip) pauses the BGM immediately and leaves it off until the
+     visitor taps the pill again.
+   · Pill hides while welcome / install / material modal / lightbox is open. */
+(function () {
+  var doc = document;
+  var audio = doc.getElementById('bgm-audio');
+  var btn = doc.getElementById('bgm-toggle');
+  if (!audio || !btn) return;
+
+  var PREF_KEY = 'felix_bgm_pref';
+  var BGM_VOLUME = 0.22;
+  var interrupted = false;
+
+  function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  audio.volume = BGM_VOLUME;
+  audio.loop = true;
+
+  function paint() {
+    var on = !audio.paused && !audio.ended;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+  }
+
+  function start(userInitiated) {
+    audio.volume = BGM_VOLUME;
+    if (userInitiated) lsSet(PREF_KEY, 'on');
+    var p;
+    try { p = audio.play(); } catch (e) { paint(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { paint(); }, function () { paint(); });
+    }
+    paint();
+  }
+
+  function stop(saveOff) {
+    if (saveOff) lsSet(PREF_KEY, 'off');
+    try { audio.pause(); } catch (e) {}
+    paint();
+  }
+
+  btn.addEventListener('click', function () {
+    if (audio.paused || audio.ended) start(true);
+    else stop(true);
+  });
+
+  audio.addEventListener('play', paint);
+  audio.addEventListener('playing', paint);
+  audio.addEventListener('pause', paint);
+  audio.addEventListener('ended', paint);
+  audio.addEventListener('error', paint);
+
+  /* — auto-pause: any other media element that starts playing silences the BGM — */
+  doc.addEventListener('play', function (e) {
+    var t = e.target;
+    if (!t || t === audio) return;
+    var tag = t.tagName;
+    if (tag !== 'AUDIO' && tag !== 'VIDEO') return;
+    if (!audio.paused) {
+      interrupted = true;
+      try { audio.pause(); } catch (err) {}
+      paint();
+    }
+  }, true);
+
+  /* — returning visitor who turned BGM on last time: gentle start on first gesture — */
+  if (lsGet(PREF_KEY) === 'on') {
+    (function armGentleStart() {
+      var done = false;
+      function kick(e) {
+        if (done) return;
+        done = true;
+        doc.removeEventListener('pointerdown', kick, true);
+        doc.removeEventListener('touchstart', kick, true);
+        doc.removeEventListener('keydown', kick, true);
+        if (interrupted) return;
+        var t = e && e.target;
+        if (t && t.closest && t.closest('#bgm-toggle')) return; /* the pill's own click starts it */
+        if (audio.paused) start(false);
+      }
+      doc.addEventListener('pointerdown', kick, true);
+      doc.addEventListener('touchstart', kick, true);
+      doc.addEventListener('keydown', kick, true);
+    })();
+  }
+
+  /* — hide the pill whenever a modal / lightbox is open — */
+  (function syncSuppressed() {
+    var ids = ['welcome-modal', 'install-guide-modal', 'mat-modal', 'trend-lightbox', 'pv-lightbox'];
+    var els = ids.map(function (id) { return doc.getElementById(id); }).filter(Boolean);
+    function update() {
+      var open = els.some(function (el) { return !el.hidden; });
+      doc.body.classList.toggle('bgm-hidden', open);
+    }
+    if (typeof window.MutationObserver === 'function') {
+      var mo = new window.MutationObserver(update);
+      els.forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+      mo.observe(doc.body, { attributes: true, attributeFilter: ['class'] });
+    }
+    update();
+  })();
+
+  paint();
 })();
 </script>
 </body>
