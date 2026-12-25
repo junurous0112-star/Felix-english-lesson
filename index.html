@@ -1047,7 +1047,6 @@ a { color: inherit; }
 .act-copy { min-width: 0; flex: 1 1 190px; }
 .act-t { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
 .act-s { margin: 3px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
-.act-status { flex: none; font-size: 12px; font-weight: 700; color: var(--quiet); background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); border-radius: 999px; padding: 7px 12px; }
 .act-row .btn { min-height: 44px; padding: 0 17px; font-size: 14px; }
 .act-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; min-width: 0; }
 .act-btns .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 8px; }
@@ -3479,7 +3478,6 @@ body {
 .modal h3, .modal h3.pv-title { color: var(--slate); }
 .modal-bullets li::before { background: var(--slate); }
 .preview, .act-row { background: var(--paper-2); }
-.act-status { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 .pv-k { color: var(--accent-ink); }
 .pv-viewport:focus-visible { box-shadow: 0 0 0 2px var(--slate); }
 .pv-slide:focus-visible { outline-color: var(--slate); }
@@ -3669,6 +3667,13 @@ body {
 }
 :root[data-theme="dark"] .pv-lightbox { background: rgba(10, 12, 14, .95); }
 :root[data-theme="dark"] .trend-thumb-cap { background: rgba(21, 23, 26, .78); }
+/* ==========================================================================
+   v31 — PLACEHOLDER CLEANUP  (2026-12-25 · Felix #6677)
+   Felix asked to delete every lecture-clip placeholder across the site.
+   - Material modal: that placeholder action row and its status pill are gone.
+   - MATERIALS: the two per-item placeholder fields were dropped from all 36 entries.
+   - Dead pill CSS removed. Colors / routes / markers unchanged.
+   ========================================================================== */
 </style>
 </head>
 <body>
@@ -6001,13 +6006,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
           <button class="btn btn-line" type="button" id="mat-req-btn">질문 폼에 채우기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
-      <div class="act-row">
-        <div class="act-copy">
-          <p class="act-t">해설 강의 영상</p>
-          <p class="act-s" id="modal-video-note">자료별 풀이 영상은 업데이트되는 대로 열립니다.</p>
-        </div>
-        <span class="act-status" id="modal-video-status">준비 중</span>
-      </div>
     </div>
 
     <h3>담은 내용</h3>
@@ -6158,9 +6156,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "판형",
         "v": "A4 양측정렬 · 본문 10pt / 소제목 12pt / 대제목 15pt"
       }
-    ],
-    "videoNote": "Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m2",
@@ -6199,9 +6195,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "활용",
         "v": "문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점"
       }
-    ],
-    "videoNote": "회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m3",
@@ -6240,9 +6234,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "활용",
         "v": "문제집 지면만 인쇄해 실전처럼 풀고, 해설집으로 채점"
       }
-    ],
-    "videoNote": "회차별 Part 2·Part 5 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m4",
@@ -6281,9 +6273,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "Part 5 패러프레이즈 서론 5주제 + 14일 플랜 · 표지에 복원·재구성 문제임을 표기"
       }
-    ],
-    "videoNote": "Part 2 사진 묘사 시범과 Part 5 답변 구조 해설 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m5",
@@ -6322,9 +6312,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "해설집",
         "v": "정답 · 스크립트 · 해설 · 단어 수 제한(ONE WORD ONLY)까지"
       }
-    ],
-    "videoNote": "Part 1–4 해설 강의 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m6",
@@ -6363,9 +6351,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "해설집",
         "v": "정답 · 스크립트 · 해설 수록 (114쪽)"
       }
-    ],
-    "videoNote": "회차별 해설 강의 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m7",
@@ -6405,9 +6391,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "해설집",
         "v": "정답 · 스크립트 · 해설 113쪽"
       }
-    ],
-    "videoNote": "회차별 해설 강의 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m8",
@@ -6447,9 +6431,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "해설집",
         "v": "41쪽 — 모범답안과 코멘트"
       }
-    ],
-    "videoNote": "파트별 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m9",
@@ -6489,9 +6471,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "MODEL",
         "v": "Band 8.0+ 모범답안 10편 · 해설집 67쪽"
       }
-    ],
-    "videoNote": "지문·에세이 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m10",
@@ -6529,9 +6509,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "분량",
         "v": "54쪽 A4"
       }
-    ],
-    "videoNote": "주제별 모범답안 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m11",
@@ -6570,9 +6548,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "한 권 구성",
         "v": "표지 → 목차 → 머리말 → Stage 1~4 → Appendix 정답지 (11쪽)"
       }
-    ],
-    "videoNote": "시제별 Speaking Mock 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m12",
@@ -6611,9 +6587,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "분량",
         "v": "세로 A4 23쪽"
       }
-    ],
-    "videoNote": "12시제·가정법 강의 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m13",
@@ -6652,9 +6626,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "TRAP",
         "v": "한국어 직역과 형태 혼동에서 나오는 대표 오답을 소리 내어 고쳐 말하기"
       }
-    ],
-    "videoNote": "상황별 모범답변 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m15",
@@ -6693,9 +6665,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "THEMES",
         "v": "Theme 1 제주 여행 · Theme 2 정신없는 하루"
       }
-    ],
-    "videoNote": "명사구 확장 연습 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m16",
@@ -6734,9 +6704,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "정리 수록 · 15쪽"
       }
-    ],
-    "videoNote": "상황별 모범답변 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m17",
@@ -6775,9 +6743,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "관련 자료",
         "v": "신규 16주제 개별 PDF 16종(148쪽)"
       }
-    ],
-    "videoNote": "Unit별 받아쓰기·토론 해설 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m19",
@@ -6816,9 +6782,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "AUDIO",
         "v": "MP3 129초 — 첫 대사로 바로 시작"
       }
-    ],
-    "videoNote": "대화 표현 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m20",
@@ -6857,9 +6821,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "실전 연습문제 정답 및 해설 100문항 · 마치며 (54쪽)"
       }
-    ],
-    "videoNote": "품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m21",
@@ -6898,9 +6860,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "실전 연습문제 정답 및 해설 100문항 · 마치며 (54쪽)"
       }
-    ],
-    "videoNote": "품사별 단어 학습법과 3단변화 받아쓰기 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m22",
@@ -6939,9 +6899,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "분량",
         "v": "54쪽 A4 · 머리말 · 서명 · 북마크 23개"
       }
-    ],
-    "videoNote": "품사별 단어 학습법 영상이 순차 공개됩니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m23",
@@ -6981,9 +6939,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "UNIT 10",
         "v": "Weekends, Weather & Going Out"
       }
-    ],
-    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m24",
@@ -7023,9 +6979,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "CHALLENGE",
         "v": "7-Day Street Challenge — 7일 말하기 미션"
       }
-    ],
-    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m25",
@@ -7065,9 +7019,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "INDEX",
         "v": "Quick Index 60개 (p.35) · Suggested Lines 70개 (p.36–37)"
       }
-    ],
-    "videoNote": "유닛별 발음·대화 시범 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m26",
@@ -7106,9 +7058,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "분량",
         "v": "78쪽 A4"
       }
-    ],
-    "videoNote": "세트별 대화 시범 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m27",
@@ -7147,9 +7097,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "정리 수록 · 15쪽"
       }
-    ],
-    "videoNote": "스크립트 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m28",
@@ -7188,9 +7136,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "분량",
         "v": "42쪽 A4"
       }
-    ],
-    "videoNote": "유형별 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m30",
@@ -7229,9 +7175,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "판형",
         "v": "A4 · 10/12/15pt"
       }
-    ],
-    "videoNote": "OPIc 유형별 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m32",
@@ -7271,9 +7215,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "부록",
         "v": "판권지"
       }
-    ],
-    "videoNote": "유닛별 표현 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m33",
@@ -7313,9 +7255,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "DICTIONARY",
         "v": "6쪽 2단 사전 · 저자 노트 · 판권지 (107쪽)"
       }
-    ],
-    "videoNote": "표현별 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m34",
@@ -7355,9 +7295,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "APPENDIX",
         "v": "색인 · 플래너 · 녹음 점검표 · 67쪽"
       }
-    ],
-    "videoNote": "서베이 클러스터별 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m35",
@@ -7397,9 +7335,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "CHAPTER 04–05",
         "v": "실전 3콤보 4세트 12문항 · Teaching Point · 22쪽"
       }
-    ],
-    "videoNote": "관람·음악 3콤보 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m36",
@@ -7439,9 +7375,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "04–05 3-COMBO",
         "v": "실전 3콤보 4세트 12문항 · Teaching Point · 23쪽"
       }
-    ],
-    "videoNote": "공원·운동 3콤보 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m37",
@@ -7481,9 +7415,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "04–07 3-COMBO",
         "v": "실전 3콤보 4세트 · 24 모범답안 · 22쪽"
       }
-    ],
-    "videoNote": "카페·일상 3콤보 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m38",
@@ -7523,9 +7455,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "04–05 3-COMBO",
         "v": "실전 3콤보 4세트 12문항 · Teaching Point · 24쪽"
       }
-    ],
-    "videoNote": "여행·휴가 3콤보 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m39",
@@ -7565,9 +7495,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "04–07 3-COMBO",
         "v": "실전 3콤보 4세트 · 24 모범답안 · 22쪽"
       }
-    ],
-    "videoNote": "보너스 주제 3콤보 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   },
   {
     "id": "m40",
@@ -7607,9 +7535,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         "k": "해설집",
         "v": "47쪽 — IM2·3 · IH·AL 모범답안 150개"
       }
-    ],
-    "videoNote": "회차별 모범답안 해설 영상이 준비 중입니다.",
-    "videoStatus": "준비 중"
+    ]
   }
 ];
 
@@ -7955,8 +7881,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     doc.getElementById('modal-preview').innerHTML = m.preview.map(function (p) {
       return '<div class="pv-row"><span class="pv-k">' + esc(p.k) + '</span><span class="pv-v">' + esc(p.v) + '</span></div>';
     }).join('');
-    setModalField('modal-video-note', m.videoNote || '자료별 풀이 영상은 업데이트되는 대로 열립니다.');
-    setModalField('modal-video-status', m.videoStatus || '준비 중');
 
     currentMat = m;
     pvRender(m);
