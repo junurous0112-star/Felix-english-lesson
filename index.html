@@ -3015,6 +3015,95 @@ html { scroll-behavior: auto; }
 @media (prefers-color-scheme: dark) {
   .hub-card[data-hub="about"] { --hub-c: #B9A6FF; }
 }
+
+/* ==========================================================================
+   v26 — 📅 지난 기록 보기: 날짜 선택 아카이브  (2026-12-25 · Felix #6485 / #6490)
+   Felix #6485 "1분귀트임이나 퀴즈는 어제것은 없어진거?"
+   Felix #6490 "응 예전것도 다 볼수있게 지우지말고. 대신 스크롤 내리면서 무한대로 가지않게"
+   - 오늘 카드는 지금처럼 마커 안에 그대로 두고, 그 아래 작은 파스텔 바에서 날짜를 고르면
+     그 날 카드만 제자리에서 맞바꾼다(data/archive/<section>.json) → 세로로 쌓이지 않는다.
+   - 지난 날을 보는 동안 카드 위 리본 "지난 기록 · YYYY년 M월 D일" + "오늘 것으로 돌아가기".
+   - 7일이 넘으면 최신 7개만 칩, 더 오래된 날짜는 <select>로 (JS).
+   ========================================================================== */
+.archive-ribbon {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 0 0 12px; padding: 8px 10px 8px 13px; border-radius: 14px;
+  background: linear-gradient(90deg, #FFF4D8 0%, #EAF3FF 100%);
+  border: 1px solid rgba(158, 108, 20, .28);
+  color: #7A5310;
+}
+.archive-ribbon[hidden] { display: none; }
+.archive-ribbon-label { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.4; word-break: keep-all; }
+.archive-ribbon-ico { font-size: 14px; line-height: 1; }
+.archive-ribbon-back {
+  margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 5px 13px; border-radius: 999px;
+  border: 1px solid rgba(27, 54, 93, .22); background: var(--paper); color: var(--ink);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+  white-space: nowrap; cursor: pointer;
+  transition: transform 120ms ease-out, border-color 140ms ease-out, background 140ms ease-out;
+}
+.archive-ribbon-back:hover { border-color: var(--rule-strong); }
+.archive-ribbon-back:active { transform: scale(.96); }
+.archive-ribbon-back:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.archive-wrap { margin: clamp(14px, 2.2vw, 22px) 0 0; }
+.archive-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px;
+  padding: 9px 11px; border-radius: 16px;
+  background: linear-gradient(135deg, #F2F8FF 0%, #FFF9EE 100%);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 16px rgba(32, 48, 80, .06);
+}
+.archive-bar-title { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: var(--ink); white-space: nowrap; }
+.archive-bar-ico { font-size: 14px; line-height: 1; }
+.archive-chips {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+  padding: 2px; margin: -2px; overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.archive-chips::-webkit-scrollbar { display: none; }
+.archive-chip {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 5px 13px; border-radius: 999px;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2;
+  white-space: nowrap; cursor: pointer;
+  transition: transform 120ms ease-out, background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+.archive-chip:hover { border-color: var(--rule-strong); }
+.archive-chip:active { transform: scale(.96); }
+.archive-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.archive-chip.is-active, .archive-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); box-shadow: 0 4px 10px rgba(27, 54, 93, .2); }
+.archive-older { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.archive-older[hidden] { display: none; }
+.archive-select {
+  min-height: 32px; padding: 4px 26px 4px 11px; border-radius: 999px;
+  border: 1px solid var(--rule); background-color: var(--paper); color: var(--ink);
+  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%231B365D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 10px 7px;
+  cursor: pointer;
+}
+.archive-select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.archive-empty { display: none; margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); word-break: keep-all; }
+.archive-bar.is-first-day .archive-chips { display: none; }
+.archive-bar.is-first-day .archive-empty { display: block; }
+.archive-status { flex: 0 0 100%; margin: 0; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--coral); }
+.archive-status[hidden] { display: none; }
+
+/* 2026-12-24 세상이야기(Unit 01) 옛 3페이지 미리보기 strip은 v25 .trend-strip/.trend-thumb를 그대로 쓴다 */
+/* 2026-12-24 1분퀴즈(OPIc·TOEIC·IELTS 3장)는 원래의 3열 데스크톱 배치를 유지한다 */
+@media (min-width: 720px) { .quiz-grid:has(> .quiz-ielts) { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 940px) { .quiz-grid:has(> .quiz-ielts) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+
+@media (prefers-color-scheme: dark) {
+  .archive-ribbon { background: linear-gradient(90deg, #2C2A3D 0%, #18283F 100%); border-color: rgba(221, 176, 105, .34); color: #E9CD97; }
+  .archive-ribbon-back { background: rgba(255, 255, 255, .08); border-color: var(--rule-strong); }
+  .archive-bar { background: linear-gradient(135deg, #16263F 0%, #201F33 100%); box-shadow: none; }
+  .archive-select { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23F4EFE5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+}
 </style>
 </head>
 <body>
@@ -3210,7 +3299,13 @@ html { scroll-behavior: auto; }
 
   <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
   <section class="today-band" id="today" aria-labelledby="today-title">
-    <div class="wrap today-grid">
+    <div class="wrap">
+      <div class="archive-ribbon" id="today-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="today">오늘 것으로 돌아가기</button>
+      </div>
+    </div>
+    <div class="wrap today-grid" id="today-archive-slot" data-archive-section="today">
       <!-- DAILY:START -->
       <div class="today-head">
         <p class="today-kicker">Today's Expression</p>
@@ -3237,6 +3332,18 @@ html { scroll-behavior: auto; }
         <p class="today-bye">메리 크리스마스! 오늘은 영어도 잠깐 쉬어 가시고, 따뜻한 크리스마스 저녁 보내세요.<span class="today-sign">— Felix</span></p>
       </article>
       <!-- DAILY:END -->
+    </div>
+
+    <div class="wrap archive-wrap">
+      <div class="archive-bar" id="today-archive-bar" data-archive-section="today" data-archive-today="2026-12-25" aria-label="오늘의표현 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="오늘의표현 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-25" aria-pressed="true">오늘 · 12/25</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="오늘의표현 더 이전 날짜 선택"></select></label>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
     </div>
 
     <div class="wrap">
@@ -3516,6 +3623,11 @@ html { scroll-behavior: auto; }
   <!-- ============ QUIZ — independent section (v10) ============ -->
   <section class="section" id="quiz-section" aria-label="1분퀴즈">
     <div class="wrap">
+      <div class="archive-ribbon" id="quiz-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="quiz">오늘 것으로 돌아가기</button>
+      </div>
+      <div class="archive-slot" id="quiz-archive-slot" data-archive-section="quiz">
       <!-- QUIZ:START -->
       <section class="quiz-block" id="quiz" aria-labelledby="quiz-title">
         <div class="quiz-head">
@@ -3590,6 +3702,17 @@ html { scroll-behavior: auto; }
         </a>
       </section>
     <!-- QUIZ:END -->
+      </div>
+
+      <div class="archive-bar" id="quiz-archive-bar" data-archive-section="quiz" data-archive-today="2026-12-25" aria-label="1분퀴즈 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="1분퀴즈 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-25" aria-pressed="true">오늘 · 12/25</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="1분퀴즈 더 이전 날짜 선택"></select></label>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
 
       <!-- SHARE:START -->
       <section class="share-band" id="share" data-share-section="quiz" aria-labelledby="share-title">
@@ -3630,6 +3753,11 @@ html { scroll-behavior: auto; }
   <!-- ============ LISTENING — independent section (v10) ============ -->
   <section class="section alt" id="listening-section" aria-label="1분귀트임">
     <div class="wrap">
+      <div class="archive-ribbon" id="listening-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="listening">오늘 것으로 돌아가기</button>
+      </div>
+      <div class="archive-slot" id="listening-archive-slot" data-archive-section="listening">
 <!-- LISTENING:START -->
       <section class="listen-block" id="listening" aria-labelledby="listen-title">
         <div class="listen-head">
@@ -3747,6 +3875,17 @@ html { scroll-behavior: auto; }
         </div>
       </section>
       <!-- LISTENING:END -->
+      </div>
+
+      <div class="archive-bar" id="listening-archive-bar" data-archive-section="listening" data-archive-today="2026-12-25" aria-label="1분귀트임 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="1분귀트임 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-25" aria-pressed="true">오늘 · 12/25</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="1분귀트임 더 이전 날짜 선택"></select></label>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
 
       <section class="share-band share-strip" id="share-listening" data-share-section="listening" aria-labelledby="share-listening-title">
         <div class="share-card">
@@ -3792,6 +3931,11 @@ html { scroll-behavior: auto; }
         <p class="sec-desc">간밤에 세계에서 일어난 주요 뉴스를 경제 · 문화 · 엔터테인먼트 · 사회 · 건강 · 스포츠 여섯 분야로 골라, 쉬운 영어로 읽습니다. 매일 오전 6시에 새 소식으로 업데이트됩니다.</p>
       </header>
 
+      <div class="archive-ribbon" id="news-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="news">오늘 것으로 돌아가기</button>
+      </div>
+      <div class="archive-slot" id="news-archive-slot" data-archive-section="news">
       <!-- v19 — 간밤의 뉴스 오디오 브리핑 (assets/audio/news-YYYY-MM-DD.mp3, PRE-CACHE 제외) -->
       <div class="news-audio-bar" id="news-audio-bar" aria-label="간밤의 뉴스 오디오">
         <div class="news-audio-top">
@@ -3854,6 +3998,17 @@ html { scroll-behavior: auto; }
       </article>
       </div>
       <!-- NEWS:END -->
+      </div>
+
+      <div class="archive-bar" id="news-archive-bar" data-archive-section="news" data-archive-today="2026-12-25" aria-label="간밤의 뉴스 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="간밤의 뉴스 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-25" aria-pressed="true">오늘 · 12/25</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="간밤의 뉴스 더 이전 날짜 선택"></select></label>
+        <p class="archive-empty">첫 기록일입니다 · 내일부터 지난 기록이 쌓여요</p>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
     </div>
   </section>
 
@@ -3873,6 +4028,12 @@ html { scroll-behavior: auto; }
         <p class="sec-kicker">Stories from Around the World</p>
         <h2 class="sec-title" id="trend-section-title">세상이야기</h2>
       </header>
+
+      <div class="archive-ribbon" id="trend-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="trend">오늘 것으로 돌아가기</button>
+      </div>
+      <div class="archive-slot" id="trend-archive-slot" data-archive-section="trend">
 <!-- TREND:START -->
       <section class="trend-block" id="trend" aria-labelledby="trend-title">
         <div class="trend-head">
@@ -3974,6 +4135,17 @@ html { scroll-behavior: auto; }
         </div>
       </section>
     <!-- TREND:END -->
+      </div>
+
+      <div class="archive-bar" id="trend-archive-bar" data-archive-section="trend" data-archive-today="2026-12-25" aria-label="세상이야기 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="세상이야기 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-25" aria-pressed="true">오늘 · 12/25</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="세상이야기 더 이전 날짜 선택"></select></label>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
 
       <section class="share-band share-strip" id="share-trend" data-share-section="trend" aria-labelledby="share-trend-title">
         <div class="share-card">
@@ -7618,17 +7790,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     if (installBtn) installBtn.hidden = true;
   });
 
-  /* ---------------- 오늘의 리스닝 받아쓰기 (Daily Listening Dictation) ---------------- */
+  /* ---------------- 오늘의 리스닝 받아쓰기 (Daily Listening Dictation) ----------------
+     v26 — wrapped in window.__felixListenBoot() so the 📅 지난 기록 date switcher can re-bind
+     the blank checker after swapping today's / yesterday's #listening block in place. */
   (function () {
-    var dict = doc.getElementById('listen-dict');
-    if (!dict) return;
-    var checkBtn = doc.getElementById('listen-check');
-    var resetBtn = doc.getElementById('listen-reset');
-    var scoreEl = doc.getElementById('listen-score');
-    var audio = doc.getElementById('listen-audio');
-    var durEl = doc.getElementById('listen-dur');
-    var inputs = Array.prototype.slice.call(dict.querySelectorAll('.listen-input'));
-
     function norm(s) {
       return String(s || '')
         .toLowerCase()
@@ -7658,100 +7823,113 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       if (v === a) return true;
       return expand(v) === expand(a);
     }
-    function clearFix(inp) {
-      var nx = inp.nextElementSibling;
-      if (nx && nx.classList && nx.classList.contains('listen-fix')) nx.parentNode.removeChild(nx);
-    }
-    function grade() {
-      var got = 0;
-      inputs.forEach(function (inp) {
-        clearFix(inp);
-        var ok = isMatch(inp.value, inp.getAttribute('data-answer'));
-        inp.classList.toggle('is-right', ok);
-        inp.classList.toggle('is-wrong', !ok);
-        inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
-        if (ok) {
-          got++;
-        } else {
-          var fix = doc.createElement('span');
-          fix.className = 'listen-fix';
-          fix.textContent = '→ ' + inp.getAttribute('data-answer');
-          fix.setAttribute('aria-hidden', 'true');
-          inp.parentNode.insertBefore(fix, inp.nextSibling);
-        }
-      });
-      var total = inputs.length;
-      var msg = got + ' / ' + total + ' 맞혔어요! ';
-      if (got === total) msg += '완벽해요. 이제 소리 내서 따라 말해 보세요.';
-      else if (got === 0) msg += '괜찮아요. 한 문장씩 끊어서 다시 한 번만 들어 보세요.';
-      else msg += '빨간 빈칸은 정답을 확인하고, 다시 한 번만 들어 보세요.';
-      if (scoreEl) {
-        scoreEl.textContent = msg;
-        scoreEl.classList.toggle('is-right', got === total);
-        scoreEl.classList.toggle('is-wrong', got !== total);
+
+    window.__felixListenBoot = function () {
+      var dict = doc.getElementById('listen-dict');
+      if (!dict) return;
+      var checkBtn = doc.getElementById('listen-check');
+      var resetBtn = doc.getElementById('listen-reset');
+      var scoreEl = doc.getElementById('listen-score');
+      var audio = doc.getElementById('listen-audio');
+      var durEl = doc.getElementById('listen-dur');
+      var inputs = Array.prototype.slice.call(dict.querySelectorAll('.listen-input'));
+
+      function clearFix(inp) {
+        var nx = inp.nextElementSibling;
+        if (nx && nx.classList && nx.classList.contains('listen-fix')) nx.parentNode.removeChild(nx);
       }
-    }
-    function clearField(inp) {
-      inp.classList.remove('is-right', 'is-wrong');
-      inp.removeAttribute('aria-invalid');
-      clearFix(inp);
-    }
-
-    inputs.forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        clearField(inp);
-        if (scoreEl) {
-          scoreEl.textContent = '';
-          scoreEl.classList.remove('is-right', 'is-wrong');
-        }
-      });
-      inp.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          grade();
-        }
-      });
-    });
-
-    if (checkBtn) checkBtn.addEventListener('click', grade);
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
+      function grade() {
+        var got = 0;
         inputs.forEach(function (inp) {
-          inp.value = '';
-          clearField(inp);
+          clearFix(inp);
+          var ok = isMatch(inp.value, inp.getAttribute('data-answer'));
+          inp.classList.toggle('is-right', ok);
+          inp.classList.toggle('is-wrong', !ok);
+          inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          if (ok) {
+            got++;
+          } else {
+            var fix = doc.createElement('span');
+            fix.className = 'listen-fix';
+            fix.textContent = '→ ' + inp.getAttribute('data-answer');
+            fix.setAttribute('aria-hidden', 'true');
+            inp.parentNode.insertBefore(fix, inp.nextSibling);
+          }
         });
+        var total = inputs.length;
+        var msg = got + ' / ' + total + ' 맞혔어요! ';
+        if (got === total) msg += '완벽해요. 이제 소리 내서 따라 말해 보세요.';
+        else if (got === 0) msg += '괜찮아요. 한 문장씩 끊어서 다시 한 번만 들어 보세요.';
+        else msg += '빨간 빈칸은 정답을 확인하고, 다시 한 번만 들어 보세요.';
         if (scoreEl) {
-          scoreEl.textContent = '';
-          scoreEl.classList.remove('is-right', 'is-wrong');
+          scoreEl.textContent = msg;
+          scoreEl.classList.toggle('is-right', got === total);
+          scoreEl.classList.toggle('is-wrong', got !== total);
         }
-        if (inputs[0]) inputs[0].focus();
-      });
-    }
+      }
+      function clearField(inp) {
+        inp.classList.remove('is-right', 'is-wrong');
+        inp.removeAttribute('aria-invalid');
+        clearFix(inp);
+      }
 
-    if (audio && durEl) {
-      var paintDuration = function () {
-        var d = audio.duration;
-        if (!isFinite(d) || d <= 0) return;
-        var s = Math.round(d);
-        durEl.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
-      };
-      audio.addEventListener('loadedmetadata', paintDuration);
-      audio.addEventListener('durationchange', paintDuration);
-      paintDuration();
-    }
+      inputs.forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          clearField(inp);
+          if (scoreEl) {
+            scoreEl.textContent = '';
+            scoreEl.classList.remove('is-right', 'is-wrong');
+          }
+        });
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            grade();
+          }
+        });
+      });
+
+      if (checkBtn) checkBtn.addEventListener('click', grade);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          inputs.forEach(function (inp) {
+            inp.value = '';
+            clearField(inp);
+          });
+          if (scoreEl) {
+            scoreEl.textContent = '';
+            scoreEl.classList.remove('is-right', 'is-wrong');
+          }
+          if (inputs[0]) inputs[0].focus();
+        });
+      }
+
+      if (audio && durEl) {
+        var paintDuration = function () {
+          var d = audio.duration;
+          if (!isFinite(d) || d <= 0) return;
+          var s = Math.round(d);
+          durEl.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+        };
+        audio.addEventListener('loadedmetadata', paintDuration);
+        audio.addEventListener('durationchange', paintDuration);
+        paintDuration();
+      }
+    };
+
+    window.__felixListenBoot();
   })();
 
   /* ---------------- 세상이야기 교재 페이지 미리보기 라이트박스 (v21) ----------------
      Crisp back-page thumbnails (.trend-zoom) open #trend-lightbox on tap/click.
      The trailing blurred/locked slide (.trend-locked) is a plain div and never opens it. */
   (function () {
-    var block = doc.getElementById('trend');
+    var block = doc.getElementById('trend-archive-slot') || doc.getElementById('trend');
     if (!block) return;
     var lightbox = doc.getElementById('trend-lightbox');
     var lightboxImg = doc.getElementById('trend-lightbox-img');
     var lightboxClose = doc.getElementById('trend-lightbox-close');
     if (!lightbox || !lightboxImg || !lightboxClose) return;
-    var thumbs = Array.prototype.slice.call(block.querySelectorAll('.trend-zoom'));
     var lastFocus = null;
 
     function openLightbox(img) {
@@ -7772,11 +7950,12 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       lastFocus = null;
     }
 
-    thumbs.forEach(function (thumb) {
-      thumb.addEventListener('click', function () {
-        var img = thumb.querySelector('img');
-        if (img) openLightbox(img);
-      });
+    /* v26 — delegated on the archive slot so a swapped-in past day's .trend-zoom pages open too */
+    block.addEventListener('click', function (e) {
+      var thumb = e.target && e.target.closest ? e.target.closest('.trend-zoom') : null;
+      if (!thumb || !block.contains(thumb)) return;
+      var img = thumb.querySelector('img');
+      if (img) openLightbox(img);
     });
     lightboxClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
@@ -8008,14 +8187,18 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 <script>
 /* v19 — 간밤의 뉴스 오디오 길이 배지 + 상단 내비 현재 섹션 알약 표시 */
 (function () {
-  var a = document.getElementById('news-audio'), d = document.getElementById('news-audio-dur');
   function fmt(s) { s = Math.round(s); var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
-  function setDur() { if (a && d && isFinite(a.duration) && a.duration > 0) d.textContent = fmt(a.duration); }
-  if (a) {
-    a.addEventListener('loadedmetadata', setDur);
-    a.addEventListener('durationchange', setDur);
-    if (a.readyState >= 1) setDur();
-  }
+  /* v26 — re-bindable: the 📅 지난 기록 date switcher calls this again after swapping a past day in */
+  window.__felixNewsAudioBoot = function () {
+    var a = document.getElementById('news-audio'), d = document.getElementById('news-audio-dur');
+    function setDur() { if (a && d && isFinite(a.duration) && a.duration > 0) d.textContent = fmt(a.duration); }
+    if (a) {
+      a.addEventListener('loadedmetadata', setDur);
+      a.addEventListener('durationchange', setDur);
+      if (a.readyState >= 1) setDur();
+    }
+  };
+  window.__felixNewsAudioBoot();
   var nav = document.querySelector('.site-nav');
   if (!nav) return;
   var map = {}, targets = [];
@@ -8697,6 +8880,230 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   if (slides.length) { idx = 0; paint(0); }
   resync();
+})();
+</script>
+<script>
+/* v26 — 📅 지난 기록 보기: 날짜 선택 아카이브 (Felix #6485 / #6490)
+   Felix #6485 "1분귀트임이나 퀴즈는 어제것은 없어진거?"
+   Felix #6490 "응 예전것도 다 볼수있게 지우지말고. 대신 스크롤 내리면서 무한대로 가지않게"
+   · 오늘 콘텐츠는 index.html 마커(DAILY/QUIZ/LISTENING/NEWS/TREND) 안에 그대로 있다.
+   · 지난 기록 보기 바의 날짜 칩을 누르면 data/archive/<section>.json 을 한 번만 불러와(메모리 캐시)
+     그 섹션 카드만 제자리에서 바꾼다 — 세로로 쌓이지 않아 페이지 높이가 그대로다.
+   · 지난 날짜를 보는 동안 리본 "지난 기록 · YYYY년 M월 D일" + "오늘 것으로 돌아가기".
+   · 오늘로 돌아오면 페이지가 처음 불러온 원래 HTML 스냅샷을 그대로 되돌린다.
+   · 날짜를 바꾸는 순간 #listening / #news 오디오는 멈춘다.
+   · 받아쓰기 정답 확인(__felixListenBoot)·세상이야기 라이트박스·뉴스 오디오 길이(__felixNewsAudioBoot)는
+     바꾼 뒤 다시 연결한다.
+   · 날짜가 7개를 넘으면 최신 7개만 칩으로 남기고 나머지는 <select>로 옮긴다 (JS 자동). */
+(function () {
+  'use strict';
+  var doc = document;
+  var SECTIONS = ['today', 'quiz', 'listening', 'news', 'trend'];
+  var MAX_CHIPS = 7;
+  var store = {};      // section -> { loaded, entries, promise }
+  var current = {};    // section -> active date
+  var nativeHTML = {}; // section -> the page's own (today) slot innerHTML
+  var todayDate = {};  // section -> bar[data-archive-today]
+
+  function parseYmd(ymd) {
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+    return p ? { y: +p[1], m: +p[2], d: +p[3] } : null;
+  }
+  function shortLabel(ymd) {
+    var p = parseYmd(ymd);
+    return p ? p.m + '/' + p.d : ymd;
+  }
+  function longLabel(ymd) {
+    var p = parseYmd(ymd);
+    return p ? p.y + '년 ' + p.m + '월 ' + p.d + '일' : ymd;
+  }
+  function chipLabel(sec, ymd) {
+    return ymd === todayDate[sec] ? '오늘 · ' + shortLabel(ymd) : shortLabel(ymd);
+  }
+
+  function slotOf(sec) { return doc.getElementById(sec + '-archive-slot'); }
+  function barOf(sec) { return doc.getElementById(sec + '-archive-bar'); }
+  function ribbonOf(sec) { return doc.getElementById(sec + '-archive-ribbon'); }
+
+  function pauseAudio(sec) {
+    var slot = slotOf(sec);
+    if (!slot) return;
+    Array.prototype.forEach.call(slot.querySelectorAll('audio, video'), function (m) {
+      try { if (!m.paused) m.pause(); } catch (e) {}
+    });
+  }
+
+  function setStatus(sec, msg) {
+    var bar = barOf(sec);
+    if (!bar) return;
+    var el = bar.querySelector('.archive-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function syncBar(sec) {
+    var bar = barOf(sec);
+    if (!bar) return;
+    var active = current[sec] || todayDate[sec];
+    Array.prototype.forEach.call(bar.querySelectorAll('.archive-chip'), function (chip) {
+      var on = chip.getAttribute('data-archive-date') === active;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var sel = bar.querySelector('.archive-select');
+    if (sel) {
+      var hasOpt = false;
+      Array.prototype.forEach.call(sel.options, function (o) { if (o.value && o.value === active) hasOpt = true; });
+      sel.value = hasOpt ? active : '';
+    }
+  }
+
+  function showRibbon(sec, ymd) {
+    var ribbon = ribbonOf(sec);
+    if (!ribbon) return;
+    if (!ymd) { ribbon.hidden = true; return; }
+    var txt = ribbon.querySelector('[data-archive-ribbon-text]');
+    if (txt) txt.textContent = '지난 기록 · ' + longLabel(ymd);
+    ribbon.hidden = false;
+  }
+
+  function rebind(sec) {
+    if (sec === 'listening' && typeof window.__felixListenBoot === 'function') window.__felixListenBoot();
+    if (sec === 'news' && typeof window.__felixNewsAudioBoot === 'function') window.__felixNewsAudioBoot();
+  }
+
+  /* After a date switch, bring the ribbon / top of the card back up on screen if the reader
+     tapped a chip at the bottom of a long card (sticky-header offset comes from scroll-margin-top). */
+  function bringIntoView(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    var r = el.getBoundingClientRect();
+    if (r.top >= 0 && r.top < window.innerHeight * 0.45) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+
+  function restoreToday(sec) {
+    var slot = slotOf(sec);
+    if (!slot) return;
+    pauseAudio(sec);
+    slot.innerHTML = nativeHTML[sec];
+    slot.classList.remove('is-archive');
+    current[sec] = todayDate[sec];
+    showRibbon(sec, '');
+    syncBar(sec);
+    setStatus(sec, '');
+    rebind(sec);
+    bringIntoView(slot);
+    try { doc.dispatchEvent(new CustomEvent('felix:archive', { detail: { section: sec, date: current[sec] } })); } catch (e) {}
+  }
+
+  function applyEntry(sec, entry) {
+    var slot = slotOf(sec);
+    if (!slot) return;
+    pauseAudio(sec);
+    slot.innerHTML = entry.html;
+    slot.classList.add('is-archive');
+    current[sec] = entry.date;
+    showRibbon(sec, entry.date);
+    syncBar(sec);
+    setStatus(sec, '');
+    rebind(sec);
+    bringIntoView(ribbonOf(sec) || slot);
+    try { doc.dispatchEvent(new CustomEvent('felix:archive', { detail: { section: sec, date: entry.date } })); } catch (e) {}
+  }
+
+  function loadArchive(sec) {
+    var st = store[sec];
+    if (st.loaded) return Promise.resolve(st.entries);
+    if (st.promise) return st.promise;
+    st.promise = fetch('data/archive/' + sec + '.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error('bad archive');
+        var map = {};
+        list.forEach(function (e) { if (e && e.date && typeof e.html === 'string') map[e.date] = e; });
+        st.entries = map;
+        st.loaded = true;
+        return map;
+      })
+      .catch(function (err) { st.promise = null; throw err; });
+    return st.promise;
+  }
+
+  function selectDate(sec, ymd) {
+    if (!ymd || !store[sec]) return;
+    if (ymd === todayDate[sec]) { restoreToday(sec); return; }
+    if (current[sec] === ymd) return;
+    loadArchive(sec).then(function (map) {
+      var entry = map[ymd];
+      if (!entry) { setStatus(sec, '이 날짜의 기록을 찾지 못했어요.'); syncBar(sec); return; }
+      applyEntry(sec, entry);
+    }, function () {
+      setStatus(sec, '지난 기록을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      syncBar(sec);
+    });
+  }
+
+  SECTIONS.forEach(function (sec) {
+    var bar = barOf(sec), slot = slotOf(sec);
+    if (!bar || !slot) return;
+    store[sec] = { loaded: false, entries: null, promise: null };
+    nativeHTML[sec] = slot.innerHTML;
+    todayDate[sec] = bar.getAttribute('data-archive-today') || '';
+    current[sec] = todayDate[sec];
+
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('.archive-chip'));
+    chips.forEach(function (chip) {
+      chip.textContent = chipLabel(sec, chip.getAttribute('data-archive-date'));
+    });
+
+    /* 최신 7개를 넘는 옛 날짜는 칩 대신 <select>로 (세로로 길어지지 않게) */
+    var older = bar.querySelector('.archive-older');
+    var sel = bar.querySelector('.archive-select');
+    if (older && sel && chips.length > MAX_CHIPS) {
+      var ph = doc.createElement('option');
+      ph.value = ''; ph.textContent = '날짜 선택';
+      sel.appendChild(ph);
+      chips.slice(MAX_CHIPS).forEach(function (chip) {
+        var d = chip.getAttribute('data-archive-date');
+        var opt = doc.createElement('option');
+        opt.value = d; opt.textContent = shortLabel(d);
+        sel.appendChild(opt);
+        if (chip.parentNode) chip.parentNode.removeChild(chip);
+      });
+      older.hidden = false;
+      sel.addEventListener('change', function () { if (sel.value) selectDate(sec, sel.value); });
+    }
+
+    /* 첫 기록일(오늘 하나뿐) → 칩 대신 "첫 기록일입니다 · 내일부터 지난 기록이 쌓여요" */
+    if (chips.length <= 1) bar.classList.add('is-first-day');
+
+    bar.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('.archive-chip') : null;
+      if (!chip || !bar.contains(chip)) return;
+      selectDate(sec, chip.getAttribute('data-archive-date'));
+    });
+
+    var ribbon = ribbonOf(sec);
+    if (ribbon) {
+      ribbon.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-archive-today-btn]') : null;
+        if (btn) restoreToday(sec);
+      });
+    }
+
+    syncBar(sec);
+  });
+
+  window.__felixArchive = {
+    select: selectDate,
+    back: restoreToday,
+    current: function (sec) { return current[sec] || ''; }
+  };
 })();
 </script>
 </body>
