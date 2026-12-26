@@ -6827,6 +6827,18 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     }
   } catch (e) {}
 
+  /* v52 — 오늘 오전 미리 눌러 본 pill 들이 felix_seen_<section> = 2026-12-27 로 남아 NEW 배지가 모두
+     꺼져 보이던 문제 (Felix "그리고 거기에 new도 표시하고"). 2026-12-27 새로 올라간 pill 6개
+     (daily 4 + world 2)의 seen 키만 한 번 비워 배지를 다시 보이게 하고, 그 뒤에는 누른 pill 하나만 꺼진다. */
+  try {
+    if (!localStorage.getItem('felix_v52_pill_seen_reset')) {
+      ['felix-episode', 'listening', 'today', 'quiz', 'news', 'trend'].forEach(function (k) {
+        localStorage.removeItem('felix_seen_' + k);
+      });
+      localStorage.setItem('felix_v52_pill_seen_reset', '1');
+    }
+  } catch (e) {}
+
   function ymdAge(ymd) {
     var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '').trim());
     if (!p) return null;
@@ -10424,11 +10436,21 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var anchor = opts.anchor || null;
     /* v49 — hubs show only the selected panel (or the route default when there is no sub-target) */
     var panelTop = showPanel(route, anchor);
-    var scrollId = anchor;
-    if (anchor && panelTop && panelTop.id) scrollId = panelTop.id; /* land on the top of the panel, not mid-section */
+    /* v52 — 허브 허브(#daily · #world · #info)의 pill·홈 CTA 는 그 허브의 맨 위에 착지한다 (scrollY 0).
+       Felix: "메인페이지에서 오늘의 10분보러가기 누르면 저렇게 상단화면이 보이게 페이지를 띄워줘.
+       그래야 펠릭스에피소드 오늘의 표현도 보이지." — v49 는 선택한 패널의 꼭대기까지 스크롤해서
+       '오늘도 10분!' 제목·설명·pill 4개가 고정 헤더 뒤로 들어가 버렸다.
+       이제 패널 자체가 목적지(#listening-section · #today · #quiz-section · #felix-episode ·
+       #news-section · #trend-section · #notice-section · #about)면 top 0 으로 올려 허브 헤드 + pill +
+       패널이 한 화면에 보이게 한다. 패널 안의 더 아래 앵커(#philosophy · #notice)만 그 자리로 스크롤. */
+    var targetEl = anchor ? doc.getElementById(anchor) : null;
+    var panelIsTarget = !!panelTop && (!anchor || targetEl === panelTop);
+    var scrollId = (anchor && !panelIsTarget) ? anchor : null;
+    /* an anchor inside a panel that is not shown → land on the hub top instead of a dead scroll */
+    if (scrollId && targetEl && targetEl.offsetParent === null) scrollId = null;
     if (!opts.keepScroll) {
       if (scrollId) {
-        /* combined view: smooth scroll to the top of the selected child panel (#today · #quiz-section …) */
+        /* hub: scroll to the exact in-panel anchor (#philosophy · #notice) */
         scrollToAnchor(scrollId, opts.smooth === false ? false : true);
       } else {
         jumpTop();
