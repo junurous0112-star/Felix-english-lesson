@@ -4267,6 +4267,38 @@ body.bgm-hidden #bgm-toggle {
   }
 }
 /* === v47:END === */
+
+/* === v49:START === */
+/* ==========================================================================
+   v49 — 전 경로 클릭 전환 UI 통일 (2026-12-27 · Felix "여기도 스크롤다운하면 다나오게 하지말고
+   각 분류를 클릭하면 그 부분만 나오게 해" / "전체 페이지를 통일성있게 클릭한 부분만 나오는 페이지로 앞으로 만들어")
+   · 허브 3곳(#daily · #world · #info)은 한 번에 패널 1개만 보인다 — 나머지는 hidden
+   · 고른 pill = 더스티 블루(--slate) 바탕 + 아이보리 글자 · aria-current="true"
+   · 홈 대표 영상 카드는 1분귀트임 EP08 로 되돌림 (Felix "메인페이지는 1분 귀트임영상으로 하는게 낫겠다")
+   ========================================================================== */
+[data-panel-for][hidden] { display: none !important; }
+.route-pill.is-active,
+.route-pill.is-active:hover,
+.route-pill[aria-current="true"],
+.route-pill[aria-current="true"]:hover {
+  background: var(--slate);
+  color: #FFFCF6;
+  box-shadow: inset 0 0 0 1px var(--slate), 0 6px 14px rgba(27, 54, 93, .16);
+}
+@media (prefers-color-scheme: dark) {
+  .route-pill.is-active,
+  .route-pill.is-active:hover,
+  .route-pill[aria-current="true"],
+  .route-pill[aria-current="true"]:hover {
+    background: var(--slate);
+    color: #0B1726;
+    box-shadow: inset 0 0 0 1px var(--slate);
+  }
+}
+@keyframes felixPanelIn { from { opacity: .3; } to { opacity: 1; } }
+[data-panel-for].is-panel-active { animation: felixPanelIn 200ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { [data-panel-for].is-panel-active { animation: none; } }
+/* === v49:END === */
 </style>
 </head>
 <body>
@@ -4355,22 +4387,20 @@ body.bgm-hidden #bgm-toggle {
   </section>
 
   <!-- HOME-GUITIM:START -->
-  <!-- ============ HOME FEATURED — 오늘도 10분! 대표 영상 (v44 · Felix #9010 → v45) ============
-       v45 hook · data/felix-episodes.json (optional array) 에 approved:true 인 Felix Episode 1개를 넣으면
-       이 카드가 그 영상으로 자동으로 바뀝니다 (JS: [data-home-guitim] · window.__felixEpisodeActive).
-       비어 있으면 지금의 EP08 1분귀트임 영상이 그대로 재생됩니다 — 빈 미디어 박스 없음.
-       예: {"id":"ep01","epNo":1,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
-            "expression":"Indian head bobble","teaser":"한 줄 소개",
-            "videoSrc":"assets/video/<승인된 영상>.mp4","posterSrc":"assets/video/<승인된 포스터>.webp"} -->
+  <!-- ============ HOME FEATURED — 오늘의 1분귀트임 대표 영상 (v44 · v49) ============
+       v49 (Felix "메인페이지는 1분 귀트임영상으로 하는게 낫겠다") — 홈 대표 영상은 항상 최신
+       1분귀트임(data/guitim-videos.json · EP08 약속 잡기)이다. data/felix-episodes.json 의
+       Felix Episode 는 #felix-episode 패널 안에서만 보여 준다 (홈 카드를 덮어쓰지 않는다).
+       CTA '#listening' → #daily 의 '1분귀트임' 패널로 바로 간다. -->
   <section class="home-guitim-band" id="home-guitim-card" data-home-guitim data-gt-ep="EP08" aria-labelledby="home-guitim-title">
     <div class="wrap">
       <div class="hg-card">
         <div class="hg-copy">
-          <p class="hg-kicker"><span class="hg-dot" aria-hidden="true"></span><span data-hg="label">오늘의 1분귀트임</span> · <span data-hg="ep">EP08</span></p>
+          <p class="hg-kicker"><span class="hg-dot" aria-hidden="true"></span><span data-hg="label">오늘의 1분귀트임</span> · <span data-hg="ep">EP08</span> · <span data-hg="ko">약속 잡기</span></p>
           <h2 class="hg-title" id="home-guitim-title" data-hg="title">하루 5분, 실제 영어 대화로 귀부터 열어 보세요.</h2>
-          <p class="hg-desc" data-hg="desc">하루 5분만 투자해도 귀랑 입이 훨씬 가벼워집니다. 아래 영상 가볍게 보고 오늘도 10분! 코너에서 표현·퀴즈까지 같이 챙겨 보세요.</p>
+          <p class="hg-desc" data-hg="desc">하루 5분만 투자해도 귀랑 입이 훨씬 가벼워집니다. 오늘은 약속을 미루고 다시 잡는 15초 대화로 <strong lang="en">swamped</strong> · <strong lang="en">rain check</strong> · <strong lang="en">down</strong> 세 표현을 귀에 붙여 보세요. 영상 가볍게 보고 오늘도 10분! 코너에서 표현·퀴즈까지 같이 챙겨 보세요.</p>
           <p class="hg-words" data-hg="words"><span lang="en">swamped</span><span class="hg-sep" aria-hidden="true"> · </span><span lang="en">rain check</span><span class="hg-sep" aria-hidden="true"> · </span><span lang="en">down</span></p>
-          <a class="btn hg-cta" href="#daily" data-hg="cta">오늘도 10분! 보러 가기 <span aria-hidden="true">→</span></a>
+          <a class="btn hg-cta" href="#listening" data-hg="cta">1분귀트임 보러 가기 <span aria-hidden="true">→</span></a>
         </div>
         <div class="hg-stage">
           <video class="hg-video" id="home-guitim-video" controls playsinline preload="metadata" poster="assets/video/1min-guitim-ep08.webp" width="720" height="1280" aria-label="EP08 · 약속 잡기 — 1분귀트임 대화 영상">
@@ -4460,7 +4490,7 @@ body.bgm-hidden #bgm-toggle {
 
 
 
-  <div class="route-view" data-route="info" id="route-info" hidden>
+  <div class="route-view" data-route="info" id="route-info" data-default-panel="notice" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
@@ -4474,7 +4504,7 @@ body.bgm-hidden #bgm-toggle {
     </nav>
 
   <!-- ============ NOTICE — 공지사항 전용 코너 (v18) ============ -->
-  <section class="section" id="notice-section" aria-labelledby="notice-title">
+  <section class="section" id="notice-section" aria-labelledby="notice-title" data-panel-for="info" data-panel-id="notice">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker">Notice · Class Information</p>
@@ -4604,7 +4634,7 @@ body.bgm-hidden #bgm-toggle {
   
 
   <!-- ============ 01 ABOUT ============ -->
-  <section class="chapter" id="about" aria-labelledby="about-title">
+  <section class="chapter" id="about" aria-labelledby="about-title" data-panel-for="info" data-panel-id="about" hidden>
     <div class="wrap">
       <header class="chapter-head">
         <p class="chapter-no" aria-hidden="true">01</p>
@@ -4721,7 +4751,7 @@ body.bgm-hidden #bgm-toggle {
   </section>
 
   <!-- ============ 02 FOUR PILLARS ============ -->
-  <section class="chapter alt" id="philosophy" aria-labelledby="philosophy-title">
+  <section class="chapter alt" id="philosophy" aria-labelledby="philosophy-title" data-panel-for="info" data-panel-id="about" hidden>
     <div class="wrap">
       <header class="chapter-head">
         <p class="chapter-no" aria-hidden="true">02</p>
@@ -4837,7 +4867,7 @@ body.bgm-hidden #bgm-toggle {
 
   </div> <!-- /route-info -->
 
-  <div class="route-view" data-route="daily" id="route-daily" hidden>
+  <div class="route-view" data-route="daily" id="route-daily" data-default-panel="felix-episode" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
@@ -4865,7 +4895,7 @@ body.bgm-hidden #bgm-toggle {
   <!-- FELIX-EPISODE:START -->
   <!-- v47 번호 규칙 (#9830): 게시하는 날마다 EP01 → EP02 → EP03 … 한 편씩 순서대로 (다음 편 = EP02 · data/felix-episodes.json 은 승인 영상 전까지 [] 유지).
        본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다. -->
-  <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title">
+  <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title" data-panel-for="daily" data-panel-id="felix-episode">
     <div class="wrap">
       <div class="ep-head">
         <div>
@@ -4917,7 +4947,7 @@ body.bgm-hidden #bgm-toggle {
   <!-- FELIX-EPISODE:END -->
 
   <!-- ============ LISTENING — independent section (v10) ============ -->
-  <section class="section alt" id="listening-section" aria-label="1분귀트임">
+  <section class="section alt" id="listening-section" aria-label="1분귀트임" data-panel-for="daily" data-panel-id="listening" hidden>
     <div class="wrap">
       <div class="archive-ribbon" id="listening-archive-ribbon" hidden>
         <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
@@ -5065,7 +5095,7 @@ body.bgm-hidden #bgm-toggle {
   </section>
 
   <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
-  <section class="today-band" id="today" aria-labelledby="today-title">
+  <section class="today-band" id="today" aria-labelledby="today-title" data-panel-for="daily" data-panel-id="today" hidden>
     <div class="wrap">
       <div class="archive-ribbon" id="today-archive-ribbon" hidden>
         <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
@@ -5142,7 +5172,7 @@ body.bgm-hidden #bgm-toggle {
   </section>
 
   <!-- ============ QUIZ — independent section (v10) ============ -->
-  <section class="section" id="quiz-section" aria-label="1분퀴즈">
+  <section class="section" id="quiz-section" aria-label="1분퀴즈" data-panel-for="daily" data-panel-id="quiz" hidden>
     <div class="wrap">
       <div class="archive-ribbon" id="quiz-archive-ribbon" hidden>
         <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
@@ -5266,7 +5296,7 @@ body.bgm-hidden #bgm-toggle {
 
   </div> <!-- /route-daily -->
 
-  <div class="route-view" data-route="world" id="route-world" hidden>
+  <div class="route-view" data-route="world" id="route-world" data-default-panel="news" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
@@ -5280,7 +5310,7 @@ body.bgm-hidden #bgm-toggle {
     </nav>
 
   <!-- ============ NEWS — 간밤의 뉴스 6분야 (v18) ============ -->
-  <section class="section" id="news-section" aria-labelledby="news-title">
+  <section class="section" id="news-section" aria-labelledby="news-title" data-panel-for="world" data-panel-id="news">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker">Morning World News · <time datetime="2026-12-27">2026년 12월 27일</time></p>
@@ -5374,7 +5404,7 @@ body.bgm-hidden #bgm-toggle {
   
 
   <!-- ============ TREND — daily current affairs unit: single-page reading summary + back-page preview (v21) ============ -->
-  <section class="section alt" id="trend-section" aria-labelledby="trend-section-title">
+  <section class="section alt" id="trend-section" aria-labelledby="trend-section-title" data-panel-for="world" data-panel-id="trend" hidden>
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker">Stories from Around the World</p>
@@ -10183,10 +10213,12 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
                    #community · #materials · #qna
    · only the active .route-view[data-route] renders (hidden attribute)
    · Back/Forward + direct shareable URLs work; old section hashes (#today, #quiz, #listening,
-     #notice, #about, #philosophy, #news, #trend …) open the parent combined view and smoothly
-     scroll to that section
+     #notice, #about, #philosophy, #news, #trend …) open the parent combined view, select the
+     matching child panel and land at the top of that panel
+   · v49 — the three combined hubs (#daily · #world · #info) show ONE [data-panel-for] panel at a
+     time (others hidden + their media paused); the active pill carries .is-active + aria-current="true"
    · every route change scrolls to the top and pauses audio in the view being left
-   · same-route link clicks scroll to the tapped section (or back to the top) */
+   · same-route link clicks switch to the tapped panel (or back to the top) */
 (function () {
   'use strict';
   var doc = document;
@@ -10254,6 +10286,51 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       if (activeView && activeView.contains(m)) return;
       try { if (!m.paused) m.pause(); } catch (e) {}
     });
+  }
+
+  /* v49 — pause every <video>/<audio> inside a panel that is about to be hidden */
+  function pauseMediaIn(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('audio, video'), function (m) {
+      try { if (!m.paused) m.pause(); } catch (e) {}
+    });
+  }
+
+  /* v49 — which child panel does this anchor belong to? (null → use the route default) */
+  function panelIdFor(view, anchorId) {
+    if (!view || !anchorId) return null;
+    var el = doc.getElementById(anchorId);
+    if (!el || !view.contains(el)) return null;
+    var p = el.closest ? el.closest('[data-panel-for]') : null;
+    if (p && view.contains(p)) return p.getAttribute('data-panel-id');
+    return null;
+  }
+
+  /* v49 — exclusive single-panel switching for the hub routes.
+     returns the first visible panel element (scroll target) or null for routes without panels. */
+  function showPanel(route, anchorId) {
+    var view = VALID[route];
+    if (!view) return null;
+    var panels = Array.prototype.slice.call(view.querySelectorAll('[data-panel-for]'));
+    if (!panels.length) return null;
+    var active = panelIdFor(view, anchorId) || view.getAttribute('data-default-panel') || panels[0].getAttribute('data-panel-id');
+    var ok = panels.some(function (p) { return p.getAttribute('data-panel-id') === active; });
+    if (!ok) active = panels[0].getAttribute('data-panel-id');
+    var first = null;
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-panel-id') === active;
+      if (on && !first) first = p;
+      if (!on) pauseMediaIn(p);
+      p.hidden = !on;
+      p.classList.toggle('is-panel-active', on);
+    });
+    Array.prototype.forEach.call(view.querySelectorAll('.route-pills a[data-nav-for]'), function (a) {
+      var on = a.getAttribute('data-section') === active;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    return first;
   }
 
   /* instant jump to the top — html { scroll-behavior: smooth } must not animate a route switch */
@@ -10345,10 +10422,14 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     pauseMedia(activeView);
     try { if (typeof window.__felixNavActive === 'function') window.__felixNavActive(route); } catch (e) {}
     var anchor = opts.anchor || null;
+    /* v49 — hubs show only the selected panel (or the route default when there is no sub-target) */
+    var panelTop = showPanel(route, anchor);
+    var scrollId = anchor;
+    if (anchor && panelTop && panelTop.id) scrollId = panelTop.id; /* land on the top of the panel, not mid-section */
     if (!opts.keepScroll) {
-      if (anchor) {
-        /* combined view: smooth scroll down to the tapped child section (#today · #quiz-section …) */
-        scrollToAnchor(anchor, opts.smooth === false ? false : true);
+      if (scrollId) {
+        /* combined view: smooth scroll to the top of the selected child panel (#today · #quiz-section …) */
+        scrollToAnchor(scrollId, opts.smooth === false ? false : true);
       } else {
         jumpTop();
         window.requestAnimationFrame(function () {
@@ -10395,7 +10476,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       }
     }
     if (route === current && anchor) {
-      scrollToAnchor(anchor, true);
+      showRoute(route, { anchor: anchor });
       return;
     }
     showRoute(route, { anchor: anchor });
@@ -11349,16 +11430,16 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var card = r.querySelector('#guitim-card');
     active = card ? (card.getAttribute('data-gt-ep') || '') : '';
   }
-  /* 홈 화면 대표 카드(#home-guitim-card) — 최신 편(epNo 최대)을 가리킨다 */
+  /* 홈 화면 대표 카드(#home-guitim-card) — 최신 1분귀트임 편(epNo 최대)을 가리킨다 (v49: 항상 1분귀트임) */
   function paintHome(ep) {
-    /* v45 — 승인된 Felix Episode 가 홈 대표 카드를 쓰는 중이면 v44 1분귀트임은 덮어쓰지 않는다 */
-    if (window.__felixEpisodeActive) return;
     var box = doc.querySelector('[data-home-guitim]');
     if (!box || !ep) return;
     var code = codeOf(ep);
     box.setAttribute('data-gt-ep', code);
     var epEl = box.querySelector('[data-hg="ep"]');
     if (epEl) epEl.textContent = code;
+    var koEl = box.querySelector('[data-hg="ko"]');
+    if (koEl && ep.titleKo) koEl.textContent = ep.titleKo;
     var words = box.querySelector('[data-hg="words"]');
     if (words) words.innerHTML = (ep.expressions || []).map(function (x) {
       return '<span lang="en">' + esc(x.term) + '</span>';
@@ -11432,26 +11513,18 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 <script>
 /* v45 — Felix Episode 승인 영상 훅 (data/felix-episodes.json · optional array)
    · 파일이 비어 있으면 아무것도 하지 않는다 —
-     #felix-episode [data-episode-video] 는 hidden 그대로(빈 박스 없음), 홈 대표 카드는 v44 EP08 1분귀트임 영상 그대로.
+     #felix-episode [data-episode-video] 는 hidden 그대로(빈 박스 없음).
    · approved:true 인 편이 들어오면 (epNo 가장 큰 편 하나):
-     ① #felix-episode 의 영상 슬롯을 열고 영상·포스터를 바인딩
-     ② 홈 대표 카드(#home-guitim-card)를 그 Felix Episode 영상으로 교체
-        (window.__felixEpisodeActive = true → v44 paintHome 이 뒤늦게 덮어쓰지 않는다)
-   · 스키마: { id, epNo, approved, date?, titleKo, expression?, teaser?, videoSrc, posterSrc, ctaHref? }
-     예) {"id":"ep01","epNo":1,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
-          "expression":"Indian head bobble","teaser":"한 줄 소개",
-          "videoSrc":"assets/video/<승인된 영상>.mp4","posterSrc":"assets/video/<승인된 포스터>.webp"} */
+     #felix-episode ([data-episode-video] 슬롯)을 열고 영상·포스터를 바인딩한다.
+   · v49 — 홈 대표 카드(#home-guitim-card)는 Felix Episode 로 덮어쓰지 않는다.
+     홈은 항상 최신 1분귀트임 (data/guitim-videos.json · v44 paintHome).
+   · 스키마: { id, epNo, approved, date?, titleKo, expression?, teaser?, videoSrc, posterSrc?, ctaHref? } */
 (function () {
   'use strict';
   var doc = document;
   var DATA_URL = 'data/felix-episodes.json';
 
   function pad2(n) { n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function ymdKst() {
     try {
       return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -11490,34 +11563,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     setVideo(doc.getElementById('felix-episode-video'), ep, code + ' · ' + (ep.titleKo || 'Felix Episode') + ' — Felix Episode 영상');
     slot.hidden = false;
   }
-  function bindHome(ep) {
-    var box = doc.querySelector('[data-home-guitim]');
-    if (!box) return;
-    window.__felixEpisodeActive = true;
-    var code = codeOf(ep);
-    box.setAttribute('data-gt-ep', code);
-    var label = box.querySelector('[data-hg="label"]');
-    if (label) label.textContent = '오늘의 Felix Episode';
-    var epEl = box.querySelector('[data-hg="ep"]');
-    if (epEl) epEl.textContent = code;
-    var title = box.querySelector('[data-hg="title"]');
-    if (title && ep.titleKo) title.textContent = ep.titleKo;
-    var desc = box.querySelector('[data-hg="desc"]');
-    if (desc && ep.teaser) desc.textContent = ep.teaser;
-    var words = box.querySelector('[data-hg="words"]');
-    if (words && ep.expression) words.innerHTML = '<span lang="en">' + esc(ep.expression) + '</span>';
-    var cta = box.querySelector('[data-hg="cta"]');
-    if (cta) cta.setAttribute('href', ep.ctaHref || '#felix-episode');
-    var v = box.querySelector('#home-guitim-video');
-    var s = box.querySelector('#home-guitim-video-src');
-    var fb = box.querySelector('[data-hg="fallback"]');
-    if (s) {
-      s.setAttribute('src', ep.videoSrc);
-      s.setAttribute('type', 'video/mp4');
-      if (fb) { fb.setAttribute('href', ep.videoSrc); fb.textContent = code + ' 영상(MP4)'; }
-    }
-    setVideo(v, ep, code + ' · ' + (ep.titleKo || 'Felix Episode') + ' — Felix Episode 영상');
-  }
   function boot() {
     if (typeof fetch !== 'function') return;
     fetch(DATA_URL + '?d=' + ymdKst(), { cache: 'no-store' })
@@ -11527,9 +11572,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         var ep = pickApproved(arr);
         if (!ep) return;
         bindPanel(ep);
-        bindHome(ep);
       })
-      .catch(function () { /* 비어 있거나 없으면 v44 EP08 폴백 유지 */ });
+      .catch(function () { /* 비어 있거나 없으면 빈 슬롯 유지 */ });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
