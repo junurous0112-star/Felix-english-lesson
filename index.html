@@ -4245,6 +4245,28 @@ body.bgm-hidden #bgm-toggle {
   .ep-card { border-radius: 18px; }
 }
 /* === v45:END === */
+
+/* === v47:START === */
+/* ==========================================================================
+   v47 — Felix Episode 번호·자간  (2026-12-27 · Felix #9830 / #9856)
+   ① 번호: 게시할 때는 EP01 부터 매일 순서대로 — EP01 → EP02 → EP03 …
+      (카타르 편 = EP01 · 스토리·핵심 표현 `Indian head bobble` 그대로)
+   ② #9856 좌우정렬 자간: 모바일(≤699px) word-break: keep-all 이 단어를 통째로
+      다음 줄로 넘겨 한국어 단어 사이가 크게 벌어지던 문제 — v12·v13·v20·v22 에서
+      검증한 모바일 규칙(word-break: normal · text-wrap: wrap · text-align-last: left)
+      으로 전환. 데스크톱(≥700px)은 넓은 줄이라 keep-all 유지.
+   ========================================================================== */
+@media (max-width: 699px) {
+  .ep-lead, .ep-p, .ep-expr-def {
+    word-break: normal;
+    text-justify: inter-character;
+    line-break: strict;
+    overflow-wrap: break-word;
+    text-wrap: wrap;
+    text-align-last: left;
+  }
+}
+/* === v47:END === */
 </style>
 </head>
 <body>
@@ -4337,7 +4359,7 @@ body.bgm-hidden #bgm-toggle {
        v45 hook · data/felix-episodes.json (optional array) 에 approved:true 인 Felix Episode 1개를 넣으면
        이 카드가 그 영상으로 자동으로 바뀝니다 (JS: [data-home-guitim] · window.__felixEpisodeActive).
        비어 있으면 지금의 EP08 1분귀트임 영상이 그대로 재생됩니다 — 빈 미디어 박스 없음.
-       예: {"id":"ep16","epNo":16,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
+       예: {"id":"ep01","epNo":1,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
             "expression":"Indian head bobble","teaser":"한 줄 소개",
             "videoSrc":"assets/video/<승인된 영상>.mp4","posterSrc":"assets/video/<승인된 포스터>.webp"} -->
   <section class="home-guitim-band" id="home-guitim-card" data-home-guitim data-gt-ep="EP08" aria-labelledby="home-guitim-title">
@@ -4839,8 +4861,10 @@ body.bgm-hidden #bgm-toggle {
       </div>
     </nav>
 
-  <!-- ============ FELIX EPISODE — 오늘도 10분! 코너 1 (v45) ============ -->
+  <!-- ============ FELIX EPISODE — 오늘도 10분! 코너 1 (v45 · v47 EP01부터 매일 순서대로) ============ -->
   <!-- FELIX-EPISODE:START -->
+  <!-- v47 번호 규칙 (#9830): 게시하는 날마다 EP01 → EP02 → EP03 … 한 편씩 순서대로 (다음 편 = EP02 · data/felix-episodes.json 은 승인 영상 전까지 [] 유지).
+       본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다. -->
   <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title">
     <div class="wrap">
       <div class="ep-head">
@@ -4852,7 +4876,7 @@ body.bgm-hidden #bgm-toggle {
       </div>
       <p class="ep-lead">호주와 카타르에서 보낸 날들을 한 편씩 옮겨 적은 이야기입니다. 오늘은 도하의 카페에서 있었던 그날을 꺼내 봅니다.</p>
 
-      <article class="ep-card" id="felix-episode-card" aria-label="Felix Episode EP16 — 수수께끼의 인도식 고개 까딱임">
+      <article class="ep-card" id="felix-episode-card" aria-label="Felix Episode EP01 — 수수께끼의 인도식 고개 까딱임">
         <!-- v45 — 승인 영상 슬롯. data/felix-episodes.json 에 approved:true 인 편이 들어오면
              JS 가 [data-episode-video] 를 열고 영상을 바인딩한다. 승인 전에는 hidden 그대로 (빈 박스·자리표시 없음). -->
         <div class="ep-video-slot" data-episode-video hidden>
@@ -4868,7 +4892,7 @@ body.bgm-hidden #bgm-toggle {
         </div>
 
         <header class="ep-story-head">
-          <p class="ep-ep">EP16 · 카타르 편</p>
+          <p class="ep-ep">EP01 · 카타르 편</p>
           <h3 class="ep-story-title" id="felix-episode-story-title">수수께끼의 인도식 고개 까딱임</h3>
           <p class="ep-story-sub" lang="en">Indian Head Bobble</p>
         </header>
@@ -4878,7 +4902,7 @@ body.bgm-hidden #bgm-toggle {
           <p class="ep-p">아니, 다들 해맑게 웃으면서 고개를 좌우로 <strong>까딱~ 까딱~</strong> 하시는 거야.</p>
           <p class="ep-p">우리 한국 사람 정서엔 고개를 좌우로 젓는 건 무조건 <strong>“아니요, 안 돼요, 꺼지세요”</strong> 아니냐. 그래서 난 속으로 ‘아… 다 앉으시는구나, 여긴 만석이구나’ 하고 네 테이블을 싹 다 그냥 지나쳐서 카페 한가운데 커피 들고 멍하니 서 있었다.</p>
           <p class="ep-p">그러다 돌아보니까 네 테이블 다 여전히 날 보면서 세상 해맑게 <strong>까딱~ 까딱~</strong> 하고 계시더라. 그 순간 진짜 머릿속에 물음표 백 개 뜨면서 <em>“엥? 뭐지…?”</em> 싶었지.</p>
-          <p class="ep-p">나중에 알고 보니까 그게 바로 전설의 <strong>Indian head bobble(인도식 고개 까딱임)</strong>이었다. 이 동작은 속도랑 타이밍에 따라 <strong>“예스”, “좋아요”, “듣고 있어요”, “오세요~”</strong>가 다 된다! 웃으면서 천천히 갸웃거리면 그냥 기분 좋은 YES였던 거지. 그날 제대로 느꼈다 — 아, 영어는 단어가 아니라 문화구나.</p>
+          <p class="ep-p">나중에 알고 보니까 그게 바로 전설의 <strong>Indian head bobble(인도식 고개 까딱임)</strong>이었다. 이 동작은 속도랑 타이밍에 따라서 <strong>“예스”, “좋아요”, “듣고 있어요”, “오세요~”</strong>가 다 된다! 웃으면서 천천히 갸웃거리면 그냥 기분 좋은 YES였던 거지. 그날 제대로 느꼈다 — 아, 영어는 단어가 아니라 문화구나.</p>
           <p class="ep-p">웃긴 건 도하에서 6년쯤 살고 나니까, 어느 날 복도에서 인사하다 내 고개가 저절로 좌우로 까딱거리고 있더라는 거다. 그래서 아직도 가끔 혼자 생각한다 — 인도행 비행기는 괜히 타기 좀 무서울 것 같다고. 기내 승객 300명이 동시에 까딱거리면… 난기류 꽤 거세지 않을까? ㅋㅋ</p>
         </div>
 
@@ -11414,7 +11438,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
      ② 홈 대표 카드(#home-guitim-card)를 그 Felix Episode 영상으로 교체
         (window.__felixEpisodeActive = true → v44 paintHome 이 뒤늦게 덮어쓰지 않는다)
    · 스키마: { id, epNo, approved, date?, titleKo, expression?, teaser?, videoSrc, posterSrc, ctaHref? }
-     예) {"id":"ep16","epNo":16,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
+     예) {"id":"ep01","epNo":1,"approved":true,"titleKo":"수수께끼의 인도식 고개 까딱임",
           "expression":"Indian head bobble","teaser":"한 줄 소개",
           "videoSrc":"assets/video/<승인된 영상>.mp4","posterSrc":"assets/video/<승인된 포스터>.webp"} */
 (function () {

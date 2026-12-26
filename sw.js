@@ -6,7 +6,7 @@
    HTTPS 또는 localhost에서만 등록됩니다.
    ========================================================================== */
 
-const CACHE_NAME = 'felix-english-v46';
+const CACHE_NAME = 'felix-english-v47';
 const PRECACHE = [
   './',
   './index.html',
