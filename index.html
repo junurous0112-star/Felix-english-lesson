@@ -3938,10 +3938,10 @@ body.bgm-hidden #bgm-toggle {
   .site-nav a .nav-new { top: 2px; right: 5px; }
   #main > section[id], #main > * [id] { scroll-margin-top: 132px; }
 }
-.route-pills { margin-top: 10px; }
-.route-pills-inner { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.route-pills { margin-top: 14px; }
+.route-pills-inner { display: flex; flex-wrap: wrap; gap: 10px 7px; align-items: center; }
 .route-pill {
-  position: relative;
+  position: relative; overflow: visible;
   display: inline-flex; align-items: center; gap: 5px;
   min-height: 36px; padding: 0 14px; border-radius: 999px;
   background: var(--paper); color: var(--quiet); text-decoration: none;
@@ -3951,7 +3951,7 @@ body.bgm-hidden #bgm-toggle {
 }
 .route-pill:hover { background: var(--tint-2); color: var(--ink); }
 .route-pill:active { transform: scale(.97); }
-.route-pill .nav-new { position: absolute; top: -6px; right: -3px; margin: 0; padding: 1px 4px; font-size: 7.5px; letter-spacing: .02em; line-height: 1; }
+.route-pill .nav-new { position: absolute; top: -6px; right: -2px; margin: 0; padding: 2px 5px; font-size: 8px; letter-spacing: .02em; line-height: 1; }
 @media (prefers-color-scheme: dark) {
   .route-pill { background: #1E2B42; box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .26); color: #A9B8CE; }
   .route-pill:hover { background: #243149; color: #E8EEF7; }
@@ -6406,6 +6406,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var NEW_DAYS_NAV = 2;
   var NEW_DAYS_MAT = 7;
 
+  /* v43 — quick-jump pills are separate destinations. Visitors from the pre-v42 top tabs
+     may still hold felix_seen_today·quiz·listening·news·trend·notice from tapping those old
+     top tabs; clear those legacy child keys once so the first v43 visit actually shows the
+     fresh NEW pill badges. After this reset, tapping a pill clears only that pill's badge. */
+  try {
+    if (!localStorage.getItem('felix_v43_pill_seen_reset')) {
+      ['today', 'quiz', 'listening', 'news', 'trend', 'notice'].forEach(function (k) {
+        localStorage.removeItem('felix_seen_' + k);
+      });
+      localStorage.setItem('felix_v43_pill_seen_reset', '1');
+    }
+  } catch (e) {}
+
   function ymdAge(ymd) {
     var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '').trim());
     if (!p) return null;
@@ -6448,8 +6461,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       var key = navSectionOf(a);
       var ymd = navLinkDate(a);
       var show = isNewSince(ymd, NEW_DAYS_NAV, 'felix_seen_' + key);
-      var parent = a.getAttribute('data-nav-for');
-      if (show && parent) show = isNewSince(ymd, NEW_DAYS_NAV, 'felix_seen_' + parent);
+      /* v43 — a quick-jump pill is dismissed only by tapping that pill itself; tapping the
+         parent top tab (felix_seen_daily …) must not hide the pills before they are seen. */
       badge.hidden = !show;
     });
   }
