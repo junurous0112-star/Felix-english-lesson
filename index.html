@@ -3399,14 +3399,50 @@ body {
 .subcat-tab:active { transform: scale(.97); }
 .subcat-tab[aria-pressed="true"] { background: var(--slate); color: var(--on-ink); box-shadow: none; }
 .subcat-tab .sub-n { font-size: 12px; font-weight: 600; opacity: .78; font-variant-numeric: tabular-nums; }
-.mat-group {
-  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 7px;
-  margin: 8px 0 -2px; padding: 0 2px 9px; border-bottom: 1px solid var(--line);
+/* ---------- 11c) v39 — collapsible group accordion (열기 ▾ / 접기 ▴) ---------- */
+.mat-acc { grid-column: 1 / -1; min-width: 0; }
+.mat-group-toggle {
+  appearance: none; border: 1px solid var(--rule); cursor: pointer;
+  width: 100%; min-width: 0; min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-radius: 16px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: var(--shadow-card, 0 4px 18px rgba(48, 62, 78, .045));
+  font: inherit; text-align: left;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out, transform 120ms ease-out;
 }
-.mat-group:first-child { margin-top: 0; }
+.mat-group-toggle:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-card-hi, 0 8px 24px rgba(48, 62, 78, .08)); }
+.mat-group-toggle:active { transform: scale(.992); }
+.mat-group-toggle[aria-expanded="true"] {
+  background: var(--tint); border-color: color-mix(in srgb, var(--slate) 38%, transparent);
+  box-shadow: none;
+}
+.mat-group-left { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; min-width: 0; }
 .mat-group-name { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
-.mat-group-n { font-size: 12.5px; font-weight: 700; color: var(--slate); font-variant-numeric: tabular-nums; }
-@media (max-width: 620px) { .mat-group { margin-top: 6px; } }
+.mat-group-n {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  background: var(--tint); color: var(--accent-ink);
+  font-size: 12px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: background-color 180ms ease-out;
+}
+.mat-group-toggle[aria-expanded="true"] .mat-group-n { background: var(--paper); }
+.mat-group-new { padding: 2px 5px; font-size: 9px; letter-spacing: .04em; line-height: 1.1; }
+.mat-group-state {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .01em; color: var(--slate); white-space: nowrap;
+}
+.mat-group-chevron { display: block; width: 16px; height: 16px; transition: transform 220ms cubic-bezier(.3, .7, .3, 1); }
+.mat-group-toggle[aria-expanded="true"] .mat-group-chevron { transform: rotate(180deg); }
+.mat-acc-body {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 12px;
+  animation: matAccIn 240ms ease-out both;
+}
+.mat-acc-body[hidden] { display: none; }
+@keyframes matAccIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mat-acc-body { animation: none; } .mat-group-chevron { transition: none; } }
+@media (min-width: 640px) { .mat-acc-body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mat-acc-body { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 620px) { .mat-group-toggle { padding: 13px 15px; min-height: 52px; } }
 
 /* ---------- 12) Quiz ---------- */
 .quiz-opic, .quiz-toeic, .quiz-ielts { --quiz-c: var(--slate); }
@@ -8020,6 +8056,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var lastCat = null;
   var subBarEl = doc.getElementById('mat-subcats');
   var subTabs = [];
+  var openGroups = {};  /* v39 — accordion groups currently expanded; every entry starts all-collapsed */
+  var accSeq = 0;
 
   function countFor(cat) {
     if (cat === 'all') return MATERIALS.length;
@@ -8119,23 +8157,58 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     '</button>';
   }
 
-  function matGroupHtml(label, n) {
-    return '<h4 class="mat-group"><span class="mat-group-name">' + esc(label) + '</span><span class="mat-group-n">' + n + '</span></h4>';
+  function hasNewItem(items) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].updated && ymdFresh(items[i].updated, NEW_DAYS_MAT)) return true;
+    }
+    return false;
+  }
+
+  var chevronDown = '<svg class="mat-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  /* v39 — one collapsible group: full-width toggle row (closed by default) + its card grid */
+  function matGroupHtml(key, label, items) {
+    var bodyId = 'mat-acc-body-' + (++accSeq);
+    var isOpen = !!openGroups[key];
+    var cards = '';
+    items.forEach(function (m) { cards += matCardHtml(m); });
+    return '<div class="mat-acc" data-group="' + esc(key) + '">' +
+      '<button class="mat-group-toggle" type="button" data-group="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="' + bodyId + '">' +
+        '<span class="mat-group-left">' +
+          '<span class="mat-group-name">' + esc(label) + '</span>' +
+          '<span class="mat-group-n">' + items.length + '종</span>' +
+          (hasNewItem(items) ? '<span class="new-pill mat-group-new">NEW</span>' : '') +
+        '</span>' +
+        '<span class="mat-group-state"><span class="mat-group-state-txt">' + (isOpen ? '접기' : '열기') + '</span>' + chevronDown + '</span>' +
+      '</button>' +
+      '<div class="mat-acc-body" id="' + bodyId + '"' + (isOpen ? '' : ' hidden') + '>' + cards + '</div>' +
+    '</div>';
+  }
+
+  function setGroupOpen(btn, open) {
+    var key = btn.getAttribute('data-group');
+    var body = doc.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var txt = btn.querySelector('.mat-group-state-txt');
+    if (txt) txt.textContent = open ? '접기' : '열기';
+    if (body) body.hidden = !open;
+    if (open) openGroups[key] = true; else delete openGroups[key];
   }
 
   function renderMaterials() {
     var html = '';
     var shown = 0;
-    function pushGroup(label, items) {
-      html += matGroupHtml(label, items.length);
-      items.forEach(function (m) { html += matCardHtml(m); });
+    accSeq = 0;
+    openGroups = {};  /* v39 — entry · category switch · 전체 pill all return to the clean collapsed index */
+    function pushGroup(key, label, items) {
+      html += matGroupHtml(key, label, items);
       shown += items.length;
     }
     if (currentFilter === 'all') {
       /* grouped by main category, in hub order */
       MAT_CATS.forEach(function (c) {
         var list = MATERIALS.filter(function (m) { return m.cat === c.key; });
-        if (list.length) pushGroup(c.name, list);
+        if (list.length) pushGroup('cat:' + c.key, c.name, list);
       });
     } else if (subcatCfg(currentFilter)) {
       var catItems = MATERIALS.filter(function (m) { return m.cat === currentFilter; });
@@ -8147,8 +8220,8 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
           for (var i = 0; i < buckets.length; i++) { if (buckets[i].key === m.subcat) { b = buckets[i]; break; } }
           if (b) b.items.push(m); else other.push(m);
         });
-        buckets.forEach(function (b) { if (b.items.length) pushGroup(b.label, b.items); });
-        if (other.length) pushGroup('기타', other);
+        buckets.forEach(function (b) { if (b.items.length) pushGroup(currentFilter + ':' + b.key, b.label, b.items); });
+        if (other.length) pushGroup(currentFilter + ':other', '기타', other);
       } else {
         var subItems = catItems.filter(function (m) { return m.subcat === currentSub; });
         subItems.forEach(function (m) { html += matCardHtml(m); });
@@ -8163,6 +8236,11 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     countEl.textContent = shown + '개의 자료';
     Array.prototype.forEach.call(grid.querySelectorAll('.mat-card'), function (b) {
       b.addEventListener('click', function () { openMat(b.getAttribute('data-id')); });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('.mat-group-toggle'), function (btn) {
+      btn.addEventListener('click', function () {
+        setGroupOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+      });
     });
   }
 
