@@ -2809,7 +2809,7 @@ html { scroll-behavior: auto; }
 .hub-title { margin: 5px 0 0; font-family: var(--sans); font-weight: 800; font-size: clamp(22px, 3vw, 30px); line-height: 1.25; letter-spacing: -.03em; color: var(--ink); }
 .hub-desc { margin: 7px 0 0; font-size: 14.5px; line-height: 1.62; color: var(--quiet); text-align: left; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-@media (min-width: 760px) { .hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 760px) { .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
 .hub-card {
   --hub-c: #2F6BFF;
   position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
@@ -3923,12 +3923,47 @@ body.bgm-hidden #bgm-toggle {
   .lq-card { border-radius: 16px; }
   .lq-a-body p { font-size: 14.8px; line-height: 1.78; }
 }
-/* v34 — hub grid with 10 cards: mobile 2 cols (5×2) · tablet 2 cols · desktop ≥1024 5 cols (5×2) */
-@media (min-width: 760px) and (max-width: 1023px) {
-  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* v42 — hub grid with 6 cards: mobile 2 cols (2×3) · tablet/desktop 3 cols (3×2) */
+@media (min-width: 760px) {
+  .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
-  .hub-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* ==========================================================================
+   v42 — 6-tab navigation · combined route views · quick-jump pills (#route-pills)
+   ========================================================================== */
+/* v42 — mobile (≤640px): the 6 combined tabs sit as a crisp 3×2 grid under the brand row */
+@media (max-width: 640px) {
+  .site-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; overflow: visible; padding: 0 2px 2px; }
+  .site-nav a { justify-content: center; min-width: 0; padding: 0 4px; min-height: 38px; font-size: 12.5px; letter-spacing: -.02em; border-radius: 10px; }
+  .site-nav a .nav-new { top: 2px; right: 5px; }
+  #main > section[id], #main > * [id] { scroll-margin-top: 132px; }
+}
+.route-pills { margin-top: 10px; }
+.route-pills-inner { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.route-pill {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 36px; padding: 0 14px; border-radius: 999px;
+  background: var(--paper); color: var(--quiet); text-decoration: none;
+  font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.route-pill:hover { background: var(--tint-2); color: var(--ink); }
+.route-pill:active { transform: scale(.97); }
+.route-pill .nav-new { position: absolute; top: -6px; right: -3px; margin: 0; padding: 1px 4px; font-size: 7.5px; letter-spacing: .02em; line-height: 1; }
+@media (prefers-color-scheme: dark) {
+  .route-pill { background: #1E2B42; box-shadow: inset 0 0 0 1px rgba(120, 160, 255, .26); color: #A9B8CE; }
+  .route-pill:hover { background: #243149; color: #E8EEF7; }
+}
+/* v42 — home hub colors for the 6 combined cards (info · daily · world) */
+.hub-card[data-hub="info"] { --hub-c: #4F46E5; }
+.hub-card[data-hub="daily"] { --hub-c: #FF6B4A; }
+.hub-card[data-hub="world"] { --hub-c: #2F6BFF; }
+@media (prefers-color-scheme: dark) {
+  .hub-card[data-hub="info"] { --hub-c: #A5B4FC; }
+  .hub-card[data-hub="daily"] { --hub-c: #FF9279; }
+  .hub-card[data-hub="world"] { --hub-c: #8AB0FF; }
 }
 </style>
 </head>
@@ -3942,14 +3977,10 @@ body.bgm-hidden #bgm-toggle {
       <span class="brand-word">Felix English</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="#notice" data-section="notice" data-updated="2026-12-25" aria-label="공지사항">공지사항<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#about" data-section="about" aria-label="강사소개">강사소개</a>
+      <a href="#info" data-section="info" data-updated="2026-12-25" aria-label="공지·소개">공지·소개<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#daily" data-section="daily" data-updated="2026-12-26" aria-label="오늘의 영어">오늘의 영어<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      <a href="#world" data-section="world" data-updated="2026-12-26" aria-label="뉴스·트렌드">뉴스·트렌드<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       <a href="#community" data-section="community" data-updated="2026-12-24" aria-label="솔직리뷰">솔직리뷰<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#today" data-section="today" data-updated="2026-12-26" aria-label="오늘의표현">오늘의표현<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#quiz" data-section="quiz" data-updated="2026-12-26" aria-label="1분퀴즈">1분퀴즈<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#listening" data-section="listening" data-updated="2026-12-26" aria-label="1분귀트임">1분귀트임<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#news" data-section="news" data-updated="2026-12-26" aria-label="간밤의 뉴스">간밤의 뉴스<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-      <a href="#trend" data-section="trend" data-updated="2026-12-26" aria-label="세상이야기">세상이야기<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       <a href="#materials" data-section="materials" data-updated="2026-12-26" aria-label="수업자료실">수업자료실<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       <a href="#qna" data-section="qna" data-updated="2026-12-25" aria-label="수업Q&amp;A">수업Q&amp;A<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
     </nav>
@@ -4047,19 +4078,26 @@ body.bgm-hidden #bgm-toggle {
         <h2 class="hub-title" id="home-hub-title">어떤 페이지로 갈까요?</h2>
         <p class="hub-desc">분류를 누르면 그 페이지만 열립니다. 보고 싶은 카드를 골라 주세요.</p>
       </header>
-      <div class="hub-grid" role="group" aria-label="10개 분류 바로가기">
-        <a class="hub-card" href="#notice" data-hub="notice" data-route-link="notice">
+            <div class="hub-grid" role="group" aria-label="6개 분류 바로가기">
+        <a class="hub-card" href="#info" data-hub="info" data-route-link="info">
           <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 3V7L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17 5a9 9 0 0 1 0 14"/></svg></span>
           <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">공지사항</span>
-          <span class="hub-hint" data-hub-hint="notice">수업 공지 · 일정 · 규정</span>
+          <span class="hub-name">공지·소개</span>
+          <span class="hub-hint" data-hub-hint="info">수업 공지 · 강사소개 · 4대 철학</span>
           <span class="hub-go" aria-hidden="true">보기 →</span>
         </a>
-        <a class="hub-card" href="#about" data-hub="about" data-route-link="about">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></span>
+        <a class="hub-card" href="#daily" data-hub="daily" data-route-link="daily">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
           <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">강사소개</span>
-          <span class="hub-hint" data-hub-hint="about">머리말 · 4대 수업 철학</span>
+          <span class="hub-name">오늘의 영어</span>
+          <span class="hub-hint" data-hub-hint="daily">오늘의표현 · 1분퀴즈 · 1분귀트임</span>
+          <span class="hub-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="hub-card" href="#world" data-hub="world" data-route-link="world">
+          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg></span>
+          <span class="hub-new" data-hub-new hidden>NEW</span>
+          <span class="hub-name">뉴스·트렌드</span>
+          <span class="hub-hint" data-hub-hint="world">간밤의 뉴스 · 세상이야기</span>
           <span class="hub-go" aria-hidden="true">보기 →</span>
         </a>
         <a class="hub-card" href="#community" data-hub="community" data-route-link="community">
@@ -4069,46 +4107,11 @@ body.bgm-hidden #bgm-toggle {
           <span class="hub-hint" data-hub-hint="community">실제 후기 56개 · ★4.9</span>
           <span class="hub-go" aria-hidden="true">보기 →</span>
         </a>
-        <a class="hub-card" href="#today" data-hub="today" data-route-link="today">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
-          <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">오늘의표현</span>
-          <span class="hub-hint" data-hub-hint="today">Throw someone under the bus.</span>
-          <span class="hub-go" aria-hidden="true">보기 →</span>
-        </a>
-        <a class="hub-card" href="#quiz" data-hub="quiz" data-route-link="quiz">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 4 2.4c-.8.5-1.4 1.1-1.4 2.1"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg></span>
-          <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">1분퀴즈</span>
-          <span class="hub-hint" data-hub-hint="quiz">시제·문법 + 스피킹 2문제</span>
-          <span class="hub-go" aria-hidden="true">보기 →</span>
-        </a>
-        <a class="hub-card" href="#listening" data-hub="listening" data-route-link="listening">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.2" height="6" rx="1.6"/><rect x="16.8" y="14" width="4.2" height="6" rx="1.6"/></svg></span>
-          <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">1분귀트임</span>
-          <span class="hub-hint" data-hub-hint="listening">1분 받아쓰기 · 짧은 대화</span>
-          <span class="hub-go" aria-hidden="true">보기 →</span>
-        </a>
-        <a class="hub-card" href="#news" data-hub="news" data-route-link="news">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 13h7M7 16h4"/></svg></span>
-          <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">간밤의 뉴스</span>
-          <span class="hub-hint" data-hub-hint="news">세계 뉴스 6분야 · 오디오 브리핑</span>
-          <span class="hub-go" aria-hidden="true">보기 →</span>
-        </a>
-        <a class="hub-card" href="#trend" data-hub="trend" data-route-link="trend">
-          <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg></span>
-          <span class="hub-new" data-hub-new hidden>NEW</span>
-          <span class="hub-name">세상이야기</span>
-          <span class="hub-hint" data-hub-hint="trend">AI 친구에 기대는 아이들</span>
-          <span class="hub-go" aria-hidden="true">보기 →</span>
-        </a>
         <a class="hub-card" href="#materials" data-hub="materials" data-route-link="materials">
           <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span>
           <span class="hub-new" data-hub-new hidden>NEW</span>
           <span class="hub-name">수업자료실</span>
-          <span class="hub-hint" data-hub-hint="materials">수업자료 42종 · 8개 분류</span>
+          <span class="hub-hint" data-hub-hint="materials">수업자료 44종 · 8개 분류</span>
           <span class="hub-go" aria-hidden="true">보기 →</span>
         </a>
         <a class="hub-card" href="#qna" data-hub="qna" data-route-link="qna">
@@ -4124,97 +4127,150 @@ body.bgm-hidden #bgm-toggle {
 
   </div> <!-- /route-home -->
 
-  <div class="route-view" data-route="today" id="route-today" hidden>
+
+
+  <div class="route-view" data-route="info" id="route-info" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
       </div>
     </div>
+    <nav class="route-pills" aria-label="공지·소개 바로가기">
+      <div class="wrap route-pills-inner">
+        <a class="route-pill" href="#notice" data-section="notice" data-nav-for="info" data-updated="2026-12-25">공지사항<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#about" data-section="about" data-nav-for="info">강사소개</a>
+      </div>
+    </nav>
 
-  <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
-  <section class="today-band" id="today" aria-labelledby="today-title">
+  <!-- ============ NOTICE — 공지사항 전용 코너 (v18) ============ -->
+  <section class="section" id="notice-section" aria-labelledby="notice-title">
     <div class="wrap">
-      <div class="archive-ribbon" id="today-archive-ribbon" hidden>
-        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
-        <button class="archive-ribbon-back" type="button" data-archive-today-btn="today">오늘 것으로 돌아가기</button>
-      </div>
-    </div>
-    <div class="wrap today-grid" id="today-archive-slot" data-archive-section="today">
-      <!-- DAILY:START -->
-      <div class="today-head">
-        <p class="today-kicker">Today's Expression</p>
-        <h2 class="today-title" id="today-title">오늘의표현</h2>
-        <p class="today-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-26">2026년 12월 26일 · 토요일</time></p>
-        <p class="today-note">오늘도 표현 하나를 준비했습니다. 교과서 문장이 아니라, 실제 살아 있는 영어입니다.</p>
-      </div>
-      <article class="today-card" aria-label="오늘의 표현">
-        <div class="today-top">
-          <p class="today-expr" lang="en">Sugarcoat.</p>
-          <span class="today-vibe">Savvy</span>
-        </div>
-        <p class="today-def" lang="en">To make something unpleasant sound softer or nicer than it really is.</p>
-        <p class="today-ko">둘러대다 · 포장하다</p>
-        <div class="today-msg">
-          <p>나쁜 소식을 그대로 말하지 않고 “괜찮아요, 별거 아니에요”처럼 좋게 포장해서 말할 때 있잖아요. 그걸 영어로 “sugarcoat”이라고 해요. 글자 그대로 보면 ‘설탕을 입히다’라는 뜻이에요.</p>
-          <p>“lie”(거짓말하다)와는 조금 달라요. “lie”는 사실이 아닌 걸 말하는 거고, “sugarcoat”은 사실은 맞는데 듣기 좋게, 부드럽게 말하는 거예요.</p>
-          <p>그래서 “Don’t sugarcoat it.”이라고 하면 “좋게 포장하지 말고 있는 그대로 말해 줘.”라는 뜻이 됩니다. 회사 일을 어렵게 꺼내는 친구에게 “Just give it to me straight.”라고 한마디 건네도 좋아요.</p>
-        </div>
-        <p class="today-ex"><em class="today-ex-k">EXAMPLE 1</em><span lang="en">Don’t sugarcoat it — is the deal dead or not?</span><span class="today-ex-ko">좋게 포장하지 말고 말해 줘 — 그 거래, 끝난 거야?</span></p>
-        <p class="today-ex"><em class="today-ex-k">EXAMPLE 2</em><span lang="en">They sugarcoated the 20% cut as a ‘growth pause’.</span><span class="today-ex-ko">그들은 20% 삭감을 ‘성장을 위한 잠깐의 멈춤’이라고 그럴듯하게 포장했어요.</span></p>
-        <p class="today-sound"><b>SOUND CHECK</b><span lang="en">sugarcoat → “SHOO-ger-kote.” Stress the first beat “SHOO”; “-coat” is one soft syllable. “sugarcoated” adds a light “-id” at the end.</span></p>
-        <p class="today-src">출처 · Felix English 『Real Street English』 Level 3 Advanced · Unit 01 Calling BS Politely &amp; Reading People — 자료실의 ‘Real Street English’ 카드에서 시리즈를 확인하고, 오픈카톡으로 자료를 요청할 수 있습니다.</p>
-        <p class="today-bye">토요일이네요. 오늘은 딱 한 표현만 챙겨 가시고, 남은 주말은 푹 쉬면서 따뜻하게 보내세요!<span class="today-sign">— Felix</span></p>
-      </article>
-      <!-- DAILY:END -->
-    </div>
-
-    <div class="wrap archive-wrap">
-      <div class="archive-bar" id="today-archive-bar" data-archive-section="today" data-archive-today="2026-12-26" aria-label="오늘의표현 지난 기록 보기">
-        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
-        <div class="archive-chips" role="group" aria-label="오늘의표현 날짜 선택">
-          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-26" aria-pressed="true">오늘 · 12/26</button>
-          <button class="archive-chip" type="button" data-archive-date="2026-12-25" aria-pressed="false">12/25</button>
-          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
-        </div>
-        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="오늘의표현 더 이전 날짜 선택"></select></label>
-        <p class="archive-status" role="status" aria-live="polite" hidden></p>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <section class="share-band share-strip" id="share-today" data-share-section="today" aria-labelledby="share-today-title">
-        <div class="share-card">
-          <div class="share-copy">
-            <p class="share-kicker">친구와 공유하기</p>
-            <h3 class="share-title" id="share-today-title">오늘의 표현을 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
-            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+      <header class="sec-head">
+        <p class="sec-kicker">Notice · Class Information</p>
+        <h2 class="sec-title" id="notice-title">공지사항</h2>
+        <p class="sec-desc">수업 진행 방식과 일정 변경·환불 규정, 교재 이용 안내, 부산·울산 최신 시험 일정을 한곳에 모았습니다.</p>
+      </header>
+      <!-- NOTICE:START -->
+      <div class="notice-list" id="notice" data-updated="2026-12-25">
+        <details class="notice-item" open>
+          <summary>
+            <span class="notice-num" aria-hidden="true">01</span>
+            <span class="notice-t">수업 진행 방식 (실전 회화 중심)</span>
+            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="notice-body">
+            <p>문법 공식만 외우는 수업이 아니라, <span class="notice-k">실제로 입이 트이는 1:1 맞춤 실전 회화 수업</span>입니다.</p>
+            <p>일상·시사·길거리 표현부터 OPIc·토스·IELTS 시험 대비까지, 본인 수준과 목표에 맞춰 직접 만든 교재로 진행합니다.</p>
+            <ul class="notice-ul">
+              <li><span class="notice-k">진행 순서</span> — 오픈카톡/숨고 문의 → 레벨·목표 확인 → 일정 확정 → 수업 시작</li>
+              <li><span class="notice-k">수업 형태</span> — 1:1 개인 맞춤 · 온·오프라인 · 회당 90–120분</li>
+              <li><span class="notice-k">교재</span> — 학생별 수준과 목표에 맞춘 자체 제작 교재 제공</li>
+            </ul>
           </div>
-          <div class="share-side">
-            <div class="share-actions">
-              <button class="btn btn-ink js-share-btn" type="button" aria-label="오늘의 표현 공유하기">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
-                공유하기
-              </button>
-              <button class="btn btn-line js-copy-btn" type="button" aria-label="오늘의 표현 링크 복사">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
-                링크 복사
-              </button>
+        </details>
+        <details class="notice-item">
+          <summary>
+            <span class="notice-num" aria-hidden="true">02</span>
+            <span class="notice-t">일정 변경 · 당일 취소 · 환불 규정</span>
+            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="notice-body">
+            <ul class="notice-ul">
+              <li><span class="notice-k">일정 변경</span> — <strong>수업 하루 전까지</strong> 가능합니다.</li>
+              <li><span class="notice-k">당일 취소 · 무단 불참</span> — <strong>수업 1회 차감(진행)으로 처리</strong>됩니다. 긴급 사유 시 별도 협의합니다.</li>
+            </ul>
+            <div class="notice-sub">
+              <p class="notice-sub-t"><i aria-hidden="true"></i>환불 규정</p>
+              <ul class="notice-ul">
+                <li>수업 시작 전 — <strong>전액 환불</strong></li>
+                <li>전체 회차의 1/3 미만 진행 — 잔여 회차의 <strong>2/3 환불</strong></li>
+                <li>전체 회차의 1/2 미만 진행 — 잔여 회차의 <strong>1/2 환불</strong></li>
+                <li>전체 회차의 1/2 이상 진행 — <strong>환불 불가</strong></li>
+              </ul>
+              <p class="notice-src">관련 법령 기준을 준용합니다.</p>
             </div>
-            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
           </div>
-        </div>
-      </section>
+        </details>
+        <details class="notice-item">
+          <summary>
+            <span class="notice-num" aria-hidden="true">03</span>
+            <span class="notice-t">교재 저작권 &amp; 이용 안내</span>
+            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="notice-body">
+            <ul class="notice-ul">
+              <li>제공되는 PDF·음원·슬라이드는 <span class="notice-k">수강생 본인 학습용</span>입니다.</li>
+              <li><span class="notice-k">무단 공유 · 재배포 · 캡처 업로드 · 상업적 이용은 금지</span>됩니다.</li>
+            </ul>
+            <p>홈페이지 미리보기는 첫 5페이지만 공개되며, 나머지 페이지는 수업에서 제공됩니다.</p>
+          </div>
+        </details>
+        <details class="notice-item">
+          <summary>
+            <span class="notice-num" aria-hidden="true">04</span>
+            <span class="notice-t">새로 올라온 콘텐츠 &amp; 공유 혜택</span>
+            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="notice-body">
+            <p><span class="notice-k">오늘의 표현 · 시험 퀴즈 3종 · 리스닝 받아쓰기 · 시사 1유닛(3슬라이드) · 간밤의 뉴스(6분야)</span>가 새로 준비되어 있습니다.</p>
+            <ul class="notice-ul">
+              <li>친구와 공유하고 캡처를 보내 주시면 <span class="notice-k">무료 1:1 답변 피드백 1회</span>를 드립니다.</li>
+              <li>공유한 화면 캡처는 <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="notice-item">
+          <summary>
+            <span class="notice-num" aria-hidden="true">05</span>
+            <span class="notice-t">부산 · 울산 시험 일정 &amp; 최신 규정 (OPIc · IELTS · 토익스피킹)</span>
+            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="notice-body">
+            <p class="notice-src">2026년 12월 25일 공식 사이트(opic.co.kr · britishcouncil.kr · ieltskorea.org · toeicswt.co.kr) 확인 기준</p>
+
+            <div class="notice-sub" style="--news: var(--c-opic)">
+              <p class="notice-sub-t"><i aria-hidden="true"></i>OPIc — opic.co.kr</p>
+              <ul class="notice-ul">
+                <li><span class="notice-k">시험일</span> — 12/26~2027-01-31 중 34일 시행 (12월 26·27·28·29·30일 / 1월 2~16일 매일, 18~31일 매일). 12/25·12/31·1/1·1/17은 시험 없음. 접수 마감은 시험일 2일 전, 성적 발표는 시험일 +5일.</li>
+                <li><span class="notice-k">응시료</span> — 84,000원. 크리스마스 쿠폰 <strong>MERRYOPIC</strong>으로 4,000원 할인(80,000원) — 2027-01-10까지 접수한 정기시험에 한해 사용 가능, 응시 기간 12/26~2027-01-12.</li>
+                <li><span class="notice-k">최신 규정 (2026-12-28 적용 예정)</span> — AI 스마트기기(AI 글래스·초소형 이어폰·웨어러블 등) 반입·소지·사용 금지. 적발 시 시험 무효 및 <strong>4년간 응시 제한</strong>, 시험 전 감독관 안경 확인·보안 스티커 부착. 시험관리규정 개정 적용.</li>
+                <li><span class="notice-k">부산 4곳</span> — OPIc부산센터(연제구 명륜로 10, 한양타워빌딩 8층 801호) · 서면SDA(부산진구 동천로 116, 6층) · 서면 파고다어학원 신관 501호(부산진구 중앙대로 677) · 부산외대 트리니티홀 D동 101호(금정구 금샘로485번길 65)</li>
+                <li><span class="notice-k">울산 1곳</span> — OPIc울산센터(남구 굴화4길 1, 시그마빌딩 4층)</li>
+              </ul>
+              <p class="notice-src">일정 <a href="https://www.opic.co.kr/opics/jsp/view/apply/schedule.jsp" target="_blank" rel="noopener noreferrer">opic.co.kr 시험일정</a> · 쿠폰·규정은 opic.co.kr 공지 참고</p>
+            </div>
+
+            <div class="notice-sub" style="--news: var(--c-ielts)">
+              <p class="notice-sub-t"><i aria-hidden="true"></i>IELTS — British Council · IDP</p>
+              <ul class="notice-ul">
+                <li><span class="notice-k">시험 방식</span> — 2026-03-22부터 국내 모든 IELTS는 컴퓨터 시험으로만 시행합니다.</li>
+                <li><span class="notice-k">응시료</span> — 현재 347,000원 (UKVI 389,000원 · Life Skills 312,000원). British Council은 2027-01-01부터 일반 <strong>358,000원</strong>(UKVI 396,000원 · Life Skills 322,000원)으로 인상, IDP는 347,000원 유지.</li>
+                <li><span class="notice-k">부산 시험장</span> — British Council: 부산 edm 유학센터(부산진구 부전동) / IDP: 부산렉시스 컴퓨터 시험센터(부산진구 동천로 73, 디에스타워 7층). <strong>울산에는 IELTS 시험장이 없습니다.</strong></li>
+                <li><span class="notice-k">British Council 부산</span> — 2026-12-26~31 잔여 회차 없음. 2027-01-09 · 01-23 · 01-30 (09:00, 14:00)</li>
+                <li><span class="notice-k">IDP 부산</span> — 2026-12-26 · 12-27 (13:30), 2027-01-03 · 09 · 10 · 16 · 17 · 23 · 24 · 30 · 31 (09:00, 13:30) — 일부 회차 제한된 좌석</li>
+                <li><span class="notice-k">성적</span> — 컴퓨터 IELTS 시험 1~5일 후 발표</li>
+              </ul>
+              <p class="notice-src">일정·응시료 <a href="https://www.britishcouncil.kr/exam/ielts/dates-fees-locations" target="_blank" rel="noopener noreferrer">britishcouncil.kr</a> · <a href="https://ieltskorea.org/korea/test-dates/busan" target="_blank" rel="noopener noreferrer">ieltskorea.org 부산</a></p>
+            </div>
+
+            <div class="notice-sub" style="--news: var(--c-toeic)">
+              <p class="notice-sub-t"><i aria-hidden="true"></i>토익스피킹 — www.toeicswt.co.kr</p>
+              <ul class="notice-ul">
+                <li><span class="notice-k">응시료</span> — TOEIC Speaking Test 84,000원 (Writing 84,000원 · Speaking &amp; Writing 114,400원)</li>
+                <li><span class="notice-k">시험일 · 접수</span> — 12/26·27 접수 마감. 2027-01-02·03·06·09·10·16·17·23·24 접수중, 01-30·31은 12/28 10:00 접수 시작 예정. 마감은 시험 3일 전 10:00.</li>
+                <li><span class="notice-k">부산 10곳 · 울산 5곳</span> — 부산대 언어교육원 · 부경대 · 부산디지털스마트평생교육원 · 코리아IT코딩아카데미학원 · YBM 부산CBT센터(서면) · 동서대 · 부산나래디자인학원 · 중앙컴퓨터회계학원-남포동 · 센텀디지털캠프평생교육원 · 은누리디지털문화원 / 울산 다파컴퓨터디자인학원 · 엘리트컴퓨터아카데미 · 우리컴퓨터아카데미 · KPC자격울산지역센터 · 성남엘리트컴퓨터학원</li>
+                <li><span class="notice-k">최신 규정</span> — 2026-08-10 시행 시험관리규정: AI 스마트기기(안경·링·밴드·이어폰 등) 소지·사용 시 <strong>4년 응시 제한</strong>·성적 무효·퇴실. 2026-12-04 공지: 감독관 안경 확인·보안 씰, 책상 위 스크래치 페이퍼·사이펜·신분증만 허용, 금속·전파 탐지기 도입 예정.</li>
+              </ul>
+              <p class="notice-src">일정 <a href="https://www.toeicswt.co.kr/receipt/examSchList.php" target="_blank" rel="noopener noreferrer">www.toeicswt.co.kr 시험일정</a> · 센터 <a href="https://www.toeicswt.co.kr/receipt/centerMap.php" target="_blank" rel="noopener noreferrer">시험센터 안내</a></p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <!-- NOTICE:END -->
     </div>
   </section>
 
-  </div> <!-- /route-today -->
-
-  <div class="route-view" data-route="about" id="route-about" hidden>
-    <div class="route-topbar">
-      <div class="wrap">
-        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
-      </div>
-    </div>
+  
 
   <!-- ============ 01 ABOUT ============ -->
   <section class="chapter" id="about" aria-labelledby="about-title">
@@ -4446,14 +4502,101 @@ body.bgm-hidden #bgm-toggle {
     </div>
   </section>
 
-  </div> <!-- /route-about -->
+  
 
-  <div class="route-view" data-route="quiz" id="route-quiz" hidden>
+  </div> <!-- /route-info -->
+
+  <div class="route-view" data-route="daily" id="route-daily" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
       </div>
     </div>
+    <nav class="route-pills" aria-label="오늘의 영어 바로가기">
+      <div class="wrap route-pills-inner">
+        <a class="route-pill" href="#today" data-section="today" data-nav-for="daily" data-updated="2026-12-26">오늘의표현<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#quiz-section" data-section="quiz" data-nav-for="daily" data-updated="2026-12-26">1분퀴즈<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#listening-section" data-section="listening" data-nav-for="daily" data-updated="2026-12-26">1분귀트임<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      </div>
+    </nav>
+
+  <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
+  <section class="today-band" id="today" aria-labelledby="today-title">
+    <div class="wrap">
+      <div class="archive-ribbon" id="today-archive-ribbon" hidden>
+        <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
+        <button class="archive-ribbon-back" type="button" data-archive-today-btn="today">오늘 것으로 돌아가기</button>
+      </div>
+    </div>
+    <div class="wrap today-grid" id="today-archive-slot" data-archive-section="today">
+      <!-- DAILY:START -->
+      <div class="today-head">
+        <p class="today-kicker">Today's Expression</p>
+        <h2 class="today-title" id="today-title">오늘의표현</h2>
+        <p class="today-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-26">2026년 12월 26일 · 토요일</time></p>
+        <p class="today-note">오늘도 표현 하나를 준비했습니다. 교과서 문장이 아니라, 실제 살아 있는 영어입니다.</p>
+      </div>
+      <article class="today-card" aria-label="오늘의 표현">
+        <div class="today-top">
+          <p class="today-expr" lang="en">Sugarcoat.</p>
+          <span class="today-vibe">Savvy</span>
+        </div>
+        <p class="today-def" lang="en">To make something unpleasant sound softer or nicer than it really is.</p>
+        <p class="today-ko">둘러대다 · 포장하다</p>
+        <div class="today-msg">
+          <p>나쁜 소식을 그대로 말하지 않고 “괜찮아요, 별거 아니에요”처럼 좋게 포장해서 말할 때 있잖아요. 그걸 영어로 “sugarcoat”이라고 해요. 글자 그대로 보면 ‘설탕을 입히다’라는 뜻이에요.</p>
+          <p>“lie”(거짓말하다)와는 조금 달라요. “lie”는 사실이 아닌 걸 말하는 거고, “sugarcoat”은 사실은 맞는데 듣기 좋게, 부드럽게 말하는 거예요.</p>
+          <p>그래서 “Don’t sugarcoat it.”이라고 하면 “좋게 포장하지 말고 있는 그대로 말해 줘.”라는 뜻이 됩니다. 회사 일을 어렵게 꺼내는 친구에게 “Just give it to me straight.”라고 한마디 건네도 좋아요.</p>
+        </div>
+        <p class="today-ex"><em class="today-ex-k">EXAMPLE 1</em><span lang="en">Don’t sugarcoat it — is the deal dead or not?</span><span class="today-ex-ko">좋게 포장하지 말고 말해 줘 — 그 거래, 끝난 거야?</span></p>
+        <p class="today-ex"><em class="today-ex-k">EXAMPLE 2</em><span lang="en">They sugarcoated the 20% cut as a ‘growth pause’.</span><span class="today-ex-ko">그들은 20% 삭감을 ‘성장을 위한 잠깐의 멈춤’이라고 그럴듯하게 포장했어요.</span></p>
+        <p class="today-sound"><b>SOUND CHECK</b><span lang="en">sugarcoat → “SHOO-ger-kote.” Stress the first beat “SHOO”; “-coat” is one soft syllable. “sugarcoated” adds a light “-id” at the end.</span></p>
+        <p class="today-src">출처 · Felix English 『Real Street English』 Level 3 Advanced · Unit 01 Calling BS Politely &amp; Reading People — 자료실의 ‘Real Street English’ 카드에서 시리즈를 확인하고, 오픈카톡으로 자료를 요청할 수 있습니다.</p>
+        <p class="today-bye">토요일이네요. 오늘은 딱 한 표현만 챙겨 가시고, 남은 주말은 푹 쉬면서 따뜻하게 보내세요!<span class="today-sign">— Felix</span></p>
+      </article>
+      <!-- DAILY:END -->
+    </div>
+
+    <div class="wrap archive-wrap">
+      <div class="archive-bar" id="today-archive-bar" data-archive-section="today" data-archive-today="2026-12-26" aria-label="오늘의표현 지난 기록 보기">
+        <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
+        <div class="archive-chips" role="group" aria-label="오늘의표현 날짜 선택">
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-26" aria-pressed="true">오늘 · 12/26</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-25" aria-pressed="false">12/25</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
+        </div>
+        <label class="archive-older" hidden>이전 날짜 <select class="archive-select" aria-label="오늘의표현 더 이전 날짜 선택"></select></label>
+        <p class="archive-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="share-band share-strip" id="share-today" data-share-section="today" aria-labelledby="share-today-title">
+        <div class="share-card">
+          <div class="share-copy">
+            <p class="share-kicker">친구와 공유하기</p>
+            <h3 class="share-title" id="share-today-title">오늘의 표현을 친구에게 공유하면, <span class="share-benefit">무료 1:1 답변 피드백 1회</span> 드려요.</h3>
+            <p class="share-desc">공유한 화면 캡처해서 <a class="share-link" href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</p>
+          </div>
+          <div class="share-side">
+            <div class="share-actions">
+              <button class="btn btn-ink js-share-btn" type="button" aria-label="오늘의 표현 공유하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                공유하기
+              </button>
+              <button class="btn btn-line js-copy-btn" type="button" aria-label="오늘의 표현 링크 복사">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0L5 12.6a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/></svg>
+                링크 복사
+              </button>
+            </div>
+            <p class="share-status js-share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  
 
   <!-- ============ QUIZ — independent section (v10) ============ -->
   <section class="section" id="quiz-section" aria-label="1분퀴즈">
@@ -4577,14 +4720,7 @@ body.bgm-hidden #bgm-toggle {
     </div>
   </section>
 
-  </div> <!-- /route-quiz -->
-
-  <div class="route-view" data-route="listening" id="route-listening" hidden>
-    <div class="route-topbar">
-      <div class="wrap">
-        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
-      </div>
-    </div>
+  
 
   <!-- ============ LISTENING — independent section (v10) ============ -->
   <section class="section alt" id="listening-section" aria-label="1분귀트임">
@@ -4750,14 +4886,22 @@ body.bgm-hidden #bgm-toggle {
   </section>
 
 
-  </div> <!-- /route-listening -->
+  
 
-  <div class="route-view" data-route="news" id="route-news" hidden>
+  </div> <!-- /route-daily -->
+
+  <div class="route-view" data-route="world" id="route-world" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
       </div>
     </div>
+    <nav class="route-pills" aria-label="뉴스·트렌드 바로가기">
+      <div class="wrap route-pills-inner">
+        <a class="route-pill" href="#news-section" data-section="news" data-nav-for="world" data-updated="2026-12-26">간밤의 뉴스<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#trend" data-section="trend" data-nav-for="world" data-updated="2026-12-26">세상이야기<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+      </div>
+    </nav>
 
   <!-- ============ NEWS — 간밤의 뉴스 6분야 (v18) ============ -->
   <section class="section" id="news-section" aria-labelledby="news-title">
@@ -4850,14 +4994,7 @@ body.bgm-hidden #bgm-toggle {
     </div>
   </section>
 
-  </div> <!-- /route-news -->
-
-  <div class="route-view" data-route="trend" id="route-trend" hidden>
-    <div class="route-topbar">
-      <div class="wrap">
-        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
-      </div>
-    </div>
+  
 
   <!-- ============ TREND — daily current affairs unit: single-page reading summary + back-page preview (v21) ============ -->
   <section class="section alt" id="trend-section" aria-labelledby="trend-section-title">
@@ -5011,144 +5148,9 @@ body.bgm-hidden #bgm-toggle {
     </div>
   </section>
 
-  </div> <!-- /route-trend -->
+  
 
-  <div class="route-view" data-route="notice" id="route-notice" hidden>
-    <div class="route-topbar">
-      <div class="wrap">
-        <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
-      </div>
-    </div>
-
-  <!-- ============ NOTICE — 공지사항 전용 코너 (v18) ============ -->
-  <section class="section" id="notice-section" aria-labelledby="notice-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-kicker">Notice · Class Information</p>
-        <h2 class="sec-title" id="notice-title">공지사항</h2>
-        <p class="sec-desc">수업 진행 방식과 일정 변경·환불 규정, 교재 이용 안내, 부산·울산 최신 시험 일정을 한곳에 모았습니다.</p>
-      </header>
-      <!-- NOTICE:START -->
-      <div class="notice-list" id="notice" data-updated="2026-12-25">
-        <details class="notice-item" open>
-          <summary>
-            <span class="notice-num" aria-hidden="true">01</span>
-            <span class="notice-t">수업 진행 방식 (실전 회화 중심)</span>
-            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <div class="notice-body">
-            <p>문법 공식만 외우는 수업이 아니라, <span class="notice-k">실제로 입이 트이는 1:1 맞춤 실전 회화 수업</span>입니다.</p>
-            <p>일상·시사·길거리 표현부터 OPIc·토스·IELTS 시험 대비까지, 본인 수준과 목표에 맞춰 직접 만든 교재로 진행합니다.</p>
-            <ul class="notice-ul">
-              <li><span class="notice-k">진행 순서</span> — 오픈카톡/숨고 문의 → 레벨·목표 확인 → 일정 확정 → 수업 시작</li>
-              <li><span class="notice-k">수업 형태</span> — 1:1 개인 맞춤 · 온·오프라인 · 회당 90–120분</li>
-              <li><span class="notice-k">교재</span> — 학생별 수준과 목표에 맞춘 자체 제작 교재 제공</li>
-            </ul>
-          </div>
-        </details>
-        <details class="notice-item">
-          <summary>
-            <span class="notice-num" aria-hidden="true">02</span>
-            <span class="notice-t">일정 변경 · 당일 취소 · 환불 규정</span>
-            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <div class="notice-body">
-            <ul class="notice-ul">
-              <li><span class="notice-k">일정 변경</span> — <strong>수업 하루 전까지</strong> 가능합니다.</li>
-              <li><span class="notice-k">당일 취소 · 무단 불참</span> — <strong>수업 1회 차감(진행)으로 처리</strong>됩니다. 긴급 사유 시 별도 협의합니다.</li>
-            </ul>
-            <div class="notice-sub">
-              <p class="notice-sub-t"><i aria-hidden="true"></i>환불 규정</p>
-              <ul class="notice-ul">
-                <li>수업 시작 전 — <strong>전액 환불</strong></li>
-                <li>전체 회차의 1/3 미만 진행 — 잔여 회차의 <strong>2/3 환불</strong></li>
-                <li>전체 회차의 1/2 미만 진행 — 잔여 회차의 <strong>1/2 환불</strong></li>
-                <li>전체 회차의 1/2 이상 진행 — <strong>환불 불가</strong></li>
-              </ul>
-              <p class="notice-src">관련 법령 기준을 준용합니다.</p>
-            </div>
-          </div>
-        </details>
-        <details class="notice-item">
-          <summary>
-            <span class="notice-num" aria-hidden="true">03</span>
-            <span class="notice-t">교재 저작권 &amp; 이용 안내</span>
-            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <div class="notice-body">
-            <ul class="notice-ul">
-              <li>제공되는 PDF·음원·슬라이드는 <span class="notice-k">수강생 본인 학습용</span>입니다.</li>
-              <li><span class="notice-k">무단 공유 · 재배포 · 캡처 업로드 · 상업적 이용은 금지</span>됩니다.</li>
-            </ul>
-            <p>홈페이지 미리보기는 첫 5페이지만 공개되며, 나머지 페이지는 수업에서 제공됩니다.</p>
-          </div>
-        </details>
-        <details class="notice-item">
-          <summary>
-            <span class="notice-num" aria-hidden="true">04</span>
-            <span class="notice-t">새로 올라온 콘텐츠 &amp; 공유 혜택</span>
-            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <div class="notice-body">
-            <p><span class="notice-k">오늘의 표현 · 시험 퀴즈 3종 · 리스닝 받아쓰기 · 시사 1유닛(3슬라이드) · 간밤의 뉴스(6분야)</span>가 새로 준비되어 있습니다.</p>
-            <ul class="notice-ul">
-              <li>친구와 공유하고 캡처를 보내 주시면 <span class="notice-k">무료 1:1 답변 피드백 1회</span>를 드립니다.</li>
-              <li>공유한 화면 캡처는 <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡</a>으로 보내 주세요.</li>
-            </ul>
-          </div>
-        </details>
-        <details class="notice-item">
-          <summary>
-            <span class="notice-num" aria-hidden="true">05</span>
-            <span class="notice-t">부산 · 울산 시험 일정 &amp; 최신 규정 (OPIc · IELTS · 토익스피킹)</span>
-            <span class="notice-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </summary>
-          <div class="notice-body">
-            <p class="notice-src">2026년 12월 25일 공식 사이트(opic.co.kr · britishcouncil.kr · ieltskorea.org · toeicswt.co.kr) 확인 기준</p>
-
-            <div class="notice-sub" style="--news: var(--c-opic)">
-              <p class="notice-sub-t"><i aria-hidden="true"></i>OPIc — opic.co.kr</p>
-              <ul class="notice-ul">
-                <li><span class="notice-k">시험일</span> — 12/26~2027-01-31 중 34일 시행 (12월 26·27·28·29·30일 / 1월 2~16일 매일, 18~31일 매일). 12/25·12/31·1/1·1/17은 시험 없음. 접수 마감은 시험일 2일 전, 성적 발표는 시험일 +5일.</li>
-                <li><span class="notice-k">응시료</span> — 84,000원. 크리스마스 쿠폰 <strong>MERRYOPIC</strong>으로 4,000원 할인(80,000원) — 2027-01-10까지 접수한 정기시험에 한해 사용 가능, 응시 기간 12/26~2027-01-12.</li>
-                <li><span class="notice-k">최신 규정 (2026-12-28 적용 예정)</span> — AI 스마트기기(AI 글래스·초소형 이어폰·웨어러블 등) 반입·소지·사용 금지. 적발 시 시험 무효 및 <strong>4년간 응시 제한</strong>, 시험 전 감독관 안경 확인·보안 스티커 부착. 시험관리규정 개정 적용.</li>
-                <li><span class="notice-k">부산 4곳</span> — OPIc부산센터(연제구 명륜로 10, 한양타워빌딩 8층 801호) · 서면SDA(부산진구 동천로 116, 6층) · 서면 파고다어학원 신관 501호(부산진구 중앙대로 677) · 부산외대 트리니티홀 D동 101호(금정구 금샘로485번길 65)</li>
-                <li><span class="notice-k">울산 1곳</span> — OPIc울산센터(남구 굴화4길 1, 시그마빌딩 4층)</li>
-              </ul>
-              <p class="notice-src">일정 <a href="https://www.opic.co.kr/opics/jsp/view/apply/schedule.jsp" target="_blank" rel="noopener noreferrer">opic.co.kr 시험일정</a> · 쿠폰·규정은 opic.co.kr 공지 참고</p>
-            </div>
-
-            <div class="notice-sub" style="--news: var(--c-ielts)">
-              <p class="notice-sub-t"><i aria-hidden="true"></i>IELTS — British Council · IDP</p>
-              <ul class="notice-ul">
-                <li><span class="notice-k">시험 방식</span> — 2026-03-22부터 국내 모든 IELTS는 컴퓨터 시험으로만 시행합니다.</li>
-                <li><span class="notice-k">응시료</span> — 현재 347,000원 (UKVI 389,000원 · Life Skills 312,000원). British Council은 2027-01-01부터 일반 <strong>358,000원</strong>(UKVI 396,000원 · Life Skills 322,000원)으로 인상, IDP는 347,000원 유지.</li>
-                <li><span class="notice-k">부산 시험장</span> — British Council: 부산 edm 유학센터(부산진구 부전동) / IDP: 부산렉시스 컴퓨터 시험센터(부산진구 동천로 73, 디에스타워 7층). <strong>울산에는 IELTS 시험장이 없습니다.</strong></li>
-                <li><span class="notice-k">British Council 부산</span> — 2026-12-26~31 잔여 회차 없음. 2027-01-09 · 01-23 · 01-30 (09:00, 14:00)</li>
-                <li><span class="notice-k">IDP 부산</span> — 2026-12-26 · 12-27 (13:30), 2027-01-03 · 09 · 10 · 16 · 17 · 23 · 24 · 30 · 31 (09:00, 13:30) — 일부 회차 제한된 좌석</li>
-                <li><span class="notice-k">성적</span> — 컴퓨터 IELTS 시험 1~5일 후 발표</li>
-              </ul>
-              <p class="notice-src">일정·응시료 <a href="https://www.britishcouncil.kr/exam/ielts/dates-fees-locations" target="_blank" rel="noopener noreferrer">britishcouncil.kr</a> · <a href="https://ieltskorea.org/korea/test-dates/busan" target="_blank" rel="noopener noreferrer">ieltskorea.org 부산</a></p>
-            </div>
-
-            <div class="notice-sub" style="--news: var(--c-toeic)">
-              <p class="notice-sub-t"><i aria-hidden="true"></i>토익스피킹 — www.toeicswt.co.kr</p>
-              <ul class="notice-ul">
-                <li><span class="notice-k">응시료</span> — TOEIC Speaking Test 84,000원 (Writing 84,000원 · Speaking &amp; Writing 114,400원)</li>
-                <li><span class="notice-k">시험일 · 접수</span> — 12/26·27 접수 마감. 2027-01-02·03·06·09·10·16·17·23·24 접수중, 01-30·31은 12/28 10:00 접수 시작 예정. 마감은 시험 3일 전 10:00.</li>
-                <li><span class="notice-k">부산 10곳 · 울산 5곳</span> — 부산대 언어교육원 · 부경대 · 부산디지털스마트평생교육원 · 코리아IT코딩아카데미학원 · YBM 부산CBT센터(서면) · 동서대 · 부산나래디자인학원 · 중앙컴퓨터회계학원-남포동 · 센텀디지털캠프평생교육원 · 은누리디지털문화원 / 울산 다파컴퓨터디자인학원 · 엘리트컴퓨터아카데미 · 우리컴퓨터아카데미 · KPC자격울산지역센터 · 성남엘리트컴퓨터학원</li>
-                <li><span class="notice-k">최신 규정</span> — 2026-08-10 시행 시험관리규정: AI 스마트기기(안경·링·밴드·이어폰 등) 소지·사용 시 <strong>4년 응시 제한</strong>·성적 무효·퇴실. 2026-12-04 공지: 감독관 안경 확인·보안 씰, 책상 위 스크래치 페이퍼·사이펜·신분증만 허용, 금속·전파 탐지기 도입 예정.</li>
-              </ul>
-              <p class="notice-src">일정 <a href="https://www.toeicswt.co.kr/receipt/examSchList.php" target="_blank" rel="noopener noreferrer">www.toeicswt.co.kr 시험일정</a> · 센터 <a href="https://www.toeicswt.co.kr/receipt/centerMap.php" target="_blank" rel="noopener noreferrer">시험센터 안내</a></p>
-            </div>
-          </div>
-        </details>
-      </div>
-      <!-- NOTICE:END -->
-    </div>
-  </section>
-
-  </div> <!-- /route-notice -->
+  </div> <!-- /route-world -->
 
   <div class="route-view" data-route="materials" id="route-materials" hidden>
     <div class="route-topbar">
@@ -5170,7 +5172,7 @@ body.bgm-hidden #bgm-toggle {
       <div class="mat-hub" id="mat-hub">
         <div class="mat-hub-grid" id="mat-hub-grid" role="group" aria-label="자료 분류"></div>
         <div class="mat-hub-foot">
-          <button class="mat-all-link" type="button" id="mat-view-all">전체 42종 한 번에 보기 →</button>
+          <button class="mat-all-link" type="button" id="mat-view-all">전체 44종 한 번에 보기 →</button>
         </div>
       </div>
 
@@ -6426,14 +6428,33 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   function navSectionOf(a) {
     return a.getAttribute('data-section') || String(a.getAttribute('href') || '').replace(/^#/, '');
   }
-  var navNewLinks = Array.prototype.slice.call(doc.querySelectorAll('.site-nav a[data-updated]'));
+  /* v42 — a combined tab (info · daily · world) takes the newest data-updated among its child pills:
+     a[data-section="info|daily|world"] is the tab, a[data-nav-for="<tab>"] are its child sections
+     (a[data-section="today"] · a[data-section="quiz"] · …) — the daily updater still edits those dates. */
+  function navLinkDate(a) {
+    var key = navSectionOf(a);
+    var best = String(a.getAttribute('data-updated') || '');
+    Array.prototype.forEach.call(doc.querySelectorAll('a[data-nav-for="' + key + '"]'), function (k) {
+      var d = String(k.getAttribute('data-updated') || '');
+      if (d > best) best = d;
+    });
+    return best;
+  }
+  var navNewLinks = Array.prototype.slice.call(doc.querySelectorAll('.site-nav a[data-updated], .route-pills a[data-updated]'));
   function applyNavNew() {
     navNewLinks.forEach(function (a) {
       var badge = a.querySelector('.nav-new');
       if (!badge) return;
-      badge.hidden = !isNewSince(a.getAttribute('data-updated'), NEW_DAYS_NAV, 'felix_seen_' + navSectionOf(a));
+      var key = navSectionOf(a);
+      var ymd = navLinkDate(a);
+      var show = isNewSince(ymd, NEW_DAYS_NAV, 'felix_seen_' + key);
+      var parent = a.getAttribute('data-nav-for');
+      if (show && parent) show = isNewSince(ymd, NEW_DAYS_NAV, 'felix_seen_' + parent);
+      badge.hidden = !show;
     });
   }
+  window.__felixNavDate = navLinkDate;
+  window.__felixApplyNavNew = applyNavNew;
   function latestUpdated(list) {
     var best = '';
     list.forEach(function (m) { if (m.updated && String(m.updated) > best) best = String(m.updated); });
@@ -6452,7 +6473,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   function applyAllNew() { applyNavNew(); applyCatNew(); }
   navNewLinks.forEach(function (a) {
     a.addEventListener('click', function () {
-      var ymd = a.getAttribute('data-updated');
+      var ymd = navLinkDate(a);
       if (ymd) seenSet('felix_seen_' + navSectionOf(a), ymd);
       applyNavNew();
     });
@@ -7139,6 +7160,86 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       {
         "k": "AUDIO",
         "v": "MP3 129초 — 첫 대사로 바로 시작"
+      }
+    ]
+  },
+  {
+    "id": "m47",
+    "cat": "trend",
+    "catLabel": "시사·트렌드",
+    "updated": "2026-12-26",
+    "no": "M–47",
+    "title": "스피킹을 위한 중급 영어 아티클 25 · 학생용",
+    "tagline": "25개 최신 아티클 · 5 Parts × 5 Articles · 읽고 바로 말하는 스피킹 중심 Reading",
+    "meta": [
+      "65쪽",
+      "A4 PDF",
+      "2026. 12. 26"
+    ],
+    "desc": "2020년 이후 우리의 일상을 바꾼 25가지 요즘 이야기를 중급(CEFR B1–B2) 눈높이의 자연스러운 영어로 담은 스피킹 중심 아티클 교재입니다. 문화 · 사회 · 교육 · 환경 · 건강 5개 Part에 5개 아티클씩, 모두 25개 아티클입니다. 아티클마다 4문단 260~320단어 Reading Article과 핵심 표현 8개, Paraphrasing Practice, Quick Check, Let's Speak!가 2쪽에 이어집니다. 표지와 마지막 쪽은 잉크를 아끼는 흰 바탕으로 만들었습니다. 본문 10pt · 소제목 12pt · 대제목 15pt, A4 65쪽.",
+    "bullets": [
+      "5 Parts × 5 Articles — CULTURE · SOCIETY · EDUCATION · ENVIRONMENT · HEALTH, 25개 최신 주제",
+      "아티클당 2쪽 — 4문단 260~320단어 Reading Article · 핵심 표현 8개 → Paraphrasing Practice → Quick Check → Let's Speak!",
+      "총정리 — Key Expressions 200개 · Paraphrasing Pairs 100쌍 · Speaking Questions 50개",
+      "정답과 스피킹 모범답안은 별책 『정답 및 스피킹 모범답안』(27쪽)으로 분리"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "구성",
+        "v": "5 Parts × 5 Articles — 문화 · 사회 · 교육 · 환경 · 건강"
+      },
+      {
+        "k": "아티클 흐름",
+        "v": "Reading Article → Key Expressions 8 → Paraphrasing Practice → Quick Check → Let's Speak!"
+      },
+      {
+        "k": "분량",
+        "v": "25개 아티클 · 핵심 표현 200개 · 65쪽 A4"
+      },
+      {
+        "k": "함께 보는 책",
+        "v": "정답 및 스피킹 모범답안 (별책 27쪽)"
+      }
+    ]
+  },
+  {
+    "id": "m48",
+    "cat": "trend",
+    "catLabel": "시사·트렌드",
+    "updated": "2026-12-26",
+    "no": "M–48",
+    "title": "스피킹을 위한 중급 영어 아티클 25 · 정답·모범답안",
+    "tagline": "25개 아티클 정답 · Reading Check · Fill in the Blank · Paraphrasing 예시 · 스피킹 모범답안 50개",
+    "meta": [
+      "27쪽",
+      "A4 PDF",
+      "2026. 12. 26"
+    ],
+    "desc": "『스피킹을 위한 중급 영어 아티클 25』 학생용 교재의 별책 정답집입니다. 아티클 01–25의 Reading Check 정답, Fill in the Blank 정답, Paraphrasing 모범 예시, 그리고 중급 눈높이의 Let's Speak! 모범 답변 50개를 담았습니다. 모범 답변은 자연스러운 3~5문장으로, 그대로 따라 말해도 좋습니다. 표지는 잉크를 아끼는 흰 바탕으로 만들었습니다. A4 27쪽.",
+    "bullets": [
+      "아티클 01–25 Reading Check · Fill in the Blank 정답",
+      "Paraphrasing Practice 모범 예시 — 원문 표현 → 바꿔 말하기",
+      "Let's Speak! 스피킹 모범답안 50개 — 자연스러운 3~5문장",
+      "학생용 교재와 나란히 쓰는 별책 · 흰 바탕 인쇄용 표지 · 27쪽 A4"
+    ],
+    "previewTitle": "구성 미리보기",
+    "preview": [
+      {
+        "k": "구성",
+        "v": "정답 · 모범 예시 · 스피킹 모범답안 — 아티클 01–25"
+      },
+      {
+        "k": "정답",
+        "v": "Reading Check · Fill in the Blank 정답"
+      },
+      {
+        "k": "모범답안",
+        "v": "Let's Speak! 스피킹 모범답안 50개 · 3~5문장"
+      },
+      {
+        "k": "분량",
+        "v": "27쪽 A4 · 별책"
       }
     ]
   },
@@ -8206,7 +8307,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     m43: { slug: "opic-part6-hobbies-camping-hiking", labels: ["표지", "목차", "머리말", "Overview", "단어 A", "잠금"], w: 760, h: 1075, lockedLast: true },
     m44: { slug: "opic-part7-it-sns-shopping-calls", labels: ["목차", "Overview", "단어 A", "단어 B", "단어 C", "잠금"], w: 760, h: 1075, lockedLast: true },
     m45: { slug: "opic-part8-work-school-transit-sports", labels: ["표지", "목차", "머리말", "Overview", "단어 A", "잠금"], w: 760, h: 1075, lockedLast: true },
-    m46: { slug: "general-listening-dictation-v2", labels: ["표지", "목차", "실전 테스트", "스크립트", "정답·근거표", "잠금"], w: 760, h: 1075, lockedLast: true }
+    m46: { slug: "general-listening-dictation-v2", labels: ["표지", "목차", "실전 테스트", "스크립트", "정답·근거표", "잠금"], w: 760, h: 1075, lockedLast: true },
+    m47: { slug: "current-speaking-articles-25-student", labels: ["표지", "목차", "학습 가이드", "아티클 01 읽기", "아티클 01 연습", "잠금"], w: 760, h: 1075, lockedLast: true },
+    m48: { slug: "current-speaking-articles-25-answers", labels: ["표지", "목차", "아티클 01 정답", "아티클 02 정답", "아티클 03 정답", "잠금"], w: 760, h: 1075, lockedLast: true }
   };
 
   /* ---------------- Materials grid & filters (v10 category-first drill-down) ---------------- */
@@ -8956,7 +9059,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     quiz: { text: 'Felix English — 1분퀴즈(시제·문법 한 문제 + 바로 말해 보는 스피킹) 같이 풀어 봐요!' },
     listening: { text: 'Felix English — 1분귀트임, 같이 들어 봐요!' },
     trend: { text: 'Felix English — 세상이야기, 영어 한 유닛씩 같이 읽어 보세요!' },
-    materials: { text: 'Felix English — 수업에 바로 쓰는 맞춤 교재 42종, 자료실에서 보세요!' },
+    materials: { text: 'Felix English — 수업에 바로 쓰는 맞춤 교재 44종, 자료실에서 보세요!' },
     community: { text: 'Felix English — 실제 수강생 후기 56개를 확인해 보세요!' }
   };
 
@@ -9480,8 +9583,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var nav = document.querySelector('.site-nav');
   if (!nav) return;
   var map = {}, targets = [];
-  var ids = { notice: 'notice-section', about: 'about', community: 'community', today: 'today', quiz: 'quiz-section',
-              listening: 'listening-section', news: 'news-section', trend: 'trend-section', materials: 'materials', qna: 'qna' };
+  var ids = { info: 'notice-section', daily: 'today', world: 'news-section', community: 'community', materials: 'materials', qna: 'qna' };
   Object.keys(ids).forEach(function (k) {
     var link = nav.querySelector('a[data-section="' + k + '"]');
     var el = document.getElementById(ids[k]);
@@ -9491,7 +9593,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   /* v24 — the hash router (#route-*) owns the active pill; no scroll observer any more */
   window.__felixNavActive = function (k) {
     var target = map[k];
-    if (!target && k === 'about') target = nav.querySelector('a[data-section="about"], a[href="#about"]');
     nav.querySelectorAll('a.is-active').forEach(function (x) { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
     if (!target) return;
     target.classList.add('is-active');
@@ -9678,59 +9779,23 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     closing = false;
   });
 
-  /* ---------------- auto show ---------------- */
-  function autoEligible() {
-    if (isStandalone()) return false;
-    var today = kstToday();
-    if (lsGet('felix_install_hide_date') === today) return false;
-    if (ssGet('felix_install_shown') === today) return false;
-    return true;
-  }
-  function onWelcomeClosed() {
-    window.setTimeout(function () {
-      if (welcomeShowing()) { /* welcomed again meanwhile → wait for the next close */
-        doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
-        return;
-      }
-      if (autoEligible()) openGuide();
-    }, 600);
-  }
-  (function scheduleAuto() {
-    if (!autoEligible()) return;
-    var started = Date.now();
-    if (welcomeShowing()) {
-      doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
-      return;
-    }
-    var welcomed = false;
-    var fallback = window.setTimeout(function () {
-      if (welcomed || welcomeShowing()) return;
-      if (autoEligible()) openGuide();
-    }, 1200);
-    var poll = window.setInterval(function () {
-      if (welcomeShowing()) {
-        welcomed = true;
-        window.clearInterval(poll);
-        window.clearTimeout(fallback);
-        doc.addEventListener('felix:welcome-closed', onWelcomeClosed, { once: true });
-      } else if (Date.now() - started > 1100) {
-        window.clearInterval(poll);
-      }
-    }, 80);
-  })();
+  /* ---------------- auto show (v42 — disabled) ----------------
+     v42: 이 두 번째 자동 팝업은 은퇴했습니다. #install-guide-modal 은 환영 팝업을 닫아도,
+     페이지를 열어도 저절로 뜨지 않습니다. 바닥글의 '앱처럼 홈 화면에 추가 방법 보기'
+     버튼(#install-guide-open)을 눌렀을 때만 열립니다. */
 })();
 </script>
 
 <script>
 /* v24 — 앱처럼 한 화면씩 전환하는 해시 라우터
-   #home · #notice · #community · #today · #quiz · #listening · #news · #trend · #materials · #about
-   Felix #6344 — "메인페이지는 메인페이지만 나오게. 그리고 분류를 누르면 페이지가 바뀌고
-                 누른 그 분류페이지만 나오게."
+   v42 — 6탭 통합: #home · #info(공지·소개) · #daily(오늘의 영어) · #world(뉴스·트렌드) ·
+                   #community · #materials · #qna
    · only the active .route-view[data-route] renders (hidden attribute)
-   · Back/Forward + direct shareable URLs (#quiz, #community …) work; old single-page
-     share anchors (#share-today, #quiz-section, #soomgo, #philosophy …) resolve to their route
+   · Back/Forward + direct shareable URLs work; old section hashes (#today, #quiz, #listening,
+     #notice, #about, #philosophy, #news, #trend …) open the parent combined view and smoothly
+     scroll to that section
    · every route change scrolls to the top and pauses audio in the view being left
-   · same-route link clicks just bring the reader back to the top */
+   · same-route link clicks scroll to the tapped section (or back to the top) */
 (function () {
   'use strict';
   var doc = document;
@@ -9740,19 +9805,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var VALID = {};
   views.forEach(function (v) { VALID[v.getAttribute('data-route')] = v; });
 
-  /* old single-page anchors → route (old shared links keep working) */
+  /* old single-page anchors → [route, anchor] (combined view + section to scroll to) */
   var ALIASES = {
-    home: 'home', top: 'home', soomgo: 'home', 'live-review-home': 'home', 'home-hub': 'home',
-    notice: 'notice', 'notice-section': 'notice',
-    community: 'community', 'share-community': 'community', faq: 'community', reviews: 'community',
-    today: 'today', 'share-today': 'today',
-    quiz: 'quiz', 'quiz-section': 'quiz', share: 'quiz',
-    listening: 'listening', 'listening-section': 'listening', 'share-listening': 'listening',
-    news: 'news', 'news-section': 'news',
-    trend: 'trend', 'trend-section': 'trend', 'share-trend': 'trend',
-    materials: 'materials', 'materials-section': 'materials', 'share-materials': 'materials',
-    qna: 'qna', 'lesson-qna': 'qna', 'qna-section': 'qna', 'share-qna': 'qna',
-    about: 'about', philosophy: 'about', 'about-section': 'about'
+    home: ['home', null], top: ['home', null], soomgo: ['home', null], 'live-review-home': ['home', null], 'home-hub': ['home', null],
+    info: ['info', null], notice: ['info', 'notice-section'], 'notice-section': ['info', 'notice-section'],
+    about: ['info', 'about'], philosophy: ['info', 'philosophy'], 'about-section': ['info', 'about'],
+    daily: ['daily', null], today: ['daily', 'today'], 'share-today': ['daily', 'today'],
+    quiz: ['daily', 'quiz-section'], 'quiz-section': ['daily', 'quiz-section'], share: ['daily', 'quiz-section'],
+    listening: ['daily', 'listening-section'], 'listening-section': ['daily', 'listening-section'], 'share-listening': ['daily', 'listening-section'],
+    world: ['world', null], news: ['world', 'news-section'], 'news-section': ['world', 'news-section'],
+    trend: ['world', 'trend-section'], 'trend-section': ['world', 'trend-section'], 'share-trend': ['world', 'trend-section'],
+    community: ['community', null], 'share-community': ['community', null], faq: ['community', null], reviews: ['community', null],
+    materials: ['materials', null], 'materials-section': ['materials', null], 'share-materials': ['materials', null],
+    qna: ['qna', null], 'lesson-qna': ['qna', null], 'qna-section': ['qna', null], 'share-qna': ['qna', null]
   };
 
   function clean(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
@@ -9763,19 +9828,30 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     return raw.trim().toLowerCase();
   }
 
+  function resolved(route, anchor) {
+    if (!VALID[route]) return { route: 'home', anchor: null };
+    if (anchor && anchor === route) anchor = null;
+    if (anchor && !doc.getElementById(anchor)) anchor = null;
+    return { route: route, anchor: anchor || null };
+  }
+
   function resolve(raw) {
-    if (!raw) return 'home';
-    if (ALIASES[raw]) return ALIASES[raw];
+    if (!raw) return { route: 'home', anchor: null };
+    if (ALIASES[raw]) return resolved(ALIASES[raw][0], ALIASES[raw][1]);
     var el = doc.getElementById(raw);
     if (el) {
       var view = el.closest ? el.closest('.route-view[data-route]') : null;
-      if (view && VALID[view.getAttribute('data-route')]) return view.getAttribute('data-route');
+      if (view && VALID[view.getAttribute('data-route')]) {
+        var r = view.getAttribute('data-route');
+        var isRoot = el === view;
+        return resolved(r, isRoot ? null : raw);
+      }
     }
     if (raw.indexOf('share-') === 0) {
       var k = raw.slice(6);
-      if (ALIASES[k]) return ALIASES[k];
+      if (ALIASES[k]) return resolved(ALIASES[k][0], ALIASES[k][1]);
     }
-    return 'home';
+    return { route: 'home', anchor: null };
   }
 
   var current = '';
@@ -9798,14 +9874,25 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     root.style.scrollBehavior = prev;
   }
 
-  /* live NEW badge on each home hub card — same data source as the top nav tab */
+  function scrollToAnchor(id, smooth) {
+    var el = doc.getElementById(id);
+    if (!el) return;
+    window.setTimeout(function () {
+      try { el.scrollIntoView({ behavior: smooth === false ? 'auto' : 'smooth', block: 'start' }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    }, 60);
+  }
+
+  function scrollY() { return window.pageYOffset || doc.documentElement.scrollTop || 0; }
+
+  /* live NEW badge on each home hub card — same data source as the top nav tab (v42: newest child date) */
   function paintHubNew() {
     Array.prototype.forEach.call(doc.querySelectorAll('.hub-card[data-hub]'), function (card) {
       var badge = card.querySelector('.hub-new');
       if (!badge) return;
       var key = card.getAttribute('data-hub');
       var link = doc.querySelector('.site-nav a[data-section="' + key + '"]');
-      var ymd = link ? String(link.getAttribute('data-updated') || '') : '';
+      var ymd = link && typeof window.__felixNavDate === 'function' ? String(window.__felixNavDate(link) || '') : (link ? String(link.getAttribute('data-updated') || '') : '');
       var show = false;
       var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
       if (m) {
@@ -9821,7 +9908,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     });
   }
 
-  /* live short hints on the home hub cards, read straight from today's content */
+  /* live short hints on the home hub cards, read straight from today's content (v42: 6 combined cards) */
   function paintHubHints() {
     function setHint(key, text) {
       if (!text) return;
@@ -9829,29 +9916,26 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       if (el && el.textContent !== text) el.textContent = text;
     }
     var nItems = doc.querySelectorAll('#notice .notice-item').length;
-    if (nItems) setHint('notice', '공지 ' + nItems + '건 · 수업 일정·규정');
+    if (nItems) setHint('info', '공지 ' + nItems + '건 · 강사소개 · 4대 철학');
     var total = doc.querySelector('.soomgo-count b');
     var avg = doc.querySelector('.soomgo-avg');
     if (total) setHint('community', '실제 후기 ' + clean(total.textContent) + '개 · ★' + (avg ? clean(avg.textContent) : '4.9'));
     var expr = doc.querySelector('#today .today-expr');
-    if (expr) setHint('today', clean(expr.textContent));
-    var tag = doc.querySelector('#quiz .quiz-tag');
-    if (tag) setHint('quiz', '오늘 주제 · ' + clean(tag.textContent));
-    var unit = doc.querySelector('#listening .listen-unit-name');
-    if (unit) setHint('listening', clean(unit.textContent));
+    if (expr) setHint('daily', clean(expr.textContent) + ' · 1분퀴즈 · 1분귀트임');
     var nCards = doc.querySelectorAll('#news .news-card').length;
     var nTime = doc.querySelector('#news-section .sec-kicker time');
+    var tko = doc.querySelector('#trend .trend-title-ko');
     if (nCards) {
       var dd = nTime ? String(nTime.getAttribute('datetime') || '').slice(5).replace('-', '.') : '';
-      setHint('news', '세계 뉴스 ' + nCards + '분야' + (dd ? ' · ' + dd : ''));
-    }
-    var tko = doc.querySelector('#trend .trend-title-ko');
-    if (tko) setHint('trend', clean(tko.textContent));
+      var hint = '세계 뉴스 ' + nCards + '분야' + (dd ? ' · ' + dd : '');
+      if (tko) hint += ' · ' + clean(tko.textContent);
+      setHint('world', hint);
+    } else if (tko) setHint('world', clean(tko.textContent));
     var all = doc.getElementById('mat-view-all');
     var cats = doc.querySelectorAll('#mat-hub-grid .mat-cat-card').length;
     if (all && cats) {
       var mm = /(\d+)\s*종/.exec(all.textContent || '');
-      setHint('materials', '수업자료 ' + (mm ? mm[1] : '42') + '종 · ' + cats + '개 분류');
+      setHint('materials', '수업자료 ' + (mm ? mm[1] : '44') + '종 · ' + cats + '개 분류');
     }
   }
 
@@ -9868,16 +9952,22 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var activeView = VALID[route];
     pauseMedia(activeView);
     try { if (typeof window.__felixNavActive === 'function') window.__felixNavActive(route); } catch (e) {}
+    var anchor = opts.anchor || null;
     if (!opts.keepScroll) {
-      jumpTop();
-      window.requestAnimationFrame(function () {
-        if ((window.pageYOffset || doc.documentElement.scrollTop || 0) > 0) jumpTop();
-      });
-      /* an alias hash (#soomgo, #live-review-home …) can make the browser retry its own
-         fragment scroll right after the handler reveals the view → reset once more */
-      window.setTimeout(function () {
-        if ((window.pageYOffset || doc.documentElement.scrollTop || 0) > 0) jumpTop();
-      }, 90);
+      if (anchor) {
+        /* combined view: smooth scroll down to the tapped child section (#today · #quiz-section …) */
+        scrollToAnchor(anchor, opts.smooth === false ? false : true);
+      } else {
+        jumpTop();
+        window.requestAnimationFrame(function () {
+          if (scrollY() > 0) jumpTop();
+        });
+        /* an alias hash (#soomgo, #live-review-home …) can make the browser retry its own
+           fragment scroll right after the handler reveals the view → reset once more */
+        window.setTimeout(function () {
+          if (scrollY() > 0) jumpTop();
+        }, 90);
+      }
     }
     paintHubNew();
     doc.documentElement.setAttribute('data-route', route);
@@ -9893,16 +9983,14 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
       jumpTop();
       return;
     }
-    var route = resolve(raw);
-    if (raw && raw !== route && window.history && history.replaceState) {
-      try { history.replaceState(null, '', '#' + route); } catch (e) {}
-    }
-    showRoute(route);
+    var r = resolve(raw);
+    showRoute(r.route, { anchor: r.anchor });
   }
 
   function go(key) {
     var raw = String(key || '').replace(/^#/, '').trim().toLowerCase();
-    var route = resolve(raw);
+    var r = resolve(raw);
+    var route = r.route, anchor = r.anchor;
     var want = '#' + route;
     var h = String(window.location.hash || '');
     if (h !== want) {
@@ -9914,7 +10002,11 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         return;
       }
     }
-    showRoute(route);
+    if (route === current && anchor) {
+      scrollToAnchor(anchor, true);
+      return;
+    }
+    showRoute(route, { anchor: anchor });
   }
 
   doc.addEventListener('click', function (e) {
@@ -9945,6 +10037,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     go: go,
     refresh: sync,
     current: function () { return current; },
+    anchor: function (id) { scrollToAnchor(id, true); },
     onRoute: function (fn) { if (typeof fn === 'function') routeFns.push(fn); }
   };
 
