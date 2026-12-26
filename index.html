@@ -3965,6 +3965,189 @@ body.bgm-hidden #bgm-toggle {
   .hub-card[data-hub="daily"] { --hub-c: #FF9279; }
   .hub-card[data-hub="world"] { --hub-c: #8AB0FF; }
 }
+/* === v44:START === */
+/* ==========================================================================
+   v44 — 1분귀트임 영상 학습 카드 (2026-12-27 · Felix #8896 / #8912)
+   ① 9:16 영상 + EP 배지 ② 스크립트 보기(기본 접힘) ③ 핵심 표현 · 영영사전 카드
+   ④ 한 줄 말해 보기 ⑤ 지난 영상 보기(기본 접힘 · 제자리 교체)
+   데이터 data/guitim-videos.json · 영상 assets/video/1min-guitim-epXX.mp4/.webp
+   ========================================================================== */
+.gt-block {
+  --gt-blue: #3F6282; --gt-blue-bg: #EAF1F7; --gt-blue-line: rgba(63, 98, 130, .22); --gt-blue-mark: rgba(63, 98, 130, .20);
+  --gt-coral: #A8452C; --gt-coral-bg: #F9ECE6; --gt-coral-line: rgba(168, 69, 44, .22); --gt-coral-mark: rgba(168, 69, 44, .20);
+  --gt-stage: #17263C;
+}
+@media (prefers-color-scheme: dark) {
+  .gt-block {
+    --gt-blue: #8FB4D6; --gt-blue-bg: rgba(143, 180, 214, .13); --gt-blue-line: rgba(143, 180, 214, .30); --gt-blue-mark: rgba(143, 180, 214, .26);
+    --gt-coral: #E89478; --gt-coral-bg: rgba(232, 148, 120, .13); --gt-coral-line: rgba(232, 148, 120, .30); --gt-coral-mark: rgba(232, 148, 120, .26);
+    --gt-stage: #0C1726;
+  }
+}
+:root[data-theme="dark"] .gt-block {
+  --gt-blue: #8FB4D6; --gt-blue-bg: rgba(143, 180, 214, .13); --gt-blue-line: rgba(143, 180, 214, .30); --gt-blue-mark: rgba(143, 180, 214, .26);
+  --gt-coral: #E89478; --gt-coral-bg: rgba(232, 148, 120, .13); --gt-coral-line: rgba(232, 148, 120, .30); --gt-coral-mark: rgba(232, 148, 120, .26);
+  --gt-stage: #0C1726;
+}
+.gt-card {
+  max-width: 700px; margin: 16px auto 0; min-width: 0;
+  display: grid; gap: 12px;
+  padding: clamp(14px, 2.4vw, 22px);
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--gt-blue);
+  border-radius: 22px; box-shadow: var(--shadow-card);
+}
+.gt-hero { display: grid; gap: 10px; min-width: 0; }
+.gt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.gt-ep {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
+  background: var(--gt-blue-bg); color: var(--gt-blue);
+  font-family: var(--sans); font-size: 13px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap;
+}
+.gt-ep::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.gt-meta { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--faint); white-space: nowrap; }
+.gt-stage {
+  width: min(100%, 320px); margin-inline: auto; border-radius: 18px; overflow: hidden;
+  background: var(--gt-stage); box-shadow: 0 12px 28px rgba(23, 38, 60, .20);
+}
+.gt-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--gt-stage); }
+@media (prefers-color-scheme: dark) { .gt-stage { box-shadow: none; } }
+:root[data-theme="dark"] .gt-stage { box-shadow: none; }
+
+/* 접이식 토글 (스크립트 보기 · 지난 영상 보기) */
+.gt-fold { border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); overflow: hidden; min-width: 0; }
+.gt-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px 10px;
+  min-height: 50px; padding: 10px 14px; color: var(--ink);
+  font-size: 14.5px; font-weight: 800; line-height: 1.3;
+  transition: background-color 140ms ease-out;
+}
+.gt-fold > summary::-webkit-details-marker { display: none; }
+.gt-fold > summary:hover { background: var(--tint); }
+.gt-fold > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.gt-sum-main { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--gt-blue); }
+.gt-sum-txt { white-space: nowrap; }
+.gt-arrow { display: inline-block; font-size: 13px; line-height: 1; color: var(--gt-blue); transition: transform 180ms ease-out; }
+.gt-fold[open] > summary .gt-arrow { transform: rotate(180deg); }
+.gt-sum-side { font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: var(--faint); white-space: nowrap; }
+.gt-script-body { padding: 0 12px 12px; animation: gt-reveal 220ms cubic-bezier(.2, .7, .2, 1); }
+.gt-archive-body { padding: 0 10px 10px; animation: gt-reveal 220ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes gt-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gt-script-body, .gt-archive-body { animation: none; }
+  .gt-arrow, .gt-epbtn, .gt-fold > summary { transition: none; }
+}
+
+/* ② 스크립트 4줄 대화 */
+.gt-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.gt-line {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1px 10px; align-items: baseline;
+  padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper);
+}
+.gt-who { grid-column: 1; grid-row: 1; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--gt-coral); }
+.gt-line:nth-child(even) .gt-who { color: var(--gt-blue); }
+.gt-say { min-width: 0; font-family: var(--serif); font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; word-break: normal; }
+.gt-ko { grid-column: 2; font-size: 13px; line-height: 1.55; color: var(--quiet); overflow-wrap: anywhere; }
+.gt-sl { color: inherit; background: linear-gradient(transparent 58%, var(--gt-mark, var(--gt-blue-mark)) 0); font-weight: 800; padding: 0 1px; border-radius: 2px; }
+.gt-sl.gt-sl-coral, .gt-pk.gt-pk-coral { --gt-mark: var(--gt-coral-mark); color: var(--gt-coral); }
+.gt-sl.gt-sl-blue, .gt-pk.gt-pk-blue { --gt-mark: var(--gt-blue-mark); color: var(--gt-blue); }
+
+/* ③ 핵심 표현 · 영영사전 카드 */
+.gt-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+@media (min-width: 520px) { .gt-cards { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+.gt-word {
+  --gt-c: var(--gt-blue); --gt-c-bg: var(--gt-blue-bg); --gt-c-line: var(--gt-blue-line);
+  min-width: 0; display: grid; gap: 3px; align-content: start;
+  padding: 12px 14px 14px; border-radius: 14px;
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--gt-c);
+  box-shadow: 0 2px 10px rgba(48, 62, 78, .04);
+}
+.gt-word.gt-w-coral { --gt-c: var(--gt-coral); --gt-c-bg: var(--gt-coral-bg); --gt-c-line: var(--gt-coral-line); }
+.gt-word.gt-w-blue { --gt-c: var(--gt-blue); --gt-c-bg: var(--gt-blue-bg); --gt-c-line: var(--gt-blue-line); }
+@media (prefers-color-scheme: dark) { .gt-word { box-shadow: none; } }
+:root[data-theme="dark"] .gt-word { box-shadow: none; }
+.gt-term { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; color: var(--gt-c); overflow-wrap: anywhere; }
+.gt-lab { margin: 5px 0 0; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: var(--gt-c); line-height: 1.3; }
+.gt-def { margin: 0; font-family: var(--serif); font-size: 14.5px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.gt-kodef { margin: 2px 0 0; font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.gt-nuance { margin: 5px 0 0; padding: 1px 0 1px 9px; border-left: 2px solid var(--gt-c-line); font-size: 13.5px; line-height: 1.6; color: var(--quiet); overflow-wrap: anywhere; }
+.gt-ex { margin: 7px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--gt-c-bg); font-family: var(--serif); font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.gt-ex b { display: inline-block; margin-right: 6px; font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--gt-c); }
+.gt-ex-ko { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); overflow-wrap: anywhere; }
+
+/* ④ 한 줄 말해 보기 */
+.gt-speak { padding: 12px 14px 13px; border-radius: 14px; background: var(--tint); border: 1px dashed var(--line-strong); min-width: 0; }
+.gt-speak-k { margin: 0 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--gt-blue); }
+.gt-speak-q { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 15px; line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; }
+.gt-pk { font-weight: 800; background: transparent; padding: 0; color: var(--gt-blue); }
+
+/* ⑤ 지난 영상 보기 */
+.gt-ep-list { display: grid; gap: 6px; }
+.gt-epbtn {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px;
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 10px; align-items: center;
+  padding: 7px 11px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 100ms ease-out;
+}
+.gt-epbtn:hover { border-color: var(--line-strong); }
+.gt-epbtn.is-active:hover { border-color: var(--gt-blue); }
+.gt-epbtn:active { transform: scale(.985); }
+.gt-epbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gt-epbtn.is-active { border-color: var(--gt-blue); background: var(--gt-blue-bg); box-shadow: inset 3px 0 0 var(--gt-blue); }
+.gt-epbtn-no { grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .01em; color: var(--gt-blue); }
+.gt-epbtn-t { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.gt-epbtn-s { min-width: 0; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-epbtn-cur { display: none; flex: none; padding: 1px 7px; border-radius: 999px; background: var(--gt-blue); color: var(--paper); font-size: 10px; font-weight: 800; letter-spacing: .02em; line-height: 1.6; }
+.gt-epbtn.is-active .gt-epbtn-cur { display: inline-block; }
+@media (max-width: 420px) {
+  .gt-fold > summary { padding: 10px 12px; }
+  .gt-script-body { padding: 0 8px 10px; }
+  .gt-archive-body { padding: 0 8px 8px; }
+  .gt-line { grid-template-columns: 40px minmax(0, 1fr); gap: 1px 8px; padding: 8px 10px; }
+  .gt-say { font-size: 15px; }
+}
+/* 홈 화면 — 오늘의 1분귀트임 대표 영상 카드 (v44 · Felix #9010 · #soomgo 바로 위) */
+.home-guitim-band { --hg-stage: #17263C; background: var(--band); border-bottom: 1px solid var(--line); padding-block: clamp(18px, 2.6vw, 28px); }
+.hg-card {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0;
+  padding: clamp(16px, 2.4vw, 26px); border-radius: 22px;
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--slate);
+  box-shadow: var(--shadow-card);
+}
+.hg-copy { min-width: 0; }
+.hg-kicker {
+  margin: 0; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  background: var(--tint); color: var(--slate); font-size: 12px; font-weight: 800; letter-spacing: .01em; line-height: 1.5;
+}
+.hg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--new); flex: none; }
+.hg-title { margin: 10px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.6vw, 27px); line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.hg-desc { margin: 8px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--quiet); word-break: keep-all; }
+.hg-words { margin: 9px 0 0; font-family: var(--serif); font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--accent-ink); word-break: keep-all; }
+.hg-sep { color: var(--faint); font-weight: 400; }
+.hg-cta {
+  margin-top: 14px; width: 100%; max-width: 330px; min-height: 50px;
+  background: var(--accent-ink); color: var(--on-ink); font-weight: 800; font-size: 15.5px;
+  box-shadow: 0 6px 16px rgba(63, 98, 130, .22);
+}
+.hg-cta:hover { background: var(--accent-hover); }
+.hg-stage { width: min(100%, 268px); margin-inline: auto; border-radius: 18px; overflow: hidden; background: var(--hg-stage); box-shadow: 0 12px 28px rgba(23, 38, 60, .20); }
+.hg-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--hg-stage); }
+@media (min-width: 760px) {
+  .hg-card { grid-template-columns: minmax(0, 1fr) 268px; gap: 28px; padding: clamp(22px, 2.4vw, 30px) clamp(24px, 3vw, 36px); }
+  .hg-stage { margin-inline: 0 auto; }
+  .hg-cta { margin-top: 18px; }
+}
+@media (prefers-color-scheme: dark) {
+  .home-guitim-band { --hg-stage: #0C1726; }
+  .hg-stage, .hg-cta { box-shadow: none; }
+}
+:root[data-theme="dark"] .home-guitim-band { --hg-stage: #0C1726; }
+:root[data-theme="dark"] .hg-stage, :root[data-theme="dark"] .hg-cta { box-shadow: none; }
+/* 모바일 — 하단 고정 BGM 알약(44px · bottom 16px)이 숨고 CTA 버튼을 가리지 않도록 아래 여백 확보 (바닥글과 같은 방식) */
+@media (max-width: 759px) {
+  .soomgo-band { padding-bottom: calc(clamp(18px, 2.6vw, 28px) + 56px); }
+}
+/* === v44:END === */
 </style>
 </head>
 <body>
@@ -4051,6 +4234,29 @@ body.bgm-hidden #bgm-toggle {
       </div>
     </div>
   </section>
+
+  <!-- HOME-GUITIM:START -->
+  <!-- ============ HOME FEATURED — 오늘의 1분귀트임 (v44 · Felix #9010) ============ -->
+  <section class="home-guitim-band" id="home-guitim-card" data-home-guitim data-gt-ep="EP08" aria-labelledby="home-guitim-title">
+    <div class="wrap">
+      <div class="hg-card">
+        <div class="hg-copy">
+          <p class="hg-kicker"><span class="hg-dot" aria-hidden="true"></span>오늘의 1분귀트임 · <span data-hg="ep">EP08</span></p>
+          <h2 class="hg-title" id="home-guitim-title">하루 5분, 실제 영어 대화로 귀부터 열어 보세요.</h2>
+          <p class="hg-desc">하루 5분만 투자해도 귀랑 입이 훨씬 가벼워집니다. 아래 영상 가볍게 보고 오늘의 영어 코너에서 표현·퀴즈까지 같이 챙겨 보세요.</p>
+          <p class="hg-words" data-hg="words"><span lang="en">swamped</span><span class="hg-sep" aria-hidden="true"> · </span><span lang="en">rain check</span><span class="hg-sep" aria-hidden="true"> · </span><span lang="en">down</span></p>
+          <a class="btn hg-cta" href="#daily">오늘의 영어 보러 가기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hg-stage">
+          <video class="hg-video" id="home-guitim-video" controls playsinline preload="metadata" poster="assets/video/1min-guitim-ep08.webp" width="720" height="1280" aria-label="EP08 · 약속 잡기 — 1분귀트임 대화 영상">
+            <source id="home-guitim-video-src" src="assets/video/1min-guitim-ep08.mp4" type="video/mp4">
+            브라우저가 영상을 재생하지 못하면 <a data-hg="fallback" href="assets/video/1min-guitim-ep08.mp4">EP08 영상(MP4)</a>을 내려받아 보세요.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HOME-GUITIM:END -->
 
   <!-- ============ SOOMGO PROMOTION BANNER (v9) ============ -->
   <section class="soomgo-band" id="soomgo" aria-labelledby="soomgo-title">
@@ -4516,7 +4722,7 @@ body.bgm-hidden #bgm-toggle {
       <div class="wrap route-pills-inner">
         <a class="route-pill" href="#today" data-section="today" data-nav-for="daily" data-updated="2026-12-26">오늘의표현<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
         <a class="route-pill" href="#quiz-section" data-section="quiz" data-nav-for="daily" data-updated="2026-12-26">1분퀴즈<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
-        <a class="route-pill" href="#listening-section" data-section="listening" data-nav-for="daily" data-updated="2026-12-26">1분귀트임<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#listening-section" data-section="listening" data-nav-for="daily" data-updated="2026-12-27">1분귀트임<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       </div>
     </nav>
 
@@ -4731,128 +4937,113 @@ body.bgm-hidden #bgm-toggle {
       </div>
       <div class="archive-slot" id="listening-archive-slot" data-archive-section="listening">
 <!-- LISTENING:START -->
-      <section class="listen-block" id="listening" aria-labelledby="listen-title">
+      <section class="listen-block gt-block" id="listening" aria-labelledby="listen-title" data-guitim>
         <div class="listen-head">
           <div>
-            <p class="listen-kicker">Daily Listening Dictation</p>
+            <p class="listen-kicker">1-Minute Ear Opener</p>
             <h3 class="listen-title" id="listen-title">1분귀트임</h3>
           </div>
-          <p class="listen-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-26">2026년 12월 26일 · 토요일</time></p>
+          <p class="listen-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-27">2026년 12월 27일 · 일요일</time></p>
         </div>
-        <p class="listen-lead">바로 스크립트 보지 마시고, 먼저 3번 정도 그냥 쭉 들어 보세요. 누가 무슨 얘기를 하는지 대충 감이 잡히면, 그때 아래 버튼을 눌러서 빈칸을 채워 보시면 됩니다.</p>
+        <p class="listen-lead">15초 영상 한 편으로 귀부터 여는 1분. 영상은 먼저 편하게 보고, 정확한 문장은 필요할 때 스크립트 보기로 펼쳐 확인해 보세요. 핵심 슬랭은 영영사전 뜻과 뉘앙스까지 아래 카드에 담아 두었어요.</p>
 
-        <div class="listen-card">
-          <div class="listen-player">
-            <div class="listen-player-top">
-              <div class="listen-unit">
-                <span class="listen-tag">Real Street English · Level 1</span>
-                <p class="listen-unit-name">Unit 04 · <span lang="en">Being Broke, Deals &amp; Paying Back</span></p>
-              </div>
-              <span class="listen-dur" id="listen-dur" aria-label="재생 시간">0:36</span>
+        <article class="gt-card" id="guitim-card" data-gt-ep="EP08" aria-label="1분귀트임 영상 학습 카드">
+          <!-- ① 영상 + EP 배지 -->
+          <div class="gt-hero">
+            <div class="gt-top">
+              <span class="gt-ep" data-gt="badge">EP08 · 약속 잡기</span>
+              <span class="gt-meta" data-gt="meta">GRACE · OWEN · 0:15</span>
             </div>
-            <audio class="listen-audio" id="listen-audio" controls preload="metadata" src="assets/audio/daily-2026-12-26.mp3">
-              브라우저가 오디오를 재생하지 못하면 <a href="assets/audio/daily-2026-12-26.mp3">daily-2026-12-26.mp3</a>를 내려받아 들어 보세요.
-            </audio>
-            <p class="listen-steps">
-              <span class="listen-step"><i>1</i>세 번 듣기</span>
-              <span class="listen-step"><i>2</i>빈칸 채우기</span>
-              <span class="listen-step"><i>3</i>스크립트로 확인</span>
-            </p>
+            <div class="gt-stage">
+              <video class="gt-video" id="guitim-video" controls playsinline preload="metadata" poster="assets/video/1min-guitim-ep08.webp" width="720" height="1280" aria-label="EP08 · 약속 잡기 — 1분귀트임 대화 영상">
+                <source id="guitim-video-src" src="assets/video/1min-guitim-ep08.mp4" type="video/mp4">
+                브라우저가 영상을 재생하지 못하면 <a data-gt="fallback" href="assets/video/1min-guitim-ep08.mp4">EP08 영상(MP4)</a>을 내려받아 보세요.
+              </video>
+            </div>
           </div>
 
-          <details class="listen-dict" id="listen-dict">
+          <!-- ② 스크립트 보기 (기본 접힘) -->
+          <details class="gt-fold gt-script" id="guitim-script">
             <summary>
-              <span class="listen-sum-open">빈칸 스크립트 열고 퀴즈 풀기</span>
-              <span class="listen-sum-close">빈칸 스크립트 접기</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="gt-sum-main"><span class="gt-sum-txt">스크립트 보기</span><span class="gt-arrow" aria-hidden="true">▾</span></span>
+              <span class="gt-sum-side">4줄 대화 · 한글 해석</span>
             </summary>
-            <div class="listen-dict-body">
-              <p class="listen-sub">받아쓰기 스크립트<span class="listen-sub-note">빈칸 5개 · 대소문자와 마침표는 상관없어요</span></p>
-              <ol class="listen-lines">
-                <li>
-                  <b class="listen-who">MIA</b>
-                  <span class="listen-say" lang="en">Whoa. Those sneakers are cool.</span>
-                </li>
-                <li>
-                  <b class="listen-who">SAM</b>
-                  <span class="listen-say" lang="en">Cool, yes. 180,000 won? No way. That's a <input class="listen-input" type="text" aria-label="빈칸 1 · SAM의 첫 문장" data-answer="total rip-off" style="--n: 12" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 1">.</span>
-                </li>
-                <li>
-                  <b class="listen-who">MIA</b>
-                  <span class="listen-say" lang="en">The seller says they're rare, though.</span>
-                </li>
-                <li>
-                  <b class="listen-who">SAM</b>
-                  <span class="listen-say" lang="en">"Rare" is not the same as "good." And I'm <input class="listen-input" type="text" aria-label="빈칸 2 · SAM의 두 번째 문장" data-answer="short on cash" style="--n: 12" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 2"> this month anyway.</span>
-                </li>
-                <li>
-                  <b class="listen-who">MIA</b>
-                  <span class="listen-say" lang="en">Same. <input class="listen-input" type="text" aria-label="빈칸 3 · MIA의 두 번째 문장" data-answer="I'm broke" style="--n: 9" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 3"> until payday. Hey — look at this jacket. 15,000 won.</span>
-                </li>
-                <li>
-                  <b class="listen-who">SAM</b>
-                  <span class="listen-say" lang="en">Now that's a <input class="listen-input" type="text" aria-label="빈칸 4 · SAM의 세 번째 문장" data-answer="good deal" style="--n: 9" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 4">. Okay, I look good. I'm buying it.</span>
-                </li>
-                <li>
-                  <b class="listen-who">MIA</b>
-                  <span class="listen-say" lang="en">You're buying it? I thought you had no money. Fine — can I borrow 5,000 for the bus? I'll <input class="listen-input" type="text" aria-label="빈칸 5 · MIA의 마지막 문장" data-answer="pay you back" style="--n: 12" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="빈칸 5"> on Friday.</span>
-                </li>
-                <li>
-                  <b class="listen-who">SAM</b>
-                  <span class="listen-say" lang="en">Friday, with interest. But honestly, this trip was worth it.</span>
-                </li>
+            <div class="gt-script-body">
+              <ol class="gt-lines" data-gt="lines">
+                  <li class="gt-line"><b class="gt-who">GRACE</b><span class="gt-say" lang="en">Hey, are we still on for dinner tonight?</span><span class="gt-ko">야, 우리 오늘 저녁 약속 그대로지?</span></li>
+                  <li class="gt-line"><b class="gt-who">OWEN</b><span class="gt-say" lang="en">Ugh, I’m <mark class="gt-sl gt-sl-coral">swamped</mark>. Can I take a <mark class="gt-sl gt-sl-blue">rain check</mark>?</span><span class="gt-ko">윽, 나 일에 치여서 정신없어. 다음으로 미뤄도 될까?</span></li>
+                  <li class="gt-line"><b class="gt-who">GRACE</b><span class="gt-say" lang="en">Of course! Coffee tomorrow instead?</span><span class="gt-ko">그럼! 대신 내일 커피 어때?</span></li>
+                  <li class="gt-line"><b class="gt-who">OWEN</b><span class="gt-say" lang="en">I’m totally <mark class="gt-sl gt-sl-coral">down</mark>! And this time, I’m paying.</span><span class="gt-ko">완전 콜이지! 그리고 이번엔 내가 쏠게.</span></li>
               </ol>
-
-              <div class="listen-actions">
-                <button class="btn btn-ink" type="button" id="listen-check">정답 확인</button>
-                <button class="btn btn-line" type="button" id="listen-reset">다시 쓰기</button>
-                <p class="listen-score" id="listen-score" role="status" aria-live="polite"></p>
-              </div>
-
-              <details class="listen-full" id="listen-full">
-                <summary>
-                  <span class="listen-full-open">전체 스크립트 &amp; 해석 보기</span>
-                  <span class="listen-full-close">전체 스크립트 &amp; 해석 접기</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                </summary>
-                <div class="listen-full-body">
-                  <p class="listen-full-label">Full Script &amp; Translation</p>
-                  <div class="listen-script">
-                    <p class="listen-script-turn"><b>MIA</b><span lang="en">Whoa. Those sneakers are cool.</span><span class="listen-script-ko">와, 저 스니커즈 멋있다.</span></p>
-                    <p class="listen-script-turn"><b>SAM</b><span lang="en">Cool, yes. 180,000 won? No way. That’s a <span class="k">total rip-off</span>.</span><span class="listen-script-ko">멋있긴 한데, 18만 원? 말도 안 돼. 완전 바가지야.</span></p>
-                    <p class="listen-script-turn"><b>MIA</b><span lang="en">The seller says they’re rare, though.</span><span class="listen-script-ko">근데 주인 배 말로는 희귀한 거래.</span></p>
-                    <p class="listen-script-turn"><b>SAM</b><span lang="en">“Rare” is not the same as “good.” And I’m <span class="k">short on cash</span> this month anyway.</span><span class="listen-script-ko">‘희귀한’ 거랑 ‘좋은’ 건 다르지. 그리고 이번 달은 돈도 빠듯하고.</span></p>
-                    <p class="listen-script-turn"><b>MIA</b><span lang="en">Same. <span class="k">I’m broke</span> until payday. Hey — look at this jacket. 15,000 won.</span><span class="listen-script-ko">나도 마찬가지야. 월급날까지 빈털터리지. 어, 이 재킷 봐. 1만 5천 원이야.</span></p>
-                    <p class="listen-script-turn"><b>SAM</b><span lang="en">Now that’s a <span class="k">good deal</span>. Okay, I look good. I’m buying it.</span><span class="listen-script-ko">이게 바로 괜찮은 값이지. …좋아, 잘 어울리네. 살래.</span></p>
-                    <p class="listen-script-turn"><b>MIA</b><span lang="en">You’re buying it? I thought you had no money. Fine — can I borrow 5,000 for the bus? I’ll <span class="k">pay you back</span> on Friday.</span><span class="listen-script-ko">산다고? 돈 없다며. 좋아 — 버스비 5천 원만 빌려줄래? 금요일에 갚을게.</span></p>
-                    <p class="listen-script-turn"><b>SAM</b><span lang="en">Friday, with interest. But honestly, this trip was <span class="k">worth it</span>.</span><span class="listen-script-ko">금요일, 이자 붙여서. 근데 솔직히 오늘 나온 값어치는 했지.</span></p>
-                  </div>
-
-                  <div class="listen-gloss">
-                    <p><b>total rip-off</b><span>완전 바가지</span></p>
-                    <p><b>short on cash</b><span>돈이 빠듯해</span></p>
-                    <p><b>I’m broke</b><span>빈털터리야</span></p>
-                    <p><b>good deal</b><span>괜찮은 값</span></p>
-                    <p><b>pay you back</b><span>갚을게</span></p>
-                    <p><b>worth it</b><span>값어치 있어</span></p>
-                  </div>
-
-                  <p class="listen-tip"><b>FELIX’S LISTENING TIP</b>이 대화에서 제가 꼭 짚어 드리고 싶은 소리는 ‘total rip-off’예요. 단어를 하나씩 또박또박 발음하면 ‘토털 리프 오프’처럼 들리지만, 원어민은 t 소리를 부드럽게 눌러 ‘토럴 리럽’처럼 붙여 말해요. ‘short on cash’는 ‘숄런 캐시’처럼, ‘good deal’은 d 소리를 거의 삼키고 ‘구 딜’처럼 이어 들려요. ‘pay you back’도 ‘페이 유 백’이 아니라 ‘페이유백’ 한 덩어리로, ‘worth it’은 ‘워릿’처럼 t가 사라집니다. 처음엔 안 들리는 게 당연해요. 한 문장씩 끊어서 세 번만 다시 들어 보시면 어느 순간 귀에 걸릴 거예요.</p>
-
-                  <p class="listen-kakao"><a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">직접 듣고 따라 말해 본 내용, 오픈카톡으로 보내 주시면 피드백 드릴게요 →</a></p>
-                </div>
-              </details>
             </div>
           </details>
-        </div>
+
+          <!-- ③ 핵심 표현 · 영영사전 카드 -->
+          <div class="gt-cards" data-gt="cards" aria-label="핵심 표현 · 영영사전 카드">
+            <article class="gt-word gt-w-coral">
+              <h4 class="gt-term" lang="en">swamped</h4>
+              <p class="gt-lab">영영사전</p>
+              <p class="gt-def" lang="en">having a lot more work than you can handle</p>
+              <p class="gt-kodef">일에 치여 정신없는</p>
+              <p class="gt-nuance">busy보다 일에 파묻혀 꼼짝도 못 할 만큼 바쁜 거예요. 약속을 못 지킬 때 가장 흔하게 꺼내는 말이기도 해요.</p>
+              <p class="gt-ex"><b>EX</b>I’d love to help, but I’m swamped this week.</p>
+              <p class="gt-ex-ko">돕고 싶은데 이번 주는 일에 치여 정신없어.</p>
+            </article>
+            <article class="gt-word gt-w-blue">
+              <h4 class="gt-term" lang="en">rain check</h4>
+              <p class="gt-lab">영영사전</p>
+              <p class="gt-def" lang="en">a promise to do something later because now is not possible</p>
+              <p class="gt-kodef">다음으로 미루기</p>
+              <p class="gt-nuance">약속을 ‘다시 잡을게’라고 부드럽게 물러날 때 써요. “Can I take a rain check?” 하면 ‘다음에 해도 될까?’예요.</p>
+              <p class="gt-ex"><b>EX</b>I’m tired — can I take a rain check on dinner?</p>
+              <p class="gt-ex-ko">나 피곤해서 저녁 약속 다음으로 미뤄도 될까?</p>
+            </article>
+            <article class="gt-word gt-w-coral">
+              <h4 class="gt-term" lang="en">down</h4>
+              <p class="gt-lab">영영사전</p>
+              <p class="gt-def" lang="en">willing and excited to do something</p>
+              <p class="gt-kodef">콜, 좋아 (흔쾌히 승낙)</p>
+              <p class="gt-nuance">‘좋아, 나 할래’의 초간단 표현이에요. “I’m down.”보다 “I’m totally down!”이라고 하면 신나게 ‘완전 콜!’이에요.</p>
+              <p class="gt-ex"><b>EX</b>Movies tonight? I’m down!</p>
+              <p class="gt-ex-ko">오늘 밤 영화? 나 완전 콜이야!</p>
+            </article>
+          </div>
+
+          <!-- ④ 한 줄 말해 보기 -->
+          <div class="gt-speak">
+            <p class="gt-speak-k">한 줄 말해 보기</p>
+            <p class="gt-speak-q" data-gt="speak">오늘 <mark class="gt-pk gt-pk-coral">swamped</mark>해서 “Can I take a <mark class="gt-pk gt-pk-blue">rain check</mark>?” 하고 싶었던 약속 있나요? 대신 “I’m totally <mark class="gt-pk gt-pk-coral">down</mark>!” 하고 싶은 약속은요?</p>
+          </div>
+
+          <!-- ⑤ 지난 영상 보기 (기본 접힘 · 제자리 교체) -->
+          <details class="gt-fold gt-archive" id="guitim-archive">
+            <summary>
+              <span class="gt-sum-main"><span class="gt-sum-txt">지난 영상 보기</span><span class="gt-arrow" aria-hidden="true">▾</span></span>
+              <span class="gt-sum-side" data-gt="ep-count">8편</span>
+            </summary>
+            <div class="gt-archive-body">
+              <div class="gt-ep-list" role="group" aria-label="지난 영상 선택" data-gt="episodes">
+                <button type="button" class="gt-epbtn is-active" data-gt-ep="EP08" aria-pressed="true"><span class="gt-epbtn-no">EP08</span><span class="gt-epbtn-t">약속 잡기<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">swamped · rain check · down</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP07" aria-pressed="false"><span class="gt-epbtn-no">EP07</span><span class="gt-epbtn-t">늦은 밤 야식<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">craving · hit the spot</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP06" aria-pressed="false"><span class="gt-epbtn-no">EP06</span><span class="gt-epbtn-t">길거리 쇼핑<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">rip-off · hard pass</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP05" aria-pressed="false"><span class="gt-epbtn-no">EP05</span><span class="gt-epbtn-t">꿀잠 주말<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">low-key · crash</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP04" aria-pressed="false"><span class="gt-epbtn-no">EP04</span><span class="gt-epbtn-t">지각 식당<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">my bad · hangry</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP03" aria-pressed="false"><span class="gt-epbtn-no">EP03</span><span class="gt-epbtn-t">헬스장 패스<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">ditch · chill</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP02" aria-pressed="false"><span class="gt-epbtn-no">EP02</span><span class="gt-epbtn-t">금요일 퇴근<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">wrap up · bounce</span></button>
+                <button type="button" class="gt-epbtn" data-gt-ep="EP01" aria-pressed="false"><span class="gt-epbtn-no">EP01</span><span class="gt-epbtn-t">월요일 커피<span class="gt-epbtn-cur">보는 중</span></span><span class="gt-epbtn-s" lang="en">wiped out · extra shot</span></button>
+              </div>
+            </div>
+          </details>
+        </article>
       </section>
       <!-- LISTENING:END -->
       </div>
 
-      <div class="archive-bar" id="listening-archive-bar" data-archive-section="listening" data-archive-today="2026-12-26" aria-label="1분귀트임 지난 기록 보기">
+      <div class="archive-bar" id="listening-archive-bar" data-archive-section="listening" data-archive-today="2026-12-27" aria-label="1분귀트임 지난 기록 보기">
         <p class="archive-bar-title"><span class="archive-bar-ico" aria-hidden="true">📅</span>지난 기록 보기</p>
         <div class="archive-chips" role="group" aria-label="1분귀트임 날짜 선택">
-          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-26" aria-pressed="true">오늘 · 12/26</button>
+          <button class="archive-chip is-active" type="button" data-archive-date="2026-12-27" aria-pressed="true">오늘 · 12/27</button>
+          <button class="archive-chip" type="button" data-archive-date="2026-12-26" aria-pressed="false">12/26</button>
           <button class="archive-chip" type="button" data-archive-date="2026-12-25" aria-pressed="false">12/25</button>
           <button class="archive-chip" type="button" data-archive-date="2026-12-24" aria-pressed="false">12/24</button>
         </div>
@@ -6168,7 +6359,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
         <a href="https://open.kakao.com/o/sGRjK61i" target="_blank" rel="noopener noreferrer">오픈카톡 문의</a>
         <a href="#home" data-scroll-top="1">맨 위로</a>
       </nav>
-      <p class="foot-copy">© 2026 Felix English · 안주현 (Felix) · 최근 업데이트 2026. 12. 26.</p>
+      <p class="foot-copy">© 2026 Felix English · 안주현 (Felix) · 최근 업데이트 2026. 12. 27.</p>
     </div>
   </div>
 </footer>
@@ -10811,5 +11002,241 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     });
 })();
 </script>
+<!-- v44:JS:START -->
+<script>
+/* v44 — 1분귀트임 영상 학습 카드 (data/guitim-videos.json → 제자리 교체)
+   · 히어로 영상 = guitim-videos.json 에서 epNo 가 가장 큰 편. JSON 맨 앞에 새 편을 넣으면
+     그 편이 바로 히어로가 된다.
+   · 지난 영상 보기(EP 번호 버튼)를 누르면 영상·스크립트·영영사전 카드·한 줄 말해 보기를
+     페이지 이동 없이 제자리에서 바꾼다 (문서 이벤트 위임 — v26 지난 기록 스위처가 슬롯을
+     되돌려도 그대로 동작).
+   · JSON 을 못 불러오면 정적 HTML(최신 편)만으로도 카드가 그대로 보인다. */
+(function () {
+  'use strict';
+  var doc = document;
+  var DATA_URL = 'data/guitim-videos.json';
+  var list = null;
+  var pending = null;
+  var active = '';
+
+  function rootEl() { return doc.querySelector('.gt-block'); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
+  function codeOf(ep) { return 'EP' + pad2(ep.epNo); }
+  function ymdKst() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+  }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function colorFor(ep, term) {
+    var t = String(term).toLowerCase(), xs = ep.expressions || [];
+    for (var i = 0; i < xs.length; i++) {
+      if (String(xs[i].term).toLowerCase() === t) return xs[i].color === 'coral' ? 'coral' : 'blue';
+    }
+    return 'blue';
+  }
+  function markTerms(text, terms, ep, cls) {
+    var html = esc(text);
+    (terms || []).forEach(function (term) {
+      var t = esc(String(term || '').trim());
+      if (!t) return;
+      var re = new RegExp('(^|[^A-Za-z])(' + escRe(t) + ')(?![A-Za-z])', 'i');
+      var col = colorFor(ep, term);
+      html = html.replace(re, function (m, pre, word) {
+        return pre + '<mark class="' + cls + ' ' + cls + '-' + col + '">' + word + '</mark>';
+      });
+    });
+    return html;
+  }
+  function linesHtml(ep) {
+    return (ep.lines || []).map(function (ln) {
+      return '<li class="gt-line"><b class="gt-who">' + esc(ln.speaker) + '</b>'
+        + '<span class="gt-say" lang="en">' + markTerms(ln.en, ln.slang, ep, 'gt-sl') + '</span>'
+        + '<span class="gt-ko">' + esc(ln.ko) + '</span></li>';
+    }).join('');
+  }
+  function cardsHtml(ep) {
+    return (ep.expressions || []).map(function (x) {
+      var col = x.color === 'coral' ? 'coral' : 'blue';
+      return '<article class="gt-word gt-w-' + col + '">'
+        + '<h4 class="gt-term" lang="en">' + esc(x.term) + '</h4>'
+        + '<p class="gt-lab">영영사전</p>'
+        + '<p class="gt-def" lang="en">' + esc(x.enDef) + '</p>'
+        + '<p class="gt-kodef">' + esc(x.koDef) + '</p>'
+        + '<p class="gt-nuance">' + esc(x.nuance) + '</p>'
+        + '<p class="gt-ex"><b>EX</b>' + esc(x.exEn) + '</p>'
+        + '<p class="gt-ex-ko">' + esc(x.exKo) + '</p>'
+        + '</article>';
+    }).join('');
+  }
+  function listHtml() {
+    return (list || []).map(function (ep) {
+      var slang = (ep.expressions || []).map(function (x) { return x.term; }).join(' · ');
+      return '<button type="button" class="gt-epbtn" data-gt-ep="' + esc(codeOf(ep)) + '" aria-pressed="false">'
+        + '<span class="gt-epbtn-no">' + esc(codeOf(ep)) + '</span>'
+        + '<span class="gt-epbtn-t">' + esc(ep.titleKo) + '<span class="gt-epbtn-cur">보는 중</span></span>'
+        + '<span class="gt-epbtn-s" lang="en">' + esc(slang) + '</span>'
+        + '</button>';
+    }).join('');
+  }
+  function syncButtons(r) {
+    Array.prototype.forEach.call(r.querySelectorAll('.gt-epbtn'), function (b) {
+      var on = b.getAttribute('data-gt-ep') === active;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function paintEpList(r) {
+    if (!list || !r) return;
+    var box = r.querySelector('[data-gt="episodes"]');
+    var cnt = r.querySelector('[data-gt="ep-count"]');
+    if (box) box.innerHTML = listHtml();
+    if (cnt) cnt.textContent = list.length + '편';
+    syncButtons(r);
+  }
+  function render(ep) {
+    var r = rootEl();
+    if (!r || !ep) return;
+    var code = codeOf(ep);
+    var label = code + ' · ' + ep.titleKo;
+    var card = r.querySelector('#guitim-card');
+    var video = r.querySelector('#guitim-video');
+    var src = r.querySelector('#guitim-video-src');
+    var fallback = r.querySelector('[data-gt="fallback"]');
+    var badge = r.querySelector('[data-gt="badge"]');
+    var meta = r.querySelector('[data-gt="meta"]');
+    var lines = r.querySelector('[data-gt="lines"]');
+    var cards = r.querySelector('[data-gt="cards"]');
+    var speak = r.querySelector('[data-gt="speak"]');
+    if (card) card.setAttribute('data-gt-ep', code);
+    if (badge) badge.textContent = label;
+    if (meta) meta.textContent = (ep.speakers || []).join(' · ') + ' · 0:15';
+    if (video) {
+      try { video.pause(); } catch (e0) {}
+      video.setAttribute('poster', ep.posterSrc);
+      video.setAttribute('aria-label', label + ' — 1분귀트임 대화 영상');
+      if (src && src.getAttribute('src') !== ep.videoSrc) {
+        src.setAttribute('src', ep.videoSrc);
+        if (fallback) { fallback.setAttribute('href', ep.videoSrc); fallback.textContent = code + ' 영상(MP4)'; }
+        try { video.load(); } catch (e1) {}
+      }
+    }
+    if (lines) lines.innerHTML = linesHtml(ep);
+    if (cards) cards.innerHTML = cardsHtml(ep);
+    if (speak) speak.innerHTML = markTerms(ep.speakPrompt || '', (ep.expressions || []).map(function (x) { return x.term; }), ep, 'gt-pk');
+    active = code;
+    syncButtons(r);
+  }
+  function findEp(code) {
+    if (!list) return null;
+    for (var i = 0; i < list.length; i++) if (codeOf(list[i]) === code) return list[i];
+    return null;
+  }
+  function loadList() {
+    if (list) return Promise.resolve(list);
+    if (pending) return pending;
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    pending = fetch(DATA_URL + '?d=' + ymdKst(), { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) {
+        var arr = Array.isArray(data) ? data : (data && Array.isArray(data.episodes) ? data.episodes : []);
+        arr = arr.filter(function (ep) { return ep && ep.videoSrc && ep.titleKo; });
+        if (!arr.length) throw new Error('empty');
+        arr.sort(function (a, b) { return (Number(b.epNo) || 0) - (Number(a.epNo) || 0); });
+        list = arr;
+        return list;
+      })
+      .catch(function () { pending = null; return null; });
+    return pending;
+  }
+  function adoptStatic(r) {
+    var card = r.querySelector('#guitim-card');
+    active = card ? (card.getAttribute('data-gt-ep') || '') : '';
+  }
+  /* 홈 화면 대표 카드(#home-guitim-card) — 최신 편(epNo 최대)을 가리킨다 */
+  function paintHome(ep) {
+    var box = doc.querySelector('[data-home-guitim]');
+    if (!box || !ep) return;
+    var code = codeOf(ep);
+    box.setAttribute('data-gt-ep', code);
+    var epEl = box.querySelector('[data-hg="ep"]');
+    if (epEl) epEl.textContent = code;
+    var words = box.querySelector('[data-hg="words"]');
+    if (words) words.innerHTML = (ep.expressions || []).map(function (x) {
+      return '<span lang="en">' + esc(x.term) + '</span>';
+    }).join('<span class="hg-sep" aria-hidden="true"> · </span>');
+    var v = box.querySelector('#home-guitim-video');
+    var s = box.querySelector('#home-guitim-video-src');
+    var fb = box.querySelector('[data-hg="fallback"]');
+    var label = code + ' · ' + ep.titleKo + ' — 1분귀트임 대화 영상';
+    if (v) {
+      v.setAttribute('poster', ep.posterSrc);
+      v.setAttribute('aria-label', label);
+    }
+    if (s && s.getAttribute('src') !== ep.videoSrc) {
+      s.setAttribute('src', ep.videoSrc);
+      if (fb) { fb.setAttribute('href', ep.videoSrc); fb.textContent = code + ' 영상(MP4)'; }
+      if (v) { try { v.load(); } catch (e1) {} }
+    }
+  }
+  function boot() {
+    var r = rootEl();
+    if (r) adoptStatic(r);
+    loadList().then(function (arr) {
+      if (!arr) return;
+      paintHome(arr[0]);
+      var rr = rootEl();
+      if (!rr) return;
+      paintEpList(rr);
+      if (active !== codeOf(arr[0])) render(arr[0]);
+      else syncButtons(rr);
+    });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+
+  doc.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.gt-epbtn') : null;
+    if (!btn) return;
+    var r = rootEl();
+    if (!r || !r.contains(btn)) return;
+    var code = btn.getAttribute('data-gt-ep');
+    if (!code || code === active) return;
+    loadList().then(function (arr) {
+      if (!arr) return;
+      var ep = findEp(code);
+      if (!ep) return;
+      render(ep);
+      var rr = rootEl();
+      var card = rr ? rr.querySelector('#guitim-card') : null;
+      if (card && typeof card.scrollIntoView === 'function') {
+        var rect = card.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight * 0.5) {
+          try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          catch (e2) { try { card.scrollIntoView(); } catch (e3) {} }
+        }
+      }
+    });
+  });
+
+  doc.addEventListener('felix:archive', function (e) {
+    if (!e.detail || e.detail.section !== 'listening') return;
+    var r = rootEl();
+    if (!r) return;
+    adoptStatic(r);
+    if (list) { paintEpList(r); render(list[0]); }
+    else boot();
+  });
+})();
+</script>
+<!-- v44:JS:END -->
 </body>
 </html>
