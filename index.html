@@ -3379,6 +3379,35 @@ body {
 .mat-cat { color: var(--quiet); }
 .mat-no { color: var(--faint); }
 
+/* ---------- 11b) v38 — 2-tier sub-categories (중분류 pill bar + group headers) ---------- */
+.subcat-bar {
+  display: flex; gap: 6px; min-width: 0; max-width: 100%;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  padding: 2px; margin: 12px -2px 0; scrollbar-width: none;
+}
+.subcat-bar::-webkit-scrollbar { display: none; }
+.subcat-bar[hidden] { display: none; }
+@media (min-width: 720px) { .subcat-bar { flex-wrap: wrap; overflow: visible; } }
+.subcat-tab {
+  appearance: none; border: 0; cursor: pointer; flex: none;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px;
+  border-radius: 999px; background: var(--tint); color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--slate) 22%, transparent);
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+.subcat-tab:active { transform: scale(.97); }
+.subcat-tab[aria-pressed="true"] { background: var(--slate); color: var(--on-ink); box-shadow: none; }
+.subcat-tab .sub-n { font-size: 12px; font-weight: 600; opacity: .78; font-variant-numeric: tabular-nums; }
+.mat-group {
+  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 7px;
+  margin: 8px 0 -2px; padding: 0 2px 9px; border-bottom: 1px solid var(--line);
+}
+.mat-group:first-child { margin-top: 0; }
+.mat-group-name { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.mat-group-n { font-size: 12.5px; font-weight: 700; color: var(--slate); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .mat-group { margin-top: 6px; } }
+
 /* ---------- 12) Quiz ---------- */
 .quiz-opic, .quiz-toeic, .quiz-ielts { --quiz-c: var(--slate); }
 .quiz-card { border-top: 3px solid var(--slate); }
@@ -5120,6 +5149,7 @@ body.bgm-hidden #bgm-toggle {
           <p class="mat-count" id="mat-count" role="status" aria-live="polite"></p>
         </div>
         <p class="mat-drill-desc" id="mat-drill-desc"></p>
+        <div class="subcat-bar" id="mat-subcats" role="group" aria-label="세부 분류 전환" hidden></div>
         <div class="mat-controls">
           <div class="filter-tabs" role="group" aria-label="자료 분류 전환">
             <button class="filter-tab" type="button" aria-pressed="false" data-filter="all">전체 <span class="tab-n" aria-hidden="true"></span></button>
@@ -6400,6 +6430,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m1",
     "cat": "toeic",
     "catLabel": "토익스피킹",
+    "subcat": "core",
     "no": "M–01",
     "title": "토익스피킹 파트 1–5 종합 수업자료",
     "tagline": "파트별 전략 · 레벨별 비교표 · 실전 템플릿 · 실전 25문항(사진 5장) + Appendix 모범답안 — 105쪽",
@@ -6439,6 +6470,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m2",
     "cat": "toeic",
     "catLabel": "토익스피킹",
+    "subcat": "mock",
     "no": "M–02",
     "title": "토익스피킹 실전 모의고사 5회분",
     "tagline": "Actual Test 1–5 · 문제집 40쪽 + 모범답안·해설집 29쪽",
@@ -6478,6 +6510,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m3",
     "cat": "toeic",
     "catLabel": "토익스피킹",
+    "subcat": "mock",
     "no": "M–03",
     "title": "토익스피킹 실전 모의고사 Vol.2",
     "tagline": "새 Actual Test 5회분 · 문제집 42쪽 + 해설집 31쪽 · 비인물 실사 사진 10장",
@@ -6517,6 +6550,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m4",
     "cat": "toeic",
     "catLabel": "토익스피킹",
+    "subcat": "core",
     "no": "M–04",
     "title": "토익스피킹 최신기출 파트별 정리",
     "tagline": "Q1–Q11 구조와 최신 경향 · Part 1–5 전략 · 부록 14일 플랜 — 31쪽",
@@ -6556,6 +6590,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m5",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "listening",
     "no": "M–05",
     "title": "IELTS Listening 모의고사 Vol.1",
     "tagline": "1세트 + 2021–2026 기출 토픽 기반 5세트 · 240문항 · 문제집·해설집 + 오디오",
@@ -6595,6 +6630,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m6",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "listening",
     "no": "M–06",
     "title": "IELTS Listening 모의고사 Vol.2",
     "tagline": "새 20주제 · 200문항 · 문제집 54쪽 + 해설집 114쪽 + 세트별 오디오 ZIP 5개(약 81분)",
@@ -6632,9 +6668,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m7",
-    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "listening",
+    "updated": "2026-12-24",
     "no": "M–07",
     "title": "IELTS Academic Listening Vol.3",
     "tagline": "200문항 · Vol.1·2와 주제 중복 0 · 문제집 54쪽 + 해설집 113쪽 + 오디오 ZIP 5개(74분 21초)",
@@ -6672,9 +6709,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m8",
-    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "speaking",
+    "updated": "2026-12-24",
     "no": "M–08",
     "title": "IELTS Academic Speaking 5회분",
     "tagline": "Part 1 47문항 · Part 2 Cue Card 5개 · Part 3 40문항 — 문제집 24쪽 + 해설집 41쪽",
@@ -6712,9 +6750,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m9",
-    "updated": "2026-12-24",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "rw",
+    "updated": "2026-12-24",
     "no": "M–09",
     "title": "IELTS Academic Reading & Writing 5회분",
     "tagline": "Reading 지문 15편·200문항 · Writing Task 1 그래픽 5종·Task 2 5개 · Band 8.0+ 모범답안 10편 — 문제집 96쪽 + 해설집 67쪽",
@@ -6754,6 +6793,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m10",
     "cat": "ielts",
     "catLabel": "IELTS",
+    "subcat": "speaking",
     "no": "M–10",
     "title": "IELTS Speaking Part 1·2 16주제",
     "tagline": "16주제 · Part 1 질문 80개 · Cue Card 16개 — 54쪽",
@@ -6792,6 +6832,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m11",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "tense",
     "no": "M–11",
     "title": "12시제 완결형 교재 12권",
     "tagline": "시제마다 한 권 · 각 11쪽 · 총 132쪽 — 표지·목차·머리말·Stage 1~4·Appendix 정답지",
@@ -6831,6 +6872,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m12",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "tense",
     "no": "M–12",
     "title": "문법·시제 정리 교재",
     "tagline": "12시제 + 조동사·가정법 1·2·3 — 23쪽",
@@ -6870,6 +6912,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m13",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "tense",
     "no": "M–13",
     "title": "상황별 시제 Speaking Mock Test",
     "tagline": "16개 장면으로 말하는 시제 · 조동사 · 가정법 — 문제집 14쪽 · 해설집 14쪽",
@@ -6909,6 +6952,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m15",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "noun-part",
     "no": "M–15",
     "title": "명사구 만들기",
     "tagline": "세 가지 틀로 문장을 한 번에 이어 말하는 연습 — 8쪽",
@@ -6948,6 +6992,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m16",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "modal",
     "no": "M–16",
     "title": "Modal + Have + P.P. 스피킹 워크북",
     "tagline": "5가지 상황 · A/B/C 스타터 50개 · D 질문 15개 + Appendix — 15쪽",
@@ -7180,9 +7225,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m23",
-    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "street",
+    "updated": "2026-12-24",
     "no": "M–23",
     "title": "Real Street English · Level 1",
     "tagline": "10유닛 · 길거리 표현 60개 · 실제 대화 10편 · 34쪽",
@@ -7220,9 +7266,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m24",
-    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "street",
+    "updated": "2026-12-24",
     "no": "M–24",
     "title": "Real Street English · Level 2",
     "tagline": "10유닛 · 길거리 표현 60개 · Street Nuance 20개 · 35쪽",
@@ -7260,9 +7307,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m25",
-    "updated": "2026-12-24",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "street",
+    "updated": "2026-12-24",
     "no": "M–25",
     "title": "Real Street English · Level 3",
     "tagline": "10유닛 · 길거리 표현 60개 · Register 태그 6종 · 38쪽",
@@ -7302,6 +7350,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m26",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "practice",
     "no": "M–26",
     "title": "What Would You Do?",
     "tagline": "상황에 어떻게 답할까 — 10세트 · 78쪽",
@@ -7341,6 +7390,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m27",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "practice",
     "no": "M–27",
     "title": "Where Has Anthony Gone",
     "tagline": "22줄 스크립트 + 한국어 대역 · 과거 조동사 4종 · 빈칸 받아쓰기 36 · 영작 10 — 15쪽",
@@ -7380,6 +7430,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m28",
     "cat": "speaking",
     "catLabel": "일반영어회화",
+    "subcat": "practice",
     "no": "M–28",
     "title": "패러프레이징 교재",
     "tagline": "Part I 가이드 5쪽 · 4유형 40문항 · Appendix 모범답안 80개 — 42쪽",
@@ -7419,6 +7470,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     "id": "m30",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "strategy",
     "no": "M–30",
     "title": "OPIc 전략 · 롤플레이 · 모의고사",
     "tagline": "전략·공부법 41쪽 · 롤플레이 공략법 79쪽 · 실전 모의고사 문제집 47쪽 + 해설집 89쪽",
@@ -7456,9 +7508,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m32",
-    "updated": "2026-12-24",
     "cat": "books",
     "catLabel": "단행본",
+    "updated": "2026-12-24",
     "no": "M–32",
     "title": "World Raw English",
     "tagline": "신국판 152×225mm · 30장 × 표현 10개 = 300개 · Dialogue Notes · 판권지 — 170쪽",
@@ -7496,9 +7548,9 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m33",
-    "updated": "2026-12-24",
     "cat": "books",
     "catLabel": "단행본",
+    "updated": "2026-12-24",
     "no": "M–33",
     "title": "Classic Slang & Idioms 2026",
     "tagline": "표현 188개 · 2026 대체 표현 10 · USE WITH CARE 9 · 시나리오 22편 — 신국판 107쪽",
@@ -7536,9 +7588,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m34",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "strategy",
+    "updated": "2026-12-25",
     "no": "M–34",
     "title": "OPIc 서베이 연관주제·템플릿",
     "tagline": "8 Clusters · 32 Templates · 64 Model Answers · 돌발 주제 8 · 롤플레이 공식 — 67쪽",
@@ -7576,9 +7629,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m35",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "survey-parts",
+    "updated": "2026-12-25",
     "no": "M–35",
     "title": "OPIc Part 1 · 관람·음악",
     "tagline": "Watching · Performing · Concerts & Music — 어휘 40 · 워크시트 4 · 만능 표현 30 · 3콤보 12문항",
@@ -7616,9 +7670,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m36",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "survey-parts",
+    "updated": "2026-12-25",
     "no": "M–36",
     "title": "OPIc Part 2 · 공원·운동",
     "tagline": "Park & Trail — 36 Words · 27 Chunks · 24 Model Answers · 3콤보 4세트",
@@ -7656,9 +7711,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m37",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "survey-parts",
+    "updated": "2026-12-25",
     "no": "M–37",
     "title": "OPIc Part 3 · 카페·일상",
     "tagline": "One Cafe, One Home — 40 Key Words · 28 Chunks · 24 Model Answers",
@@ -7696,9 +7752,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m38",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "survey-parts",
+    "updated": "2026-12-25",
     "no": "M–38",
     "title": "OPIc Part 4 · 여행·휴가",
     "tagline": "Travel & Vacation — Domestic · Overseas · Staycation · 36 Words · 44 Chunks",
@@ -7736,9 +7793,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m39",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "survey-parts",
+    "updated": "2026-12-25",
     "no": "M–39",
     "title": "OPIc 보너스 · 해변·술집·TV·여행잡지",
     "tagline": "Beach · Pubs & Bars · TV · Travel Magazines & Blogs — 40 Key Words · 28 Chunks",
@@ -7776,9 +7834,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m40",
-    "updated": "2026-12-25",
     "cat": "opic",
     "catLabel": "OPIc",
+    "subcat": "mock",
+    "updated": "2026-12-25",
     "no": "M–40",
     "title": "OPIc 12개 서베이 실전 Mock Test 5회분",
     "tagline": "12 Survey Items · 5 Full Tests · 75 Questions — 문제집 37쪽 + 해설집 47쪽",
@@ -7816,9 +7875,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   },
   {
     "id": "m41",
-    "updated": "2026-12-26",
     "cat": "grammar",
     "catLabel": "문법·시제",
+    "subcat": "noun-part",
+    "updated": "2026-12-26",
     "no": "M–41",
     "title": "명사구·분사구문 마스터",
     "tagline": "스피킹 중심 — 3가지 틀 · 일상 유닛 7개 · Before→After · 즉답 미션 · 꼬리 질문 3연타 · 1분 챌린지 8장 — 36쪽",
@@ -7925,8 +7985,41 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     { key: 'opic', name: 'OPIc', sub: '레벨별 전략 · 롤플레이 · 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>' },
     { key: 'ielts', name: 'IELTS', sub: '리딩·리스닝·스피킹 모의고사', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></svg>' }
   ];
+  /* v38 — 2-tier sub-categories (중분류).
+     A new textbook drops into the right sub-group just by adding
+     "subcat": "<key>" to its MATERIALS entry — the label comes from here.
+     Entries with a missing/unknown subcat are grouped under "기타".
+     Categories not listed here (trend · vocab · books) stay flat, no sub-tab bar. */
+  var SUBCATS = {
+    grammar: [
+      { key: 'tense', label: '시제' },
+      { key: 'noun-part', label: '명사구·분사구문' },
+      { key: 'modal', label: '조동사·뉘앙스' }
+    ],
+    speaking: [
+      { key: 'street', label: '단계별 회화' },
+      { key: 'practice', label: '상황·스피킹 훈련' }
+    ],
+    opic: [
+      { key: 'survey-parts', label: '서베이 파트별' },
+      { key: 'strategy', label: '전략·템플릿' },
+      { key: 'mock', label: '실전 모의고사' }
+    ],
+    ielts: [
+      { key: 'listening', label: 'Listening' },
+      { key: 'speaking', label: 'Speaking' },
+      { key: 'rw', label: 'Reading & Writing' }
+    ],
+    toeic: [
+      { key: 'core', label: '종합·기출 정리' },
+      { key: 'mock', label: '실전 모의고사' }
+    ]
+  };
   var currentFilter = null; /* null = category hub; 'all' or a category key = drill-down */
+  var currentSub = 'all';  /* v38 — 'all' or a SUBCATS[cat].key sub-group inside the current category */
   var lastCat = null;
+  var subBarEl = doc.getElementById('mat-subcats');
+  var subTabs = [];
 
   function countFor(cat) {
     if (cat === 'all') return MATERIALS.length;
@@ -7968,24 +8061,106 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     });
   }
 
-  function renderMaterials() {
-    var list = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(function (m) { return m.cat === currentFilter; });
-    var html = '';
-    list.forEach(function (m) {
-      var itemNew = !!(m.updated && ymdFresh(m.updated, NEW_DAYS_MAT));
-      html += '<button class="mat-card" type="button" data-id="' + m.id + '" aria-haspopup="dialog">' +
-        '<span class="mat-top">' +
-          '<span class="mat-cat"><i class="cat-dot cat-' + m.cat + '" aria-hidden="true"></i>' + esc(m.catLabel) + '</span>' +
-          '<span class="mat-side" aria-hidden="true">' + (itemNew ? '<span class="new-pill mat-new">NEW</span>' : '') + '<span class="mat-no">' + esc(m.no) + '</span></span>' +
-        '</span>' +
-        '<span class="mat-title">' + esc(m.title) + '</span>' +
-        '<span class="mat-line">' + esc(m.tagline) + '</span>' +
-        '<span class="mat-meta">' + m.meta.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>' +
-        '<span class="mat-more">구성 · 미리보기 ' + arrow + '</span>' +
-      '</button>';
+  function subcatCfg(cat) {
+    return (cat && cat !== 'all' && SUBCATS[cat]) ? SUBCATS[cat] : null;
+  }
+
+  function renderSubcats() {
+    var cfg = subcatCfg(currentFilter);
+    if (!cfg) {
+      subBarEl.hidden = true;
+      subBarEl.innerHTML = '';
+      subTabs = [];
+      return;
+    }
+    var catItems = MATERIALS.filter(function (m) { return m.cat === currentFilter; });
+    var html = '<button class="subcat-tab" type="button" data-sub="all" aria-pressed="' + (currentSub === 'all' ? 'true' : 'false') + '">전체 <span class="sub-n" aria-hidden="true">(' + catItems.length + ')</span></button>';
+    cfg.forEach(function (s) {
+      var n = catItems.filter(function (m) { return m.subcat === s.key; }).length;
+      if (!n) return;
+      html += '<button class="subcat-tab" type="button" data-sub="' + esc(s.key) + '" aria-pressed="' + (currentSub === s.key ? 'true' : 'false') + '">' + esc(s.label) + ' <span class="sub-n" aria-hidden="true">(' + n + ')</span></button>';
     });
+    subBarEl.innerHTML = html;
+    subBarEl.hidden = false;
+    subTabs = Array.prototype.slice.call(subBarEl.querySelectorAll('.subcat-tab'));
+    subTabs.forEach(function (t) {
+      t.addEventListener('click', function () { setSub(t.getAttribute('data-sub')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var i = subTabs.indexOf(t);
+        var next = subTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + subTabs.length) % subTabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+  }
+
+  function setSub(sub) {
+    if (sub !== 'all' && !(SUBCATS[currentFilter] || []).some(function (s) { return s.key === sub; })) return;
+    currentSub = sub;
+    subTabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.getAttribute('data-sub') === sub ? 'true' : 'false');
+    });
+    renderMaterials();
+  }
+
+  function matCardHtml(m) {
+    var itemNew = !!(m.updated && ymdFresh(m.updated, NEW_DAYS_MAT));
+    return '<button class="mat-card" type="button" data-id="' + m.id + '" aria-haspopup="dialog">' +
+      '<span class="mat-top">' +
+        '<span class="mat-cat"><i class="cat-dot cat-' + m.cat + '" aria-hidden="true"></i>' + esc(m.catLabel) + '</span>' +
+        '<span class="mat-side" aria-hidden="true">' + (itemNew ? '<span class="new-pill mat-new">NEW</span>' : '') + '<span class="mat-no">' + esc(m.no) + '</span></span>' +
+      '</span>' +
+      '<span class="mat-title">' + esc(m.title) + '</span>' +
+      '<span class="mat-line">' + esc(m.tagline) + '</span>' +
+      '<span class="mat-meta">' + m.meta.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>' +
+      '<span class="mat-more">구성 · 미리보기 ' + arrow + '</span>' +
+    '</button>';
+  }
+
+  function matGroupHtml(label, n) {
+    return '<h4 class="mat-group"><span class="mat-group-name">' + esc(label) + '</span><span class="mat-group-n">' + n + '</span></h4>';
+  }
+
+  function renderMaterials() {
+    var html = '';
+    var shown = 0;
+    function pushGroup(label, items) {
+      html += matGroupHtml(label, items.length);
+      items.forEach(function (m) { html += matCardHtml(m); });
+      shown += items.length;
+    }
+    if (currentFilter === 'all') {
+      /* grouped by main category, in hub order */
+      MAT_CATS.forEach(function (c) {
+        var list = MATERIALS.filter(function (m) { return m.cat === c.key; });
+        if (list.length) pushGroup(c.name, list);
+      });
+    } else if (subcatCfg(currentFilter)) {
+      var catItems = MATERIALS.filter(function (m) { return m.cat === currentFilter; });
+      if (currentSub === 'all') {
+        var buckets = SUBCATS[currentFilter].map(function (s) { return { key: s.key, label: s.label, items: [] }; });
+        var other = [];
+        catItems.forEach(function (m) {
+          var b = null;
+          for (var i = 0; i < buckets.length; i++) { if (buckets[i].key === m.subcat) { b = buckets[i]; break; } }
+          if (b) b.items.push(m); else other.push(m);
+        });
+        buckets.forEach(function (b) { if (b.items.length) pushGroup(b.label, b.items); });
+        if (other.length) pushGroup('기타', other);
+      } else {
+        var subItems = catItems.filter(function (m) { return m.subcat === currentSub; });
+        subItems.forEach(function (m) { html += matCardHtml(m); });
+        shown = subItems.length;
+      }
+    } else {
+      var flat = MATERIALS.filter(function (m) { return m.cat === currentFilter; });
+      flat.forEach(function (m) { html += matCardHtml(m); });
+      shown = flat.length;
+    }
     grid.innerHTML = html;
-    countEl.textContent = list.length + '개의 자료';
+    countEl.textContent = shown + '개의 자료';
     Array.prototype.forEach.call(grid.querySelectorAll('.mat-card'), function (b) {
       b.addEventListener('click', function () { openMat(b.getAttribute('data-id')); });
     });
@@ -7996,12 +8171,14 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     drillTitleEl.textContent = info ? info.name : '전체 ' + MATERIALS.length + '종';
     drillDescEl.textContent = info ? info.sub : '자료실의 모든 교재를 한 번에 보고 있어요.';
     renderTabs();
+    renderSubcats();
     renderMaterials();
   }
 
   function enterCategory(key) {
     if (key !== 'all' && !catInfo(key)) return;
     currentFilter = key;
+    currentSub = 'all';
     if (key !== 'all') {
       lastCat = key;
       var latestCatDate = catUpdated(key);
@@ -8017,6 +8194,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   function showHub() {
     currentFilter = null;
+    currentSub = 'all';
+    subBarEl.hidden = true;
+    subBarEl.innerHTML = '';
+    subTabs = [];
     drillEl.hidden = true;
     hubEl.hidden = false;
     grid.innerHTML = '';
@@ -8032,6 +8213,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       currentFilter = t.getAttribute('data-filter');
+      currentSub = 'all';
       renderDrill();
     });
     t.addEventListener('keydown', function (e) {
