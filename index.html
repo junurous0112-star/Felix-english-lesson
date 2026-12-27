@@ -4299,6 +4299,57 @@ body.bgm-hidden #bgm-toggle {
 [data-panel-for].is-panel-active { animation: felixPanelIn 200ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { [data-panel-for].is-panel-active { animation: none; } }
 /* === v49:END === */
+/* === v55:START === */
+/* ==========================================================================
+   v55 — 실시간 좋아요 · 공유  (2026-12-27 · Supabase · Felix "관리자만 보게해")
+   · 버튼에는 숫자를 절대 표시하지 않는다. 집계(좋아요·공유 누적)는 Felix 관리자만
+     Supabase 대시보드 Table Editor → public.reactions 에서 본다 (anon 은 SELECT 불가).
+   · 아이보리(--paper) 바탕 · 더스티 블루(#4a6b8a) pill 2개 · 누른 하트는 코랄.
+   · 390px 모바일: 두 pill 한 줄(높이 40px · 줄바꿈/가로 넘침 없음).
+   ========================================================================== */
+.react-bar {
+  --rb-blue: #4a6b8a; --rb-blue-bg: #EEF3F8; --rb-blue-line: rgba(74, 107, 138, .26);
+  --rb-coral: #D9573B; --rb-coral-bg: #FFF1EC; --rb-coral-line: rgba(217, 87, 59, .38);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  min-width: 0; margin-top: 2px; padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+}
+@media (prefers-color-scheme: dark) {
+  .react-bar { --rb-blue: #8FB4D6; --rb-blue-bg: rgba(143, 180, 214, .13); --rb-blue-line: rgba(143, 180, 214, .30); --rb-coral: #F08A6E; --rb-coral-bg: rgba(232, 148, 120, .15); --rb-coral-line: rgba(232, 148, 120, .42); }
+}
+:root[data-theme="dark"] .react-bar { --rb-blue: #8FB4D6; --rb-blue-bg: rgba(143, 180, 214, .13); --rb-blue-line: rgba(143, 180, 214, .30); --rb-coral: #F08A6E; --rb-coral-bg: rgba(232, 148, 120, .15); --rb-coral-line: rgba(232, 148, 120, .42); }
+.today-card > .react-bar, .quiz-block > .react-bar { margin-top: 16px; }
+.react-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 16px; margin: 0; border-radius: 999px;
+  border: 1px solid var(--rb-blue-line); background: var(--rb-blue-bg); color: var(--rb-blue);
+  font-family: var(--sans); font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1;
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.react-btn:hover { border-color: var(--rb-blue); }
+.react-btn:active { transform: scale(.97); }
+.react-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.react-ico { display: inline-block; font-size: 15px; line-height: 1; }
+.react-like[aria-pressed="true"] { background: var(--rb-coral-bg); border-color: var(--rb-coral-line); color: var(--rb-coral); }
+.react-like[aria-pressed="true"] .react-ico { color: #E5482F; }
+:root[data-theme="dark"] .react-like[aria-pressed="true"] .react-ico { color: #FF8A6E; }
+.react-share { background: var(--paper); }
+.react-share:hover { background: var(--rb-blue-bg); }
+.react-toast {
+  position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 10px); z-index: 90;
+  max-width: min(88vw, 420px); padding: 11px 18px; border-radius: 999px;
+  background: rgba(27, 54, 93, .94); color: #FFFCF6;
+  font-family: var(--sans); font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center;
+  box-shadow: 0 10px 24px rgba(16, 32, 56, .24);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+.react-toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 180ms ease, transform 180ms ease, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .react-btn, .react-toast { transition: none; } }
+/* === v55:END === */
+
 </style>
 </head>
 <body>
@@ -4941,6 +4992,12 @@ body.bgm-hidden #bgm-toggle {
           <p class="ep-expr-term"><strong lang="en">Indian head bobble</strong> <span class="ep-expr-alt" lang="en">(the Indian head wobble)</span></p>
           <p class="ep-expr-def">고개를 좌우로 갸웃거리는 인도식 몸짓. 상황·속도에 따라 “알겠어요 / 좋아요 / 듣고 있어요”가 되니 표정까지 같이 봐야 해요!</p>
         </div>
+
+        <!-- v55 — 좋아요 · 공유 (숫자 없음 · 집계는 관리자만) -->
+        <div class="react-bar" data-react role="group" data-react-item="felix-episode-ep01" aria-label="Felix Episode EP01 좋아요 · 공유하기">
+          <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
+          <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
+        </div>
       </article>
     </div>
   </section>
@@ -5031,6 +5088,12 @@ body.bgm-hidden #bgm-toggle {
           <div class="gt-speak">
             <p class="gt-speak-k">한 줄 말해 보기</p>
             <p class="gt-speak-q" data-gt="speak">오늘 <mark class="gt-pk gt-pk-coral">swamped</mark>해서 “Can I take a <mark class="gt-pk gt-pk-blue">rain check</mark>?” 하고 싶었던 약속 있나요? 대신 “I’m totally <mark class="gt-pk gt-pk-coral">down</mark>!” 하고 싶은 약속은요?</p>
+          </div>
+
+          <!-- v55 — 좋아요 · 공유 (숫자 없음 · 지금 보는 영상 EP 로 item_id 갱신) -->
+          <div class="react-bar" data-react role="group" data-react-item="guitim-EP08" aria-label="1분귀트임 EP08 좋아요 · 공유하기">
+            <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
+            <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
           </div>
 
           <!-- ⑤ 지난 영상 보기 (기본 접힘 · 제자리 교체) -->
@@ -5127,6 +5190,12 @@ body.bgm-hidden #bgm-toggle {
         <p class="today-sound"><b>SOUND CHECK</b><span lang="en">my bad → “my-BAD.” Stress the second word “bad”; the whole thing is quick and light, almost like one word. Often starts with “Oops” or “Sorry —”.</span></p>
         <p class="today-src">출처 · Felix English 『Real Street English』 Level 1 Beginner · Unit 05 Apologizing, Mess-Ups &amp; Letting Go — 자료실의 ‘Real Street English’ 카드에서 시리즈를 확인하고, 오픈카톡으로 자료를 요청할 수 있습니다.</p>
         <p class="today-bye">날이 꽤 춥네요. 따뜻하게 입고, 오늘은 이 표현 하나만 가볍게 챙겨 가시고 편안한 일요일 보내세요!<span class="today-sign">— Felix</span></p>
+
+        <!-- v55 — 좋아요 · 공유 (숫자 없음 · expr-YYYY-MM-DD) -->
+        <div class="react-bar" data-react role="group" data-react-item="expr-2026-12-27" aria-label="오늘의표현 2026-12-27 좋아요 · 공유하기">
+          <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
+          <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
+        </div>
       </article>
       <!-- DAILY:END -->
     </div>
@@ -5251,6 +5320,12 @@ body.bgm-hidden #bgm-toggle {
           <span class="quiz-cta-text">새 문제로 계속 이어집니다 · 1:1 답변 피드백 &amp; 수업 문의하기</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+
+        <!-- v55 — 좋아요 · 공유 (숫자 없음 · quiz-YYYY-MM-DD) -->
+        <div class="react-bar" data-react role="group" data-react-item="quiz-2026-12-27" aria-label="1분퀴즈 2026-12-27 좋아요 · 공유하기">
+          <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
+          <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
+        </div>
       </section>
     <!-- QUIZ:END -->
       </div>
@@ -11602,5 +11677,226 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <!-- v45:JS:END -->
+<!-- v55:JS:START -->
+<script>
+/* v55 — 실시간 좋아요 · 공유 (Supabase · Felix "관리자만 보게해")
+   · 버튼에는 숫자를 표시하지 않는다. 페이지는 집계를 읽어 오지 않는다 (reactions SELECT 요청 0 —
+     anon 은 reactions 테이블 SELECT 권한 자체가 없다). 누적 집계는 Felix 관리자 대시보드(Table Editor → reactions)
+     에서만 본다. anon 은 bump_reaction(void 반환 · 집계 미반환) 만 호출할 수 있다.
+   · 좋아요: 기기별 localStorage(felix_liked_v55) 토글 + RPC bump_reaction(p_kind 'like', p_delta ±1)
+   · 공유: navigator.share → 취소/미지원이면 클립보드 복사 + 토스트, 실제 공유/복사 성공 시
+     RPC bump_reaction(p_kind 'share', p_delta 1)
+   · item_id — felix-episode-ep01 · guitim-EPxx(지금 보는 영상) · expr-YYYY-MM-DD · quiz-YYYY-MM-DD
+   · 오프라인/실패: 좋아요는 서버가 기록하지 못하면 원래 상태로 되돌리고 토스트로 안내한다. */
+(function () {
+  'use strict';
+  var doc = document;
+  var API = 'https://owophpksapqinhggdbyc.supabase.co';
+  var KEY = 'sb_publishable_yo7j3r3_Ma6FVYfJ7rxyAg_GFgBKnT6';
+  var LS_KEY = 'felix_liked_v55';
+
+  /* ---- 기기별 좋아요 상태 (localStorage) ---- */
+  function store() {
+    var m = {};
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === 'object') {
+        for (var k in parsed) if (Object.prototype.hasOwnProperty.call(parsed, k) && parsed[k]) m[k] = 1;
+      }
+    } catch (e) {}
+    return m;
+  }
+  function isLiked(id) { return !!store()[id]; }
+  function setLiked(id, on) {
+    var m = store();
+    if (on) m[id] = 1; else delete m[id];
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+
+  /* ---- Supabase RPC (bump only · void 반환 · 집계를 돌려받지 않음) ---- */
+  function bump(id, kind, delta) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('no-fetch'));
+    return fetch(API + '/rest/v1/rpc/bump_reaction', {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_item_id: id, p_kind: kind, p_delta: delta }),
+      keepalive: true,
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return true;
+    });
+  }
+
+  /* ---- 버튼 상태 그리기 (숫자 없음) ---- */
+  function paint(bar) {
+    var id = bar.getAttribute('data-react-item') || '';
+    var btn = bar.querySelector('[data-react-like]');
+    if (!btn) return;
+    var on = !!id && isLiked(id);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '좋아요 취소' : '좋아요');
+    var ico = btn.querySelector('.react-ico');
+    if (ico) ico.textContent = on ? '♥' : '♡';
+  }
+
+  function ensureBar(card, id, label, afterSel) {
+    if (!card) return null;
+    var bar = card.querySelector('.react-bar[data-react]');
+    if (!bar) {
+      bar = doc.createElement('div');
+      bar.className = 'react-bar';
+      bar.setAttribute('data-react', '');
+      bar.setAttribute('role', 'group');
+      bar.innerHTML = '<button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>'
+        + '<button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>';
+      var anchor = afterSel ? card.querySelector(afterSel) : null;
+      if (anchor && anchor.parentNode === card) anchor.insertAdjacentElement('afterend', bar);
+      else card.appendChild(bar);
+    }
+    bar.setAttribute('data-react-item', id);
+    bar.setAttribute('aria-label', label + ' 좋아요 · 공유하기');
+    paint(bar);
+    return bar;
+  }
+
+  function ymdOf(slot) {
+    var t = slot ? slot.querySelector('time[datetime]') : null;
+    var v = t ? (t.getAttribute('datetime') || '') : '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+  }
+
+  /* 페이지의 네 자리 — Felix Episode EP01 · 1분귀트임(지금 보는 영상) · 오늘의표현 · 1분퀴즈 */
+  function syncAll() {
+    var ep = doc.getElementById('felix-episode-card');
+    if (ep) ensureBar(ep, 'felix-episode-ep01', 'Felix Episode EP01');
+    var gt = doc.getElementById('guitim-card');
+    if (gt) {
+      var code = String(gt.getAttribute('data-gt-ep') || 'EP08').replace(/[^A-Za-z0-9_-]/g, '');
+      if (code) ensureBar(gt, 'guitim-' + code, '1분귀트임 ' + code, '.gt-speak');
+    }
+    var tslot = doc.getElementById('today-archive-slot');
+    var tcard = tslot ? tslot.querySelector('.today-card') : null;
+    var tdate = ymdOf(tslot);
+    if (tcard && tdate) ensureBar(tcard, 'expr-' + tdate, '오늘의표현 ' + tdate);
+    var qslot = doc.getElementById('quiz-archive-slot');
+    var qblock = qslot ? qslot.querySelector('.quiz-block') : null;
+    var qdate = ymdOf(qslot);
+    if (qblock && qdate) ensureBar(qblock, 'quiz-' + qdate, '1분퀴즈 ' + qdate);
+  }
+
+  /* ---- 토스트 ---- */
+  var toastEl = null, toastTimer = 0;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = doc.createElement('div');
+      toastEl.className = 'react-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
+  }
+
+  /* ---- 공유 ---- */
+  function hashFor(id) {
+    if (id.indexOf('felix-episode') === 0) return '#felix-episode';
+    if (id.indexOf('guitim-') === 0) return '#listening';
+    if (id.indexOf('expr-') === 0) return '#today';
+    if (id.indexOf('quiz-') === 0) return '#quiz';
+    return '';
+  }
+  function shareTitle(id) {
+    if (id.indexOf('felix-episode') === 0) return 'Felix Episode · EP01';
+    if (id.indexOf('guitim-') === 0) return '1분귀트임 ' + id.slice(7);
+    if (id.indexOf('expr-') === 0) return '오늘의표현';
+    if (id.indexOf('quiz-') === 0) return '1분퀴즈';
+    return doc.title;
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      doc.body.appendChild(ta);
+      ta.select();
+      var ok = doc.execCommand && doc.execCommand('copy');
+      doc.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function countShare(id) { bump(id, 'share', 1).catch(function () {}); }
+  function shareFallback(id, url) {
+    copyText(url).then(function (ok) {
+      if (ok) { toast('링크를 복사했어요'); countShare(id); }
+      else toast('주소창의 링크를 복사해 공유해 주세요.');
+    });
+  }
+  function onShare(id) {
+    var url = location.href.split('#')[0] + hashFor(id);
+    var title = shareTitle(id);
+    if (navigator.share) {
+      navigator.share({ title: title + ' · Felix English', text: title + ' — Felix English', url: url })
+        .then(function () { countShare(id); })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          shareFallback(id, url);
+        });
+      return;
+    }
+    shareFallback(id, url);
+  }
+
+  /* ---- 좋아요 ---- */
+  function onLike(btn, id) {
+    var bar = btn.closest('.react-bar');
+    var next = !isLiked(id);
+    setLiked(id, next);
+    if (bar) paint(bar);
+    bump(id, 'like', next ? 1 : -1).catch(function () {
+      setLiked(id, !next);
+      if (bar) paint(bar);
+      toast('좋아요를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  doc.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.react-btn') : null;
+    if (!btn) return;
+    var bar = btn.closest('.react-bar');
+    if (!bar) return;
+    var id = bar.getAttribute('data-react-item');
+    if (!id) return;
+    if (btn.hasAttribute('data-react-like')) onLike(btn, id);
+    else if (btn.hasAttribute('data-react-share')) onShare(id);
+  });
+
+  function boot() {
+    syncAll();
+    if (typeof MutationObserver === 'function') {
+      /* 1분귀트임 영상 선택·아카이브 복원으로 data-gt-ep 가 바뀌면 좋아요 item_id 도 따라 바꾼다 */
+      var mo = new MutationObserver(function () { syncAll(); });
+      mo.observe(doc.body, { attributes: true, subtree: true, attributeFilter: ['data-gt-ep'] });
+    }
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  /* 오늘의표현 · 1분퀴즈 지난 기록(아카이브) 전환 뒤에도 제자리에서 다시 붙인다 */
+  doc.addEventListener('felix:archive', function () { setTimeout(syncAll, 0); });
+  window.addEventListener('load', function () { setTimeout(syncAll, 0); });
+})();
+</script>
+<!-- v55:JS:END -->
 </body>
 </html>
