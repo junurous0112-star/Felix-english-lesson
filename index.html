@@ -11892,17 +11892,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <!-- v55:JS:END -->
-<!-- v57:JS:START -->
+<!-- v61:JS:START -->
 <script>
-/* v57 — 익명 방문 · 콘텐츠 조회 · 영상 재생 수 (Supabase · Felix "관리자만 보게해")
-   · 개인정보(IP·이름·이메일) 수집 없음 — 브라우저 localStorage(felix_vid_v57) 의 익명 랜덤 ID 와 KST 날짜만 센다.
+/* v61 — 상세 관리자 통계 (Supabase · Felix "최대한 자세히 알수있게 통계를 만들어")
+   · 개인정보(IP·이름·이메일) 저장 없음 — localStorage 익명 랜덤 ID(felix_vid_v57) 와 KST 날짜만 센다.
    · 페이지는 집계를 읽어 오지 않는다 (anon SELECT 요청 0 — 통계 테이블 권한 자체가 없다).
-     void 반환 RPC track_event(p_kind 'visit'|'view'|'play', p_item_id, p_label, p_visitor_id) 만 호출한다.
-   · visit — 페이지가 열릴 때마다 1회 (page_views +1 · 그날 처음 보는 visitor_id 면 unique_visitors +1).
-   · view — 허브/패널이 보이면 1회 · 같은 세션에서 같은 item_id 는 다시 세지 않는다(sessionStorage).
-       felix-episode-ep01 · guitim-EPxx · expr · quiz · news · world · reviews · materials · qna
-   · play — 영상 재생(play) 시 1회 · 같은 세션에서 같은 item_id + 영상 src 는 다시 세지 않는다.
-       #home-guitim-card 영상 · 1분귀트임 영상(#guitim-card) · Felix Episode 영상(#felix-episode-video)
+     void 반환 RPC track_event_v2 하나만 호출한다 (HTTP 204).
+   · 검수·봇 자동 제외: navigator.webdriver === true · URL ?qa=1 · localStorage felix_qa_ignore='1' 이면 전송 0.
+   · 유입 경로(utm_source/utm_medium/utm_campaign + document.referrer + 인앱 브라우저):
+       youtube · instagram · kakao · naver · google · direct · other — sessionStorage(felix_src_v61) 에 첫 유입 보존
+   · 기기·OS·브라우저(YouTube/Instagram/KakaoTalk 인앱 · Samsung Internet · Chrome · Safari)
+   · 신규/재방문: localStorage 에 이전 방문 ID 가 있었으면 is_returning = true
+   · 이벤트: page_view(첫 로드 · 진입 섹션/해시) · view(콘텐츠/탭) · play(영상 재생) · ended(완주)
+             action_click(오픈카톡 문의 버튼 위치별 + 주요 CTA) · like/share(좋아요·공유) · leave(종료 전 체류 초)
    · 실패(오프라인·차단)는 조용히 무시한다 — 화면·콘솔에 영향 없음. */
 (function () {
   'use strict';
@@ -11910,10 +11912,34 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   var API = 'https://owophpksapqinhggdbyc.supabase.co';
   var KEY = 'sb_publishable_yo7j3r3_Ma6FVYfJ7rxyAg_GFgBKnT6';
   var VID_KEY = 'felix_vid_v57';
+  var SRC_KEY = 'felix_src_v61';
   var SEEN_VIEW = 'felix_seen_view_v57';
   var SEEN_PLAY = 'felix_seen_play_v57';
+  var SEEN_END = 'felix_seen_end_v61';
   var mem = {};
   var VID = '';
+  var RETURNING = false;
+  var DEV = null;
+  var SRC = null;
+  var LANDING = '';
+  var IS_QA = false;
+  var startedAt = 0;
+  var leaveSent = false;
+
+  function isQa() {
+    try {
+      if (navigator.webdriver === true) return true;
+      if (/(?:^|[?&])qa=1(?:&|$)/.test(location.search || '')) return true;
+      if (window.localStorage.getItem('felix_qa_ignore') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  IS_QA = isQa();
+  if (IS_QA) {
+    try { window.__felixV61Info = { qa: true, skipped: true }; } catch (e) {}
+    return;
+  }
 
   function randVid() {
     var s = '';
@@ -11934,10 +11960,14 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     if (VID) return VID;
     var v = '';
     try { v = window.localStorage.getItem(VID_KEY) || ''; } catch (e) {}
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
-      v = randVid();
-      try { window.localStorage.setItem(VID_KEY, v); } catch (e) {}
+    if (/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+      RETURNING = true;
+      VID = v;
+      return VID;
     }
+    v = randVid();
+    try { window.localStorage.setItem(VID_KEY, v); } catch (e) {}
+    RETURNING = false;
     VID = v;
     return VID;
   }
@@ -11959,36 +11989,184 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     storePut(k, o);
     return true;
   }
-  function track(kind, itemId, label) {
+
+  /* ---- URL 쿼리 ---- */
+  function qs(name) {
+    var q = location.search || '';
+    if (q.charAt(0) === '?') q = q.slice(1);
+    if (!q) return '';
+    var parts = q.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      var k = kv[0] || '';
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (k === name) {
+        var v = kv.slice(1).join('=');
+        try { return decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e2) { return v; }
+      }
+    }
+    return '';
+  }
+
+  /* ---- 유입 경로 ---- */
+  function refHost() {
+    var r = '';
+    try { r = doc.referrer || ''; } catch (e) {}
+    if (!r) return { raw: '', host: '' };
+    var h = '';
+    try { h = new URL(r).hostname || ''; } catch (e) {
+      var m = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#]+)/i.exec(r);
+      h = m ? m[1] : '';
+    }
+    h = String(h || '').toLowerCase();
+    try { if (h && h === String(location.hostname || '').toLowerCase()) return { raw: r, host: '' }; } catch (e) {}
+    return { raw: r, host: h };
+  }
+  function mapToken(s) {
+    s = String(s || '').toLowerCase();
+    if (!s) return '';
+    if (s.indexOf('youtube') !== -1 || s === 'yt') return 'youtube';
+    if (s.indexOf('instagram') !== -1 || s === 'ig') return 'instagram';
+    if (s.indexOf('kakao') !== -1 || s.indexOf('talk') !== -1) return 'kakao';
+    if (s.indexOf('naver') !== -1) return 'naver';
+    if (s.indexOf('google') !== -1) return 'google';
+    if (s === 'direct' || s === 'none') return 'direct';
+    return '';
+  }
+  function detectDevice() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) {}
+    var isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && /Mobile/i.test(ua));
+    var isTablet = isIPad || /Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+    var isMobile = !isTablet && /Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua);
+    var device = isTablet ? 'tablet' : (isMobile ? 'mobile' : 'desktop');
+    var os = /iPhone|iPad|iPod/i.test(ua) ? 'iOS'
+      : /Android/i.test(ua) ? 'Android'
+      : /Windows/i.test(ua) ? 'Windows'
+      : /Mac OS X|Macintosh/i.test(ua) ? 'macOS'
+      : 'Other';
+    var browser = /YouTube/i.test(ua) ? 'YouTube In-App'
+      : /Instagram/i.test(ua) ? 'Instagram In-App'
+      : /KAKAOTALK|KakaoTalk/i.test(ua) ? 'KakaoTalk In-App'
+      : /SamsungBrowser/i.test(ua) ? 'Samsung Internet'
+      : /Chrome|CriOS|Chromium/i.test(ua) ? 'Chrome'
+      : /Safari/i.test(ua) ? 'Safari'
+      : 'Other';
+    return { device_type: device, os: os, browser: browser };
+  }
+  function classify() {
+    var us = (qs('utm_source') || '').trim();
+    var um = (qs('utm_medium') || '').trim().toLowerCase();
+    var uc = (qs('utm_campaign') || '').trim().toLowerCase();
+    var ref = refHost();
+    var source = '';
+    var m = mapToken(us);
+    if (m) source = m;
+    else if (us) source = 'other';
+    if (!source && ref.raw) {
+      var low = ref.raw.toLowerCase();
+      if (/youtube\.com|youtu\.be|youtubei|youtube/.test(low)) source = 'youtube';
+      else if (/instagram\.com|instagr\.am|instagram/.test(low)) source = 'instagram';
+      else if (/kakao|kakaotalk|talk\.kakao|k\.kakao/.test(low)) source = 'kakao';
+      else if (/naver\.com|naver\.me/.test(low)) source = 'naver';
+      else if (/google\./.test(low)) source = 'google';
+      else if (ref.host) source = 'other';
+      else source = 'direct';
+    }
+    if (!source) {
+      var d = DEV || detectDevice();
+      if (d.browser === 'YouTube In-App') source = 'youtube';
+      else if (d.browser === 'Instagram In-App') source = 'instagram';
+      else if (d.browser === 'KakaoTalk In-App') source = 'kakao';
+      else source = 'direct';
+    }
+    return {
+      source: source,
+      medium: um.slice(0, 40),
+      campaign: uc.slice(0, 60),
+      referrer_host: String(ref.host || '').slice(0, 80)
+    };
+  }
+  function sourceInfo() {
+    if (SRC) return SRC;
+    var o = null;
+    try { o = JSON.parse(window.sessionStorage.getItem(SRC_KEY) || 'null'); } catch (e) {}
+    if (o && typeof o === 'object' && typeof o.source === 'string' && o.source) {
+      SRC = o;
+      return SRC;
+    }
+    SRC = classify();
+    try { window.sessionStorage.setItem(SRC_KEY, JSON.stringify(SRC)); } catch (e2) {}
+    return SRC;
+  }
+
+  /* ---- 전송 (track_event_v2 · void · HTTP 204) ---- */
+  function send(kind, opts) {
+    if (IS_QA) return;
     if (typeof fetch !== 'function') return;
     try { if (navigator.onLine === false) return; } catch (e) {}
+    opts = opts || {};
+    var s = sourceInfo();
+    var d = DEV || detectDevice();
+    var body = {
+      p_kind: kind,
+      p_item_id: opts.item || '',
+      p_label: opts.label || '',
+      p_visitor_id: vid(),
+      p_source: s.source || 'direct',
+      p_medium: s.medium || '',
+      p_campaign: s.campaign || '',
+      p_referrer_host: s.referrer_host || '',
+      p_landing_section: LANDING || '',
+      p_device_type: d.device_type,
+      p_os: d.os,
+      p_browser: d.browser,
+      p_is_returning: !!RETURNING,
+      p_action_id: opts.action_id || '',
+      p_detail: opts.detail || '',
+      p_is_qa: false
+    };
     try {
-      fetch(API + '/rest/v1/rpc/track_event', {
+      fetch(API + '/rest/v1/rpc/track_event_v2', {
         method: 'POST',
         headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_kind: kind, p_item_id: itemId || '', p_label: label || '', p_visitor_id: vid() }),
+        body: JSON.stringify(body),
         keepalive: true,
         cache: 'no-store'
       }).catch(function () {});
-    } catch (e) {}
+    } catch (e2) {}
   }
 
-  /* ---- 지금 보이는 패널 → 통계 item ---- */
-  function currentItem() {
+  /* ---- 지금 보이는 패널 → 콘텐츠 item ---- */
+  function visibleView() {
     var views = doc.querySelectorAll('.route-view[data-route]');
-    var view = null;
-    for (var i = 0; i < views.length; i++) { if (!views[i].hidden) { view = views[i]; break; } }
+    for (var i = 0; i < views.length; i++) { if (!views[i].hidden) return views[i]; }
+    return null;
+  }
+  function visiblePanelId(view) {
+    if (!view) return '';
+    var panels = view.querySelectorAll('[data-panel-for]');
+    for (var j = 0; j < panels.length; j++) {
+      if (!panels[j].hidden) return panels[j].getAttribute('data-panel-id') || '';
+    }
+    return '';
+  }
+  function landingSection() {
+    var view = visibleView();
+    if (!view) return '';
+    var route = view.getAttribute('data-route') || '';
+    var pid = visiblePanelId(view);
+    return pid ? (route + '/' + pid) : route;
+  }
+  function currentItem() {
+    var view = visibleView();
     if (!view) return null;
     var route = view.getAttribute('data-route');
     if (route === 'community') return { id: 'reviews', label: '솔직리뷰' };
     if (route === 'materials') return { id: 'materials', label: '수업자료실' };
     if (route === 'qna') return { id: 'qna', label: '수업Q&A' };
     if (route !== 'daily' && route !== 'world') return null;
-    var panels = view.querySelectorAll('[data-panel-for]');
-    var panel = null;
-    for (var j = 0; j < panels.length; j++) { if (!panels[j].hidden) { panel = panels[j]; break; } }
-    if (!panel) return null;
-    var pid = panel.getAttribute('data-panel-id');
+    var pid = visiblePanelId(view);
     if (pid === 'felix-episode') return { id: 'felix-episode-ep01', label: 'Felix Episode · EP01' };
     if (pid === 'listening') {
       var card = doc.getElementById('guitim-card');
@@ -12005,10 +12183,10 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var it = currentItem();
     if (!it) return;
     if (!seenOnce(SEEN_VIEW, it.id)) return;
-    track('view', it.id, it.label);
+    send('view', { item: it.id, label: it.label });
   }
 
-  /* ---- 영상 play → 통계 item ---- */
+  /* ---- 영상 play · ended ---- */
   function videoSrc(v) {
     if (v.currentSrc) return v.currentSrc;
     var s = v.querySelector ? v.querySelector('source') : null;
@@ -12037,8 +12215,97 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var it = playItem(v);
     if (!it) return;
     if (!seenOnce(SEEN_PLAY, it.id + '|' + videoSrc(v))) return;
-    track('play', it.id, it.label);
+    send('play', { item: it.id, label: it.label });
   }, true);
+  doc.addEventListener('ended', function (e) {
+    var v = e.target;
+    if (!v || v.tagName !== 'VIDEO') return;
+    var it = playItem(v);
+    if (!it) return;
+    if (!seenOnce(SEEN_END, it.id + '|' + videoSrc(v))) return;
+    send('ended', { item: it.id, label: it.label });
+  }, true);
+
+  /* ---- 오픈카톡 문의 링크 (위치별 action_id) + 주요 CTA ---- */
+  function kakaoAction(a) {
+    var cls = String(a.className || '');
+    var share = a.closest ? a.closest('.share-band[data-share-section]') : null;
+    if (share) {
+      var sec = String(share.getAttribute('data-share-section') || 'other').slice(0, 20);
+      return { id: 'openkakao_share_' + sec, label: '공유 배너 · ' + sec };
+    }
+    if (cls.indexOf('head-cta') !== -1) return { id: 'openkakao_header', label: '상단 헤더 · 수업 문의' };
+    if (a.closest && a.closest('.hero-cta')) return { id: 'openkakao_hero', label: '홈 대표 · 수업 문의' };
+    if (cls.indexOf('soomgo-kakao') !== -1) return { id: 'openkakao_soomgo', label: '숨고 섹션 · 오픈카톡 문의' };
+    if (a.closest && a.closest('.notice-body')) return { id: 'openkakao_notice', label: '공지 · 캡처 보내기' };
+    if (cls.indexOf('mat-kakao-btn') !== -1) return { id: 'openkakao_materials', label: '수업자료실 · 자료 요청' };
+    if (cls.indexOf('pv-lock-cta') !== -1) return { id: 'openkakao_preview', label: '교재 미리보기 잠금 · 수업 문의' };
+    if (cls.indexOf('lq-cta-btn') !== -1) return { id: 'openkakao_qna', label: '수업Q&A · 오픈채팅 문의' };
+    if (a.closest && a.closest('.qa-contact')) return { id: 'openkakao_community', label: '솔직리뷰 · 오픈채팅 문의' };
+    if (a.closest && a.closest('.faq-a')) return { id: 'openkakao_faq', label: 'FAQ · 오픈채팅 안내' };
+    if (a.closest && a.closest('.form-card')) return { id: 'openkakao_community', label: '솔직리뷰 · 작성 안내' };
+    if (a.closest && a.closest('.site-foot')) return { id: 'openkakao_footer', label: '푸터 · 오픈카톡 문의' };
+    if (a.closest && a.closest('#quiz-section')) return { id: 'openkakao_quiz', label: '1분퀴즈 · 오픈카톡 문의' };
+    if (a.closest && a.closest('#trend-section')) return { id: 'openkakao_trend', label: '세상이야기 · 전체 유닛 문의' };
+    var r = '';
+    try {
+      var rv = a.closest ? a.closest('.route-view[data-route]') : null;
+      r = rv ? (rv.getAttribute('data-route') || '') : '';
+    } catch (e) {}
+    if (r) return { id: 'openkakao_' + r, label: '오픈카톡 문의 · ' + r };
+    return { id: 'openkakao_other', label: '오픈카톡 문의' };
+  }
+  doc.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('open.kakao.com/o/sGRjK61i') !== -1) {
+        var act = kakaoAction(a);
+        send('action_click', { action_id: act.id, label: act.label });
+        return;
+      }
+    }
+    var b = t.closest('button');
+    if (b && b.closest('.share-band')) {
+      var band = b.closest('.share-band');
+      var sec = String(band.getAttribute('data-share-section') || 'other').slice(0, 20);
+      if (b.classList && b.classList.contains('js-share-btn')) {
+        send('action_click', { action_id: 'share_band_' + sec, label: '공유 버튼 · ' + sec });
+      } else if (b.classList && b.classList.contains('js-copy-btn')) {
+        send('action_click', { action_id: 'copy_link_' + sec, label: '링크 복사 · ' + sec });
+      }
+    }
+  }, true);
+
+  /* ---- 좋아요 · 공유 (v55 반응 bar 클릭을 타임라인에도 기록) ---- */
+  doc.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.react-btn') : null;
+    if (!btn) return;
+    var bar = btn.closest('.react-bar');
+    var id = bar ? (bar.getAttribute('data-react-item') || '') : '';
+    if (!id) return;
+    if (btn.hasAttribute('data-react-like')) {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      send('like', { item: id, detail: on ? 'on' : 'off' });
+    } else if (btn.hasAttribute('data-react-share')) {
+      send('share', { item: id, detail: 'click' });
+    }
+  });
+
+  /* ---- 종료 전 체류 (초) ---- */
+  function sendLeave() {
+    if (IS_QA || leaveSent) return;
+    leaveSent = true;
+    var sec = Math.max(0, Math.round((Date.now() - startedAt) / 1000));
+    if (sec < 1) return;
+    send('leave', { detail: String(sec) });
+  }
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.visibilityState === 'hidden') sendLeave();
+  });
+  window.addEventListener('pagehide', sendLeave);
 
   /* ---- 보이는 패널·영상 편 변경 감지 ---- */
   var timer = 0;
@@ -12056,8 +12323,19 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   }
 
   function boot() {
+    DEV = detectDevice();
+    startedAt = Date.now();
     vid();
-    track('visit', '', '');
+    var s = sourceInfo();
+    LANDING = landingSection();
+    try {
+      window.__felixV61Info = {
+        qa: false, source: s.source, medium: s.medium, campaign: s.campaign,
+        referrer_host: s.referrer_host, device: DEV.device_type, os: DEV.os, browser: DEV.browser,
+        returning: !!RETURNING, landing: LANDING
+      };
+    } catch (e) {}
+    send('page_view', { detail: String(location.hash || '').slice(0, 120) });
     checkView();
     setTimeout(checkView, 400);
   }
@@ -12065,6 +12343,6 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   else boot();
 })();
 </script>
-<!-- v57:JS:END -->
+<!-- v61:JS:END -->
 </body>
 </html>
