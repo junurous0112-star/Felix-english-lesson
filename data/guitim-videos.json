@@ -8,8 +8,9 @@
    "MAYA",
    "RYAN"
   ],
-  "videoSrc": "assets/video/1min-guitim-ep09.mp4?v=60",
-  "posterSrc": "assets/video/1min-guitim-ep09.webp?v=60",
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep09.mp4?v=62",
+  "posterSrc": "assets/video/1min-guitim-ep09.webp?v=62",
   "lines": [
    {
     "speaker": "MAYA",
