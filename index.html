@@ -11898,5 +11898,179 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <!-- v55:JS:END -->
+<!-- v57:JS:START -->
+<script>
+/* v57 — 익명 방문 · 콘텐츠 조회 · 영상 재생 수 (Supabase · Felix "관리자만 보게해")
+   · 개인정보(IP·이름·이메일) 수집 없음 — 브라우저 localStorage(felix_vid_v57) 의 익명 랜덤 ID 와 KST 날짜만 센다.
+   · 페이지는 집계를 읽어 오지 않는다 (anon SELECT 요청 0 — 통계 테이블 권한 자체가 없다).
+     void 반환 RPC track_event(p_kind 'visit'|'view'|'play', p_item_id, p_label, p_visitor_id) 만 호출한다.
+   · visit — 페이지가 열릴 때마다 1회 (page_views +1 · 그날 처음 보는 visitor_id 면 unique_visitors +1).
+   · view — 허브/패널이 보이면 1회 · 같은 세션에서 같은 item_id 는 다시 세지 않는다(sessionStorage).
+       felix-episode-ep01 · guitim-EPxx · expr · quiz · news · world · reviews · materials · qna
+   · play — 영상 재생(play) 시 1회 · 같은 세션에서 같은 item_id + 영상 src 는 다시 세지 않는다.
+       #home-guitim-card 영상 · 1분귀트임 영상(#guitim-card) · Felix Episode 영상(#felix-episode-video)
+   · 실패(오프라인·차단)는 조용히 무시한다 — 화면·콘솔에 영향 없음. */
+(function () {
+  'use strict';
+  var doc = document;
+  var API = 'https://owophpksapqinhggdbyc.supabase.co';
+  var KEY = 'sb_publishable_yo7j3r3_Ma6FVYfJ7rxyAg_GFgBKnT6';
+  var VID_KEY = 'felix_vid_v57';
+  var SEEN_VIEW = 'felix_seen_view_v57';
+  var SEEN_PLAY = 'felix_seen_play_v57';
+  var mem = {};
+  var VID = '';
+
+  function randVid() {
+    var s = '';
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var a = new Uint8Array(12);
+        window.crypto.getRandomValues(a);
+        for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      }
+    } catch (e) {}
+    if (s.length < 16) {
+      s = '';
+      for (var j = 0; j < 24; j++) s += Math.floor(Math.random() * 16).toString(16);
+    }
+    return 'v' + s;
+  }
+  function vid() {
+    if (VID) return VID;
+    var v = '';
+    try { v = window.localStorage.getItem(VID_KEY) || ''; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+      v = randVid();
+      try { window.localStorage.setItem(VID_KEY, v); } catch (e) {}
+    }
+    VID = v;
+    return VID;
+  }
+  function storeGet(k) {
+    if (mem[k]) return mem[k];
+    var o = null;
+    try { o = JSON.parse(window.sessionStorage.getItem(k) || 'null'); } catch (e) {}
+    mem[k] = (o && typeof o === 'object') ? o : {};
+    return mem[k];
+  }
+  function storePut(k, o) {
+    mem[k] = o;
+    try { window.sessionStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
+  }
+  function seenOnce(k, id) {
+    var o = storeGet(k);
+    if (o[id]) return false;
+    o[id] = 1;
+    storePut(k, o);
+    return true;
+  }
+  function track(kind, itemId, label) {
+    if (typeof fetch !== 'function') return;
+    try { if (navigator.onLine === false) return; } catch (e) {}
+    try {
+      fetch(API + '/rest/v1/rpc/track_event', {
+        method: 'POST',
+        headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_kind: kind, p_item_id: itemId || '', p_label: label || '', p_visitor_id: vid() }),
+        keepalive: true,
+        cache: 'no-store'
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---- 지금 보이는 패널 → 통계 item ---- */
+  function currentItem() {
+    var views = doc.querySelectorAll('.route-view[data-route]');
+    var view = null;
+    for (var i = 0; i < views.length; i++) { if (!views[i].hidden) { view = views[i]; break; } }
+    if (!view) return null;
+    var route = view.getAttribute('data-route');
+    if (route === 'community') return { id: 'reviews', label: '솔직리뷰' };
+    if (route === 'materials') return { id: 'materials', label: '수업자료실' };
+    if (route === 'qna') return { id: 'qna', label: '수업Q&A' };
+    if (route !== 'daily' && route !== 'world') return null;
+    var panels = view.querySelectorAll('[data-panel-for]');
+    var panel = null;
+    for (var j = 0; j < panels.length; j++) { if (!panels[j].hidden) { panel = panels[j]; break; } }
+    if (!panel) return null;
+    var pid = panel.getAttribute('data-panel-id');
+    if (pid === 'felix-episode') return { id: 'felix-episode-ep01', label: 'Felix Episode · EP01' };
+    if (pid === 'listening') {
+      var card = doc.getElementById('guitim-card');
+      var code = card ? String(card.getAttribute('data-gt-ep') || '').replace(/[^A-Za-z0-9_-]/g, '') : '';
+      return code ? { id: 'guitim-' + code, label: '1분귀트임 · ' + code } : null;
+    }
+    if (pid === 'today') return { id: 'expr', label: '오늘의표현' };
+    if (pid === 'quiz') return { id: 'quiz', label: '1분퀴즈' };
+    if (pid === 'news') return { id: 'news', label: '간밤의 뉴스' };
+    if (pid === 'trend') return { id: 'world', label: '세상이야기' };
+    return null;
+  }
+  function checkView() {
+    var it = currentItem();
+    if (!it) return;
+    if (!seenOnce(SEEN_VIEW, it.id)) return;
+    track('view', it.id, it.label);
+  }
+
+  /* ---- 영상 play → 통계 item ---- */
+  function videoSrc(v) {
+    if (v.currentSrc) return v.currentSrc;
+    var s = v.querySelector ? v.querySelector('source') : null;
+    return (s && s.getAttribute('src')) || v.src || '';
+  }
+  function playItem(v) {
+    if (!v || v.tagName !== 'VIDEO') return null;
+    var home = v.closest ? v.closest('[data-home-guitim]') : null;
+    if (home) {
+      var c1 = String(home.getAttribute('data-gt-ep') || '').replace(/[^A-Za-z0-9_-]/g, '');
+      return c1 ? { id: 'guitim-' + c1, label: '1분귀트임 · ' + c1 } : null;
+    }
+    var card = v.closest ? v.closest('#guitim-card') : null;
+    if (card) {
+      var c2 = String(card.getAttribute('data-gt-ep') || '').replace(/[^A-Za-z0-9_-]/g, '');
+      return c2 ? { id: 'guitim-' + c2, label: '1분귀트임 · ' + c2 } : null;
+    }
+    if (v.id === 'felix-episode-video' || (v.closest && v.closest('#felix-episode'))) {
+      return { id: 'felix-episode-ep01', label: 'Felix Episode · EP01' };
+    }
+    return null;
+  }
+  doc.addEventListener('play', function (e) {
+    var v = e.target;
+    if (!v || v.tagName !== 'VIDEO') return;
+    var it = playItem(v);
+    if (!it) return;
+    if (!seenOnce(SEEN_PLAY, it.id + '|' + videoSrc(v))) return;
+    track('play', it.id, it.label);
+  }, true);
+
+  /* ---- 보이는 패널·영상 편 변경 감지 ---- */
+  var timer = 0;
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = 0; checkView(); }, 120);
+  }
+  doc.addEventListener('felix:route', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('load', function () { setTimeout(checkView, 250); });
+  if (typeof MutationObserver === 'function') {
+    try {
+      new MutationObserver(schedule).observe(doc.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'data-gt-ep'] });
+    } catch (e) {}
+  }
+
+  function boot() {
+    vid();
+    track('visit', '', '');
+    checkView();
+    setTimeout(checkView, 400);
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script>
+<!-- v57:JS:END -->
 </body>
 </html>
