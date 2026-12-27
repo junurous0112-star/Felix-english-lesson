@@ -1,5 +1,68 @@
 [
  {
+  "id": "ep09",
+  "epNo": 9,
+  "date": "2026-12-28",
+  "titleKo": "생일 소동",
+  "speakers": [
+   "MAYA",
+   "RYAN"
+  ],
+  "videoSrc": "assets/video/1min-guitim-ep09.mp4",
+  "posterSrc": "assets/video/1min-guitim-ep09.webp?v=59",
+  "lines": [
+   {
+    "speaker": "MAYA",
+    "en": "Guess who forgot their own birthday?",
+    "ko": "누가 자기 생일을 까먹었는지 맞혀 봐.",
+    "slang": []
+   },
+   {
+    "speaker": "RYAN",
+    "en": "No way! Spill the tea right now.",
+    "ko": "말도 안 돼! 얼른 다 얘기해 봐.",
+    "slang": [
+     "spill the tea"
+    ]
+   },
+   {
+    "speaker": "MAYA",
+    "en": "Our boss! He ordered cake for himself.",
+    "ko": "우리 사장님! 자기 생일 케이크를 직접 주문했대.",
+    "slang": []
+   },
+   {
+    "speaker": "RYAN",
+    "en": "Haha, honestly, respect that energy.",
+    "ko": "하하, 솔직히 그 기세는 인정이지.",
+    "slang": [
+     "respect that energy"
+    ]
+   }
+  ],
+  "expressions": [
+   {
+    "term": "spill the tea",
+    "color": "coral",
+    "enDef": "to share the latest news or gossip with someone",
+    "koDef": "수다·비밀을 풀어 놓다, 귀띔하다",
+    "nuance": "‘차를 쏟다’가 아니라 ‘비밀을 쏟아 내다’예요. “Spill the tea!”라고 하면 ‘얼른 다 얘기해 봐!’. 친구끼리 소문·수다 이야기할 때 제일 많이 나와요.",
+    "exEn": "Come on, spill the tea — what happened at the meeting?",
+    "exKo": "어서 다 얘기해 봐 — 회의에서 무슨 일 있었어?"
+   },
+   {
+    "term": "respect that energy",
+    "color": "blue",
+    "enDef": "to admire someone for doing something bold or funny in their own way",
+    "koDef": "그 기세는 인정! (대단하다 · 웃기다)",
+    "nuance": "“그 기세는 인정할 수밖에 없지”라는 뜻이에요. 황당하거나 뻔뻔한 행동을 보고 어이없으면서도 웃길 때, 이렇게 한마디 던지면 딱이에요.",
+    "exEn": "He ordered a cake for his own birthday? Respect that energy.",
+    "exKo": "자기 생일 케이크를 직접 주문했다고? 그 기세는 인정이지."
+   }
+  ],
+  "speakPrompt": "오늘 누가 수다를 떨며 “Spill the tea!”라고 하고 싶게 만든 소식 있나요? 또 “Respect that energy.”라고 말하고 싶은, 뻔뻔하지만 웃긴 사람은 누구예요?"
+ },
+ {
   "id": "ep08",
   "epNo": 8,
   "date": "2026-12-27",
