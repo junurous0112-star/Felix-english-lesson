@@ -4350,6 +4350,133 @@ body.bgm-hidden #bgm-toggle {
 @media (prefers-reduced-motion: reduce) { .react-btn, .react-toast { transition: none; } }
 /* === v55:END === */
 
+/* === v67:START === */
+/* ==========================================================================
+   v67 — 세상이야기: 본문 단어 강조 · 쉬운 영영사전 팝업 · 단어 매칭 퀴즈 (2026-12-29)
+   Felix #14401: "주요단어는 본문에서도 색깔로 표시 해. 그리고 클릭하면 영영사전(쉽게)
+   설명하고 한글뜻도 적고. ... 이전것들도 그렇게 모두 바꿔"
+   · .trend-vw — 본문 속 주요 단어 (더스티 블루 소프트 하이라이트 + 코랄 밑줄)
+   · #trend-word-modal — 쉬운 EN-EN 정의 + 한글 뜻 + 예문 + 해석 (bottom sheet on phone)
+   · .trend-match (.tm-*) — 주요 단어·표현: 왼쪽 단어 ↔ 오른쪽 영영 뜻풀이 매칭 퀴즈
+   ========================================================================== */
+.trend-vw {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, #D98B6A 82%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--slate) 13%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+.trend-vw:hover { background: color-mix(in srgb, var(--slate) 22%, transparent); border-bottom-color: #C56A45; }
+.trend-vw:active { background: color-mix(in srgb, var(--slate) 28%, transparent); }
+.trend-vw:focus-visible { outline: 2px solid var(--slate); outline-offset: 1px; }
+:root[data-theme="dark"] .trend-vw { background: color-mix(in srgb, var(--slate) 22%, transparent); border-bottom-color: color-mix(in srgb, #E2A184 86%, transparent); }
+
+/* --- word popup (bottom sheet on phone, centered card on wide screens) --- */
+.tw-modal {
+  position: fixed; inset: 0; z-index: 86;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(20, 26, 34, .48);
+  opacity: 0; transition: opacity 160ms ease;
+}
+.tw-modal[hidden] { display: none; }
+.tw-modal.is-open { opacity: 1; }
+@media (min-width: 620px) { .tw-modal { align-items: center; padding: 24px; } }
+.tw-sheet {
+  position: relative; width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto;
+  padding: 20px 18px 20px; border-radius: 22px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sheet);
+  transform: translateY(14px) scale(.985); transition: transform 180ms ease;
+  text-align: left; -webkit-overflow-scrolling: touch;
+}
+.tw-modal.is-open .tw-sheet { transform: none; }
+.tw-sheet:focus { outline: none; }
+.tw-close {
+  position: absolute; top: 10px; right: 10px; width: 38px; height: 38px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.tw-close svg { width: 17px; height: 17px; }
+.tw-close:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+.tw-kicker { margin: 0; padding-right: 44px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+.tw-word { margin: 4px 0 0; padding-right: 40px; font-family: var(--display); font-size: clamp(24px, 5.4vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
+.tw-block { margin: 13px 0 0; padding: 11px 13px; border-radius: 14px; min-width: 0; }
+.tw-def-block { background: color-mix(in srgb, var(--slate) 9%, transparent); border: 1px solid color-mix(in srgb, var(--slate) 24%, transparent); }
+.tw-ko-block { background: var(--paper-2); border: 1px solid var(--line); }
+.tw-ex-block { background: color-mix(in srgb, #D98B6A 10%, transparent); border: 1px solid color-mix(in srgb, #D98B6A 30%, transparent); }
+.tw-label { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.tw-def { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.52; color: var(--ink); text-align: left; overflow-wrap: break-word; }
+.tw-ko { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.tw-ex { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.52; color: var(--ink); text-align: left; overflow-wrap: break-word; }
+.tw-ex-ko { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); word-break: keep-all; }
+
+/* --- word matching quiz (주요 단어·표현) --- */
+.trend-match { margin: 22px 0 0; }
+.tm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.tm-tag { display: inline-flex; align-items: center; margin-left: 2px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--slate) 12%, transparent); color: var(--slate); font-size: 10.5px; font-weight: 800; letter-spacing: .03em; }
+.tm-progress { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm-progress b { color: var(--slate); font-size: 14px; }
+.tm-hint { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--quiet); text-align: left; word-break: keep-all; }
+.tm-board { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 8px; margin-top: 10px; align-items: start; }
+.tm-col { display: grid; gap: 7px; min-width: 0; }
+.tm-item {
+  position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 4px;
+  width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 8px 10px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-weight: 700; line-height: 1.36; text-align: left;
+  overflow-wrap: break-word; word-break: normal; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.tm-txt { flex: 1 1 auto; min-width: 0; }
+.tm-word { color: var(--slate); font-weight: 800; font-size: 13.5px; }
+.tm-def { font-weight: 600; font-size: 12.5px; color: var(--text); }
+.tm-item:hover:not(.is-matched) { border-color: color-mix(in srgb, var(--slate) 46%, transparent); }
+.tm-item:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+.tm-item.is-selected { border-color: var(--slate); background: color-mix(in srgb, var(--slate) 15%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--slate) 28%, transparent); }
+.tm-item.is-matched { border-color: color-mix(in srgb, var(--ok) 52%, transparent); background: var(--ok-bg); color: var(--ink); cursor: default; box-shadow: none; }
+.tm-item.is-matched .tm-word { color: var(--ok); }
+.tm-item.is-matched:hover { border-color: color-mix(in srgb, var(--ok) 52%, transparent); }
+.tm-check { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px; border-radius: 50%; background: var(--ok); color: var(--paper); font-size: 11px; font-weight: 800; line-height: 1; }
+.tm-item.is-wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); animation: tmShake 360ms ease; }
+@keyframes tmShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .tm-item.is-wrong { animation: none; } .tw-sheet, .tw-modal { transition: none; } }
+.tm-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tm-btn {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 800;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tm-btn:hover { border-color: var(--slate); }
+.tm-btn:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+.tm-reveal[aria-pressed="true"] { background: color-mix(in srgb, var(--slate) 14%, transparent); border-color: var(--slate); color: var(--slate); }
+.tm-done { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--ok-bg); color: var(--ok); font-size: 13.5px; font-weight: 800; text-align: center; }
+.tm-learned { margin: 12px 0 0; }
+.tm-learned-t { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: var(--slate); }
+.tm-learned-t::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--slate); flex: none; }
+.tm-learned-list { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 7px; }
+.tm-learned-item { padding: 10px 12px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); min-width: 0; text-align: left; }
+.tm-learned-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.tm-learned-word { margin: 0; padding: 0; border: 0; background: transparent; font-family: var(--sans); font-size: 14px; font-weight: 800; color: var(--slate); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; cursor: pointer; }
+.tm-learned-word:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; border-radius: 4px; }
+.tm-learned-ko { font-size: 13px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.tm-learned-ex { margin: 5px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--ink); overflow-wrap: break-word; }
+.tm-learned-exko { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); word-break: keep-all; }
+/* === v67:END === */
+
 </style>
 </head>
 <body>
@@ -5507,12 +5634,12 @@ body.bgm-hidden #bgm-toggle {
         <article class="trend-card trend-reading" aria-labelledby="trend-reading-title">
           <p class="trend-read-label"><span class="trend-read-badge">Reading Summary</span><span class="trend-read-title" id="trend-reading-title" lang="en">Anonymity: Two Sides of the Same Screen</span></p>
           <div class="trend-passage" lang="en">
-            <p>Online comments are common on news, social media, and video platforms. They can be positive: people give feedback, share ideas, and help each other communicate. But they can also be negative: hate speech, bullying, and fake news.</p>
-            <p>Comments are very powerful. They can affect people’s feelings, public opinion, and even politics. So, should we allow anonymous comments? Anonymity has two sides.</p>
-            <p>Anonymity can help people speak honestly without fear, especially when they are afraid of losing their job or being attacked. Workers may want to complain about a company, and citizens may want to criticize a politician. In these cases, anonymity protects freedom of speech and keeps people honest.</p>
-            <p>However, anonymity can also give people a chance to attack others without responsibility. When people hide their names, they may say cruel things. They don’t think twice, and this hurts others.</p>
-            <p>Many celebrities — and ordinary people — have been bullied online by unknown users. That is not freedom; it is plain irresponsibility. If people use real names, they will be more careful and respectful.</p>
-            <p>I think anonymity is not always good, because people must take responsibility for their words. The real question is not “Should we ban anonymous comments?” but “How can we keep freedom of speech while protecting people from harm?”</p>
+            <p>Online comments are common on news, social media, and video platforms. They can be positive: people give <span role="button" tabindex="0" class="trend-vw" data-vkey="feedback" data-word="feedback" data-en-def="Opinions that tell someone how something worked." data-ko="피드백, 의견" data-ex="The teacher read the feedback from her students and changed the lesson." data-ex-ko="선생님은 학생들의 피드백을 읽고 수업을 바꿨습니다.">feedback</span>, share ideas, and help each other communicate. But they can also be negative: <span role="button" tabindex="0" class="trend-vw" data-vkey="hate_speech" data-word="hate speech" data-en-def="Cruel words aimed at a group of people." data-ko="혐오 발언" data-ex="The site removes hate speech, but it is hard to catch every post." data-ex-ko="그 사이트는 혐오 발언을 지우지만, 모든 글을 잡아내기는 어렵습니다.">hate speech</span>, <span role="button" tabindex="0" class="trend-vw" data-vkey="bullying" data-word="bullying" data-en-def="Repeated cruel words or actions that hurt someone." data-ko="괴롭힘, 사이버불링" data-ex="Online bullying can follow a student home through the phone." data-ex-ko="온라인 괴롭힘은 휴대폰을 통해 학생의 집까지 따라옵니다.">bullying</span>, and fake news.</p>
+            <p>Comments are very powerful. They can affect people’s feelings, <span role="button" tabindex="0" class="trend-vw" data-vkey="public_opinion" data-word="public opinion" data-en-def="What most people in a country think about an issue." data-ko="여론" data-ex="One viral post can change public opinion overnight." data-ex-ko="입소문이 난 글 하나가 하룻밤 사이에 여론을 바꿀 수 있습니다.">public opinion</span>, and even politics. So, should we allow <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymous" data-word="anonymous" data-en-def="Using no real name, so people do not know who you are." data-ko="익명의, 이름을 밝히지 않는" data-ex="Many people leave anonymous comments when they are afraid to speak up." data-ex-ko="많은 사람들이 솔직히 말하기 두려울 때 익명으로 댓글을 답니다.">anonymous</span> comments? <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymity" data-word="anonymity" data-en-def="Hiding your real name so others do not know who you are." data-ko="익명성" data-ex="Anonymity gives people courage, but it can also make them careless." data-ex-ko="익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다.">Anonymity</span> has two sides.</p>
+            <p><span role="button" tabindex="0" class="trend-vw" data-vkey="anonymity" data-word="anonymity" data-en-def="Hiding your real name so others do not know who you are." data-ko="익명성" data-ex="Anonymity gives people courage, but it can also make them careless." data-ex-ko="익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다.">Anonymity</span> can help people speak honestly without fear, especially when they are afraid of losing their job or being attacked. Workers may want to complain about a company, and citizens may want to criticize a politician. In these cases, <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymity" data-word="anonymity" data-en-def="Hiding your real name so others do not know who you are." data-ko="익명성" data-ex="Anonymity gives people courage, but it can also make them careless." data-ex-ko="익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다.">anonymity</span> protects <span role="button" tabindex="0" class="trend-vw" data-vkey="freedom_of_speech" data-word="freedom of speech" data-en-def="Your right to say what you think without unfair limits." data-ko="표현의 자유" data-ex="Freedom of speech is important, but it should not hurt other people." data-ex-ko="표현의 자유는 중요하지만, 다른 사람을 다치게 해서는 안 됩니다.">freedom of speech</span> and keeps people honest.</p>
+            <p>However, <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymity" data-word="anonymity" data-en-def="Hiding your real name so others do not know who you are." data-ko="익명성" data-ex="Anonymity gives people courage, but it can also make them careless." data-ex-ko="익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다.">anonymity</span> can also give people a chance to attack others without responsibility. When people hide their names, they may say cruel things. They don’t <span role="button" tabindex="0" class="trend-vw" data-vkey="think_twice" data-word="think twice" data-en-def="To stop and think carefully before you speak or act." data-ko="신중히 생각하다" data-ex="If you are angry, think twice before you hit send." data-ex-ko="화가 날 때는 전송 버튼을 누르기 전에 한 번 더 생각하세요.">think twice</span>, and this hurts others.</p>
+            <p>Many celebrities — and ordinary people — have been <span role="button" tabindex="0" class="trend-vw" data-vkey="bullying" data-word="bullying" data-en-def="Repeated cruel words or actions that hurt someone." data-ko="괴롭힘, 사이버불링" data-ex="Online bullying can follow a student home through the phone." data-ex-ko="온라인 괴롭힘은 휴대폰을 통해 학생의 집까지 따라옵니다.">bullied</span> online by unknown users. That is not freedom; it is plain irresponsibility. If people use real names, they will be more careful and respectful.</p>
+            <p>I think <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymity" data-word="anonymity" data-en-def="Hiding your real name so others do not know who you are." data-ko="익명성" data-ex="Anonymity gives people courage, but it can also make them careless." data-ex-ko="익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다.">anonymity</span> is not always good, because people must take responsibility for their words. The real question is not “Should we ban <span role="button" tabindex="0" class="trend-vw" data-vkey="anonymous" data-word="anonymous" data-en-def="Using no real name, so people do not know who you are." data-ko="익명의, 이름을 밝히지 않는" data-ex="Many people leave anonymous comments when they are afraid to speak up." data-ex-ko="많은 사람들이 솔직히 말하기 두려울 때 익명으로 댓글을 답니다.">anonymous</span> comments?” but “How can we keep <span role="button" tabindex="0" class="trend-vw" data-vkey="freedom_of_speech" data-word="freedom of speech" data-en-def="Your right to say what you think without unfair limits." data-ko="표현의 자유" data-ex="Freedom of speech is important, but it should not hurt other people." data-ex-ko="표현의 자유는 중요하지만, 다른 사람을 다치게 해서는 안 됩니다.">freedom of speech</span> while protecting people from harm?”</p>
           </div>
 
           <div class="trend-summary">
@@ -5524,19 +5651,27 @@ body.bgm-hidden #bgm-toggle {
             </div>
           </div>
 
-          <div class="trend-vocab">
-            <p class="trend-sub-t">주요 단어·표현</p>
-            <ul class="trend-vocab-list" aria-label="주요 단어와 표현">
-              <li><b lang="en">anonymous</b><span>익명의, 이름을 밝히지 않는</span><em lang="en">should comments be anonymous?</em></li>
-              <li><b lang="en">anonymity</b><span>익명성</span><em lang="en">Anonymity has two sides</em></li>
-              <li><b lang="en">feedback</b><span>피드백, 의견</span><em lang="en">people give feedback and share ideas</em></li>
-              <li><b lang="en">hate speech</b><span>혐오 발언</span><em lang="en">hate speech, bullying, and fake news</em></li>
-              <li><b lang="en">bullying</b><span>괴롭힘, 사이버불링</span><em lang="en">have been bullied online</em></li>
-              <li><b lang="en">public opinion</b><span>여론</span><em lang="en">affect people’s feelings and public opinion</em></li>
-              <li><b lang="en">freedom of speech</b><span>표현의 자유</span><em lang="en">anonymity gives freedom of speech</em></li>
-              <li><b lang="en">think twice</b><span>신중히 생각하다</span><em lang="en">They do not think twice</em></li>
-            </ul>
+          <div class="trend-vocab trend-match" data-trend-match>
+            <div class="tm-head">
+              <p class="trend-sub-t">주요 단어·표현 <span class="tm-tag">단어 매칭</span></p>
+              <p class="tm-progress" role="status" aria-live="polite"><b>0</b> / 8 매칭</p>
+            </div>
+            <p class="tm-hint">왼쪽 단어와 오른쪽 영영 뜻풀이를 짝지어 보세요. 맞히면 한글 뜻과 예문이 아래에 정리돼요.</p>
+            <div class="tm-board">
+              <div class="tm-col tm-col-words" role="group" aria-label="영어 단어"></div>
+              <div class="tm-col tm-col-defs" role="group" aria-label="영영 뜻풀이"></div>
+            </div>
+            <div class="tm-bar">
+              <button class="tm-btn tm-shuffle" type="button">🔀 다시 섞기</button>
+              <button class="tm-btn tm-reveal" type="button" aria-pressed="false">정답 보기</button>
+            </div>
+            <p class="tm-done" role="status" aria-live="polite" hidden>🎉 다 맞혔어요!</p>
+            <div class="tm-learned" hidden>
+              <p class="tm-learned-t">맞힌 단어 정리</p>
+              <ul class="tm-learned-list"></ul>
+            </div>
           </div>
+          <script type="application/json" class="trend-vdata">[{"k":"anonymous","w":"anonymous","ko":"익명의, 이름을 밝히지 않는","def":"Using no real name, so people do not know who you are.","ex":"Many people leave anonymous comments when they are afraid to speak up.","exKo":"많은 사람들이 솔직히 말하기 두려울 때 익명으로 댓글을 답니다."},{"k":"anonymity","w":"anonymity","ko":"익명성","def":"Hiding your real name so others do not know who you are.","ex":"Anonymity gives people courage, but it can also make them careless.","exKo":"익명성은 사람들에게 용기를 주지만, 부주의하게 만들기도 합니다."},{"k":"feedback","w":"feedback","ko":"피드백, 의견","def":"Opinions that tell someone how something worked.","ex":"The teacher read the feedback from her students and changed the lesson.","exKo":"선생님은 학생들의 피드백을 읽고 수업을 바꿨습니다."},{"k":"hate_speech","w":"hate speech","ko":"혐오 발언","def":"Cruel words aimed at a group of people.","ex":"The site removes hate speech, but it is hard to catch every post.","exKo":"그 사이트는 혐오 발언을 지우지만, 모든 글을 잡아내기는 어렵습니다."},{"k":"bullying","w":"bullying","ko":"괴롭힘, 사이버불링","def":"Repeated cruel words or actions that hurt someone.","ex":"Online bullying can follow a student home through the phone.","exKo":"온라인 괴롭힘은 휴대폰을 통해 학생의 집까지 따라옵니다."},{"k":"public_opinion","w":"public opinion","ko":"여론","def":"What most people in a country think about an issue.","ex":"One viral post can change public opinion overnight.","exKo":"입소문이 난 글 하나가 하룻밤 사이에 여론을 바꿀 수 있습니다."},{"k":"freedom_of_speech","w":"freedom of speech","ko":"표현의 자유","def":"Your right to say what you think without unfair limits.","ex":"Freedom of speech is important, but it should not hurt other people.","exKo":"표현의 자유는 중요하지만, 다른 사람을 다치게 해서는 안 됩니다."},{"k":"think_twice","w":"think twice","ko":"신중히 생각하다","def":"To stop and think carefully before you speak or act.","ex":"If you are angry, think twice before you hit send.","exKo":"화가 날 때는 전송 버튼을 누르기 전에 한 번 더 생각하세요."}]</script>
 
           <div class="trend-qs">
             <p class="trend-sub-t">생각해 볼 질문</p>
@@ -6845,6 +6980,30 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 <div class="pv-lightbox" id="trend-lightbox" hidden>
   <button class="pv-lightbox-close" type="button" id="trend-lightbox-close" aria-label="크게 보기 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <img id="trend-lightbox-img" alt="">
+</div>
+
+<!-- ============ TREND WORD POPUP (v67 — 쉬운 영영사전 + 한글 뜻 + 예문) ============ -->
+<div class="tw-modal" id="trend-word-modal" hidden>
+  <div class="tw-sheet" id="trend-word-sheet" role="dialog" aria-modal="true" aria-labelledby="tw-word" tabindex="-1">
+    <button class="tw-close" type="button" id="trend-word-close" aria-label="단어 창 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="tw-kicker">Word in the Story · Easy English</p>
+    <h3 class="tw-word" id="tw-word" lang="en"></h3>
+    <div class="tw-block tw-def-block">
+      <p class="tw-label">Easy English</p>
+      <p class="tw-def" id="tw-def" lang="en"></p>
+    </div>
+    <div class="tw-block tw-ko-block">
+      <p class="tw-label">한글 뜻</p>
+      <p class="tw-ko" id="tw-ko"></p>
+    </div>
+    <div class="tw-block tw-ex-block">
+      <p class="tw-label">Example</p>
+      <p class="tw-ex" id="tw-ex" lang="en"></p>
+      <p class="tw-ex-ko" id="tw-ex-ko"></p>
+    </div>
+  </div>
 </div>
 
 <!-- ============ v32 — COZY CAFE-JAZZ BGM TOGGLE (assets/audio/bgm-cafe-jazz.mp3) ============ -->
@@ -11211,7 +11370,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 
   /* — hide the pill whenever a modal / lightbox is open — */
   (function syncSuppressed() {
-    var ids = ['welcome-modal', 'install-guide-modal', 'mat-modal', 'trend-lightbox', 'pv-lightbox'];
+    var ids = ['welcome-modal', 'install-guide-modal', 'mat-modal', 'trend-lightbox', 'pv-lightbox', 'trend-word-modal'];
     var els = ids.map(function (id) { return doc.getElementById(id); }).filter(Boolean);
     function update() {
       var open = els.some(function (el) { return !el.hidden; });
@@ -12361,6 +12520,326 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
   else boot();
 })();
 </script>
+
+<script>
+/* v67 — 세상이야기: 본문 단어 강조 클릭 → 쉬운 영영사전 팝업 · 주요 단어·표현 단어 매칭 퀴즈
+   · .trend-vw (본문 강조 버튼): data-vkey / data-word / data-en-def / data-ko / data-ex / data-ex-ko
+     → #trend-word-modal (단어 · 쉬운 EN-EN 정의 · 한글 뜻 · 예문 · 해석). × / 바깥 클릭 / Esc 로 닫힘.
+   · [data-trend-match]: .trend-vdata(JSON) 로 왼쪽 단어 · 오른쪽 영영 정의를 각각 섞어 그린다.
+     맞히면 둘 다 초록 잠금(✓) + "맞힌 단어 정리"(단어·한글 뜻·예문·해석) 추가 · 진행 n / 8 매칭.
+     틀리면 짧게 흔들림(빨강) 후 선택 해제. 다시 섞기 · 정답 보기(토글) · 다 맞혔어요! 배너.
+   · 아카이브 날짜 전환은 #trend-archive-slot.innerHTML 을 통째로 바꾸므로 클릭은 슬롯에
+     위임(delegation)하고, felix:archive 이벤트에서 퀴즈를 다시 초기화한다. */
+(function () {
+  'use strict';
+  var doc = document;
+  var slot = doc.getElementById('trend-archive-slot') || doc.getElementById('trend');
+  if (!slot) return;
+
+  var modal = doc.getElementById('trend-word-modal');
+  var closeBtn = doc.getElementById('trend-word-close');
+  var elWord = doc.getElementById('tw-word');
+  var elDef = doc.getElementById('tw-def');
+  var elKo = doc.getElementById('tw-ko');
+  var elEx = doc.getElementById('tw-ex');
+  var elExKo = doc.getElementById('tw-ex-ko');
+  var lastFocus = null;
+
+  function otherModalOpen() {
+    var ids = ['welcome-modal', 'install-guide-modal', 'mat-modal'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = doc.getElementById(ids[i]);
+      if (el && !el.hidden) return true;
+    }
+    return false;
+  }
+
+  function fillModal(item) {
+    if (!modal || !elWord) return;
+    lastFocus = doc.activeElement;
+    elWord.textContent = item.w || '';
+    elDef.textContent = item.def || '';
+    elKo.textContent = item.ko || '';
+    elEx.textContent = item.ex || '';
+    elExKo.textContent = item.exKo || '';
+    modal.setAttribute('data-word', item.w || '');
+    modal.hidden = false;
+    doc.body.classList.add('modal-open');
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { if (!modal.hidden) modal.classList.add('is-open'); });
+    });
+    if (closeBtn) {
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+    }
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    if (!otherModalOpen()) doc.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function' && doc.contains(lastFocus)) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function openVw(btn) {
+    var d = btn.dataset || {};
+    fillModal({
+      w: d.word || btn.textContent,
+      def: d.enDef || '',
+      ko: d.ko || '',
+      ex: d.ex || '',
+      exKo: d.exKo || ''
+    });
+  }
+  slot.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.trend-vw') : null;
+    if (!btn || !slot.contains(btn)) return;
+    e.preventDefault();
+    openVw(btn);
+  });
+  slot.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var btn = e.target && e.target.closest ? e.target.closest('.trend-vw') : null;
+    if (!btn || !slot.contains(btn)) return;
+    e.preventDefault();
+    openVw(btn);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) { e.preventDefault(); closeModal(); }
+  });
+
+  /* ---------------- word matching quiz ---------------- */
+  function initMatch() {
+    var root = slot.querySelector('[data-trend-match]');
+    if (!root) return;
+    var dataEl = slot.querySelector('.trend-vdata');
+    var items = [];
+    if (dataEl) { try { items = JSON.parse(dataEl.textContent || '[]'); } catch (e) { items = []; } }
+    if (!items || !items.length) return;
+
+    var wordsCol = root.querySelector('.tm-col-words');
+    var defsCol = root.querySelector('.tm-col-defs');
+    var progEl = root.querySelector('.tm-progress b');
+    var doneEl = root.querySelector('.tm-done');
+    var learnedWrap = root.querySelector('.tm-learned');
+    var learnedList = root.querySelector('.tm-learned-list');
+    var revealBtn = root.querySelector('.tm-reveal');
+    if (!wordsCol || !defsCol) return;
+
+    var total = items.length;
+    var byKey = {};
+    items.forEach(function (it) { byKey[it.k] = it; });
+    var matched = {};
+    var matchedCount = 0;
+    var sel = null;
+    var locked = false;
+    var revealed = false;
+    var tilesW = {};
+    var tilesD = {};
+
+    function shuffle(list) {
+      var a = list.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function alignCount(a, b) {
+      var n = 0;
+      for (var i = 0; i < a.length; i++) if (a[i] === b[i]) n++;
+      return n;
+    }
+    function makeTile(it, side) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'tm-item tm-' + (side === 'w' ? 'word' : 'def');
+      b.setAttribute('data-k', it.k);
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('lang', 'en');
+      var s = doc.createElement('span');
+      s.className = 'tm-txt';
+      s.textContent = side === 'w' ? it.w : it.def;
+      b.appendChild(s);
+      return b;
+    }
+    function paintProgress() {
+      if (progEl) progEl.textContent = String(matchedCount);
+    }
+    function dropSel() {
+      if (sel && sel.el) {
+        sel.el.classList.remove('is-selected');
+        sel.el.setAttribute('aria-pressed', 'false');
+      }
+      sel = null;
+    }
+    function addLearned(it) {
+      if (!learnedWrap || !learnedList) return;
+      learnedWrap.hidden = false;
+      var li = doc.createElement('li');
+      li.className = 'tm-learned-item';
+      li.setAttribute('data-learn-k', it.k);
+      var head = doc.createElement('div');
+      head.className = 'tm-learned-head';
+      var wbtn = doc.createElement('button');
+      wbtn.type = 'button';
+      wbtn.className = 'tm-learned-word tm-learn-open';
+      wbtn.setAttribute('data-learn-k', it.k);
+      wbtn.setAttribute('lang', 'en');
+      wbtn.textContent = it.w;
+      var ko = doc.createElement('span');
+      ko.className = 'tm-learned-ko';
+      ko.textContent = it.ko;
+      head.appendChild(wbtn);
+      head.appendChild(ko);
+      var ex = doc.createElement('p');
+      ex.className = 'tm-learned-ex';
+      ex.setAttribute('lang', 'en');
+      ex.textContent = it.ex;
+      var exko = doc.createElement('p');
+      exko.className = 'tm-learned-exko';
+      exko.textContent = it.exKo;
+      li.appendChild(head);
+      li.appendChild(ex);
+      li.appendChild(exko);
+      learnedList.appendChild(li);
+    }
+    function lockPair(wTile, dTile, it) {
+      [wTile, dTile].forEach(function (el) {
+        if (!el) return;
+        el.classList.remove('is-selected', 'is-wrong');
+        el.setAttribute('aria-pressed', 'false');
+        el.classList.add('is-matched');
+        el.disabled = true;
+        if (!el.querySelector('.tm-check')) {
+          var c = doc.createElement('span');
+          c.className = 'tm-check';
+          c.setAttribute('aria-hidden', 'true');
+          c.textContent = '✓';
+          el.appendChild(c);
+        }
+      });
+      if (!matched[it.k]) {
+        matched[it.k] = true;
+        matchedCount += 1;
+        paintProgress();
+        addLearned(it);
+      }
+      if (matchedCount >= total && doneEl) doneEl.hidden = false;
+    }
+    function build() {
+      wordsCol.innerHTML = '';
+      defsCol.innerHTML = '';
+      tilesW = {};
+      tilesD = {};
+      var keys = items.map(function (it) { return it.k; });
+      var wo = shuffle(keys);
+      var dd = shuffle(keys);
+      var guard = 0;
+      /* 오른쪽 뜻풀이가 왼쪽 단어와 같은 줄에 바로 맞아떨어지지 않게 (겹침 1개 이하) */
+      while (alignCount(wo, dd) > 1 && guard++ < 60) dd = shuffle(keys);
+      wo.forEach(function (k) {
+        var t = makeTile(byKey[k], 'w');
+        tilesW[k] = t;
+        wordsCol.appendChild(t);
+      });
+      dd.forEach(function (k) {
+        var t = makeTile(byKey[k], 'd');
+        tilesD[k] = t;
+        defsCol.appendChild(t);
+      });
+    }
+    function resetQuiz() {
+      matched = {};
+      matchedCount = 0;
+      sel = null;
+      locked = false;
+      revealed = false;
+      paintProgress();
+      if (doneEl) doneEl.hidden = true;
+      if (learnedWrap) learnedWrap.hidden = true;
+      if (learnedList) learnedList.innerHTML = '';
+      if (revealBtn) { revealBtn.setAttribute('aria-pressed', 'false'); revealBtn.textContent = '정답 보기'; }
+      build();
+    }
+    function onTile(tile) {
+      if (locked || revealed) return;
+      if (tile.classList.contains('is-matched')) return;
+      var k = tile.getAttribute('data-k');
+      var side = tile.classList.contains('tm-word') ? 'w' : 'd';
+      if (!sel) {
+        sel = { el: tile, side: side, k: k };
+        tile.classList.add('is-selected');
+        tile.setAttribute('aria-pressed', 'true');
+        return;
+      }
+      if (sel.el === tile) { dropSel(); return; }
+      if (sel.side === side) {
+        dropSel();
+        sel = { el: tile, side: side, k: k };
+        tile.classList.add('is-selected');
+        tile.setAttribute('aria-pressed', 'true');
+        return;
+      }
+      var first = sel.el;
+      if (sel.k === k) {
+        dropSel();
+        var wt = side === 'w' ? tile : first;
+        var dt = side === 'd' ? tile : first;
+        lockPair(wt, dt, byKey[k]);
+      } else {
+        locked = true;
+        first.classList.add('is-wrong');
+        tile.classList.add('is-wrong');
+        window.setTimeout(function () {
+          first.classList.remove('is-wrong');
+          tile.classList.remove('is-wrong');
+          dropSel();
+          locked = false;
+        }, 560);
+      }
+    }
+    function revealAll() {
+      if (revealed) { resetQuiz(); return; }
+      revealed = true;
+      if (revealBtn) { revealBtn.setAttribute('aria-pressed', 'true'); revealBtn.textContent = '다시 풀기'; }
+      dropSel();
+      items.forEach(function (it) {
+        if (matched[it.k]) return;
+        lockPair(tilesW[it.k], tilesD[it.k], it);
+      });
+    }
+
+    root.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var tile = t.closest('.tm-item');
+      if (tile && root.contains(tile)) { onTile(tile); return; }
+      if (t.closest('.tm-shuffle')) { resetQuiz(); return; }
+      if (t.closest('.tm-reveal')) { revealAll(); return; }
+      var learn = t.closest('.tm-learn-open');
+      if (learn) {
+        var it = byKey[learn.getAttribute('data-learn-k')];
+        if (it) fillModal(it);
+      }
+    });
+
+    resetQuiz();
+  }
+
+  doc.addEventListener('felix:archive', function (e) {
+    if (!e.detail || e.detail.section === 'trend') initMatch();
+  });
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', initMatch);
+  else initMatch();
+})();
+</script>
+
 <!-- v61:JS:END -->
 </body>
 </html>
