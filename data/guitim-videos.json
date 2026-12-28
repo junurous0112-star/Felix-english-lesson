@@ -1,5 +1,69 @@
 [
  {
+  "id": "ep10",
+  "epNo": 10,
+  "date": "2026-12-29",
+  "titleKo": "낡은 소파",
+  "speakers": [
+   "MAYA",
+   "RYAN"
+  ],
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep10.mp4?v=63",
+  "posterSrc": "assets/video/1min-guitim-ep10.webp?v=63",
+  "lines": [
+   {
+    "speaker": "MAYA",
+    "en": "So, are we really keeping this old couch?",
+    "ko": "그래서, 이 낡은 소파 진짜 계속 둘 거야?",
+    "slang": []
+   },
+   {
+    "speaker": "RYAN",
+    "en": "Honestly? I’m still on the fence.",
+    "ko": "솔직히? 난 아직 어느 쪽인지 못 정했어.",
+    "slang": [
+     "on the fence"
+    ]
+   },
+   {
+    "speaker": "MAYA",
+    "en": "Wait! There’s fifty bucks in this cushion!",
+    "ko": "잠깐! 이 쿠션 속에 50달러가 있어!",
+    "slang": []
+   },
+   {
+    "speaker": "RYAN",
+    "en": "Okay, I’m sold! Best couch ever.",
+    "ko": "좋아, 완전 설득됐어! 최고의 소파야.",
+    "slang": [
+     "I’m sold"
+    ]
+   }
+  ],
+  "expressions": [
+   {
+    "term": "on the fence",
+    "color": "coral",
+    "enDef": "unable to decide between two choices",
+    "koDef": "아직 어느 쪽인지 못 정하다, 고민 중이다",
+    "nuance": "‘울타리 위에 걸쳐 있다’는 그림이에요. 두 선택 사이에서 아직 어느 쪽으로도 내려가지 못한 상태죠. “I’m still on the fence.”라고 하면 ‘아직 고민 중이야’라는 뜻이에요.",
+    "exEn": "Are you buying the couch or not? I’m still on the fence.",
+    "exKo": "소파 살 거야 말 거야? 나는 아직 고민 중이야."
+   },
+   {
+    "term": "I’m sold",
+    "color": "blue",
+    "enDef": "convinced, and ready to agree or say yes",
+    "koDef": "완전 설득됐어!",
+    "nuance": "‘나는 팔렸다’가 아니라 ‘내가 완전히 설득됐다’는 뜻이에요. 상대의 말이나 이유를 듣고 마음이 넘어갔을 때 “Okay, I’m sold!”라고 짧게 던지면 딱이에요.",
+    "exEn": "Fifty bucks in the cushion? Okay, I’m sold!",
+    "exKo": "쿠션 속에 50달러가 있다고? 좋아, 완전 설득됐어!"
+   }
+  ],
+  "speakPrompt": "오늘 누가 “I’m still on the fence.”라고 말하고 싶게 만든 고민거리 있나요? 또 친구 말을 듣고 “I’m sold!”가 됐던 순간은요?"
+ },
+ {
   "id": "ep09",
   "epNo": 9,
   "date": "2026-12-28",

@@ -1,5 +1,17 @@
 [
   {
+    "id": "ep02",
+    "epNo": 2,
+    "approved": true,
+    "titleKo": "브리즈번 상륙 — 호주 억양 충격",
+    "expression": "G'day · No worries",
+    "teaser": "브리즈번 공항 입국 심사대부터 택시까지… 다 아는 단어인데 하나도 안 들렸던 그날을 꺼내 봅니다.",
+    "duration": 21.4167,
+    "durationLabel": "0:21",
+    "videoSrc": "assets/video/felix-episode-ep02.mp4?v=63",
+    "posterSrc": "assets/video/felix-episode-ep02.webp?v=63"
+  },
+  {
     "id": "ep01",
     "epNo": 1,
     "approved": true,
