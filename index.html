@@ -4229,14 +4229,14 @@ body.bgm-hidden #bgm-toggle {
 
 /* 오늘의 핵심 표현 (1개) */
 .ep-expr {
-  display: grid; gap: 4px; min-width: 0;
+  display: grid; gap: 4px; min-width: 0; overflow-wrap: break-word;
   padding: 14px 16px 15px; border-radius: 16px;
   background: var(--ep-blue-bg); border: 1px solid var(--ep-blue-line); border-left: 4px solid var(--ep-blue);
 }
 .ep-expr-k { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--ep-blue); }
-.ep-expr-term { margin: 2px 0 0; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.ep-expr-term { margin: 2px 0 0; min-width: 0; overflow-wrap: break-word; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.3; color: var(--ink); word-break: keep-all; }
 .ep-expr-term strong { font-weight: 800; color: var(--ep-blue); }
-.ep-expr-alt { display: inline-block; white-space: nowrap; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 15px; color: var(--quiet); }
+.ep-expr-alt { display: block; white-space: normal; overflow-wrap: break-word; word-break: normal; margin-top: 3px; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 14.5px; line-height: 1.45; color: var(--quiet); }
 .ep-expr-def { margin: 4px 0 0; font-size: 14.5px; line-height: 1.72; color: var(--text); text-align: justify; text-justify: inter-character; word-break: keep-all; text-wrap: pretty; }
 @media (max-width: 420px) {
   .ep-p { font-size: 15px; line-height: 1.8; }
