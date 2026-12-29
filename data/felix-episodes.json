@@ -1,5 +1,34 @@
 [
   {
+    "id": "ep03",
+    "epNo": 3,
+    "approved": true,
+    "badge": "EP03 · 카타르 편",
+    "region": "카타르 편",
+    "titleKo": "인샬라, 내일! — 중동식 시간 감각",
+    "titleEn": "Inshallah, Tomorrow! — Middle Eastern Time",
+    "expression": "Inshallah · Mafi mushkila",
+    "teaser": "도하 금요일 아침 약속… ‘인샬라’ 한 마디에 두 시간이 사라졌던 그날을 꺼내 봅니다.",
+    "duration": 21.9583,
+    "durationLabel": "0:21",
+    "date": "2026-12-30",
+    "dateLabel": "2026년 12월 30일 · 수요일",
+    "videoSrc": "assets/video/felix-episode-ep03.mp4?v=69",
+    "posterSrc": "assets/video/felix-episode-ep03.webp?v=69",
+    "reactItem": "felix-episode-ep03",
+    "ariaLabel": "Felix Episode EP03 — 인샬라, 내일!: 중동식 시간 감각",
+    "exprTerm": "Inshallah · Mafi mushkila",
+    "exprAlt": "(yalla · habibi · play it by ear)",
+    "exprDef": "인샬라!(신의 뜻이라면) · 문제없어요! · 어서! · 자기야(친구야) · 그때그때 보아서 하다 — 아랍어 표현 콤보. inshallah는 ‘신의 뜻이라면’이지만 ‘되면 되고’의 여유이기도 해요!",
+    "storyParagraphs": [
+      "도하에 온 첫 주에 나는 동료들과 주말 약속을 잡았다. <strong>“Let’s meet for breakfast on Friday, inshallah”</strong> 하고 라시드가 말했고, 나는 고개를 끄덕였다. 금요일 아침 아홉 시. 나는 약속한 카페에 가서 두 시간을 앉아 있었다. 아무도 오지 않았다. 오후에 라시드에게 문자를 보내자 답장이 왔다. <strong>“Sorry, Felix. Tomorrow, inshallah!”</strong> … 그 ‘내일’이 또 이틀 뒤가 됐다.",
+      "나중에야 알았다. <strong>inshallah</strong>는 ‘신의 뜻이라면’이라는 뜻이지만, 일상에서는 미래의 일에 그냥 붙여 쓰는 말이다. 서류 처리, 회의 시작 시간, 택배 도착까지 전부 inshallah를 달고 다닌다. 그리고 그 말이 ‘된다면야 좋고’라는 여유가 돼서, 약속이 지켜지지 않아도 누구 하나 화내지 않는다. 한국에서라면 전화가 세 번은 왔을 일이다.",
+      "그렇게 사는 데는 리듬이 필요했다. 식당에서 자리가 나기를 기다리는 나에게 동료가 <strong>“Yalla, yalla, it’s fine”</strong> 하고 등을 톡 쳤고, 출발할 때는 기사가 <strong>“Yalla, get in!”</strong> 하고 문을 열어 줬다. 이 말이 그냥 ‘빨리’가 아니라 사람들의 기다림을 부드럽게 만드는 신호라는 걸 조금씩 느꼈다. 거리에서는 <strong>habibi</strong>가 쏟아졌다. 향료 가게 주인이 “Come in, habibi!” 하고 부르고, 택시 기사가 “Welcome, habibi” 하고 인사했다. 얼마 지나자 나도 “Shukran, habibi” 하고 답하게 됐다. 내가 ‘자기야’라고 부른 상대는 내 나이의 아들이나 다를 가게 주인이었다. 어쨌든 모두가 웃었다.",
+      "그 주말, 나는 동료들에게 <strong>“What time shall we meet on Friday?”</strong> 하고 물었다. 라시드가 <strong>“Ah, let’s play it by ear — we’ll see”</strong> 하고 대답했다. 이번엔 기다리지 않기로 했다. 금요일 열한 시에 전화를 걸어 “Yalla! Where are you?” 하고 물으니, <strong>“Five minutes, habibi, inshallah”</strong> … 실제로는 사십 분 만에 왔다.",
+      "그날 저녁 모두 모여 앉아 식사를 주문하자, 라시드가 <strong>“Mafi mushkila”</strong>를 세 번 연달아 말하고는 웃었다. 나는 ‘아직 주문도 안 했는데 뭐가 문제없다는 건지’ 궁금했지만 곧 알게 됐다. 그는 메뉴에 없는 메뉴를 시켰고, 가게 주인은 쿨하게 “Mafi mushkila”라고 답했다. 시간 약속도 마찬가지다. inshallah가 붙은 약속은 ‘될 수 있으면’의 여지를 남긴 약속이고, 사람들은 그 여지를 나쁘게 보지 않는다. 이 시간 감각을 게으름으로 읽으면 매일이 화가 되고, 리듬으로 읽으면 기다릴 줄 아는 법을 배우게 된다. … 다만 인샬라를 ‘내일 반드시’로 이해하면, 당신의 금요일 아침은 영원히 두 시간 일찍 시작된다. ㅋㅋ"
+    ]
+  },
+  {
     "id": "ep02",
     "epNo": 2,
     "approved": true,

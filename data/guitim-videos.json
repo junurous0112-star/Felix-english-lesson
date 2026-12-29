@@ -1,5 +1,70 @@
 [
  {
+  "id": "ep11",
+  "epNo": 11,
+  "date": "2026-12-30",
+  "titleKo": "단골 카페",
+  "speakers": [
+   "EMMA",
+   "JAKE",
+   "CHLOE"
+  ],
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep11.mp4?v=69",
+  "posterSrc": "assets/video/1min-guitim-ep11.webp?v=69",
+  "lines": [
+   {
+    "speaker": "EMMA",
+    "en": "Jake, you’ve been here every single day this week!",
+    "ko": "제이크, 이번 주에 매일 왔잖아!",
+    "slang": []
+   },
+   {
+    "speaker": "JAKE",
+    "en": "Okay, fine! I’ve got a crush on the barista!",
+    "ko": "알았어, 인정! 난 바리스타한테 반했어!",
+    "slang": [
+     "got a crush on"
+    ]
+   },
+   {
+    "speaker": "CHLOE",
+    "en": "You hate coffee! Now it’s caramel lattes with extra foam?",
+    "ko": "커피 싫어하잖아! 카라멜 라떼에 거품 추가?",
+    "slang": []
+   },
+   {
+    "speaker": "EMMA",
+    "en": "Your ears are bright red! You’re down bad!",
+    "ko": "귀가 빨개졌어! 완전 푹 빠졌네!",
+    "slang": [
+     "down bad"
+    ]
+   }
+  ],
+  "expressions": [
+   {
+    "term": "get a crush on",
+    "color": "coral",
+    "enDef": "to start having romantic feelings for someone",
+    "koDef": "~에게 반하다, 마음이 푹 빠지다",
+    "nuance": "‘crush’는 ‘으깨다’가 아니에요. 누군가를 보기만 해도 기분이 좋아지고 자꾸 생각나는 그 마음이 ‘crush’예요. “I’ve got a crush on her.”처럼 가볍게 던지면 ‘그녀에게 반했어’라는 뜻이 되고, 이미 마음이 생긴 지금 상태는 “have a crush on”이라고도 많이 말해요.",
+    "exEn": "My friend got a crush on the barista, and now he’s there every single day.",
+    "exKo": "내 친구가 바리스타에게 반해서, 지금은 매일 거기 가."
+   },
+   {
+    "term": "down bad",
+    "color": "blue",
+    "enDef": "so into someone that everyone can tell",
+    "koDef": "완전 푹 빠졌어! / 훅 갔어!",
+    "nuance": "요즘 친구들 사이에서 자주 쓰는 슬랭이에요. 누군가에게 너무 반해서 티가 확 나고 정신없이 굴 때 “You’re down bad!”라고 놀리듯 던져요. ‘진짜 푹 빠졌네’ 정도의 가벼운 느낌이에요.",
+    "exEn": "He waits outside her cafe every day. He’s down bad.",
+    "exKo": "그는 매일 그녀의 카페 앞에서 기다려. 완전 푹 빠졌지."
+   }
+  ],
+  "speakPrompt": "오늘 누굴 보기만 하면 귀가 빨개지는 ‘get a crush on’ 순간이 있나요? 또 친구가 “You’re down bad!”라고 놀릴 만큼 푹 빠졌던 적은요?"
+ },
+ {
   "id": "ep10",
   "epNo": 10,
   "date": "2026-12-29",
