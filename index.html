@@ -4153,7 +4153,7 @@ body.bgm-hidden #bgm-toggle {
 /* ==========================================================================
    v45 — '오늘도 10분!' 허브 (2026-12-27 · Felix #9204 / #9232 / #9250 / #9260)
    ① 상단 탭 · 허브 카드 · #daily 헤드 = "오늘도 10분!"
-   ② #daily pill 4개: Felix Episode · 1분귀트임 · 오늘의표현 · 1분퀴즈
+   ② #daily pill 4개: 1분귀트임 · Felix Episode · 오늘의표현 · 1분퀴즈 (v71 순서 교체)
    ③ #felix-episode — 아이보리 카드 + 더스티 블루 포인트 · 스토리 본문 좌우정렬(keep-all)
    ④ 승인 영상 슬롯 [data-episode-video] — data/felix-episodes.json 에 approved 편이 생기면 JS 가 연다
    ========================================================================== */
@@ -4710,7 +4710,7 @@ body.bgm-hidden #bgm-toggle {
           <span class="hub-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
           <span class="hub-new" data-hub-new hidden>NEW</span>
           <span class="hub-name">오늘도 10분!</span>
-          <span class="hub-hint" data-hub-hint="daily">Felix Episode · 1분귀트임 · 오늘의표현 · 1분퀴즈</span>
+          <span class="hub-hint" data-hub-hint="daily">1분귀트임 · Felix Episode · 오늘의표현 · 1분퀴즈</span>
           <span class="hub-go" aria-hidden="true">보기 →</span>
         </a>
         <a class="hub-card" href="#world" data-hub="world" data-route-link="world">
@@ -5126,7 +5126,7 @@ body.bgm-hidden #bgm-toggle {
 
   </div> <!-- /route-info -->
 
-  <div class="route-view" data-route="daily" id="route-daily" data-default-panel="felix-episode" hidden>
+  <div class="route-view" data-route="daily" id="route-daily" data-default-panel="listening" hidden>
     <div class="route-topbar">
       <div class="wrap">
         <a class="route-back" href="#home" data-route-link="home"><span class="route-back-arrow" aria-hidden="true">←</span> 홈으로</a>
@@ -5138,118 +5138,20 @@ body.bgm-hidden #bgm-toggle {
       <div class="wrap">
         <p class="daily-hub-kicker">Daily 10 · 매일 10분 영어 습관</p>
         <h2 class="daily-hub-title" id="daily-hub-title">오늘도 10분!</h2>
-        <p class="daily-hub-desc">영상 한 편, 귀 트임 1분, 표현 하나, 퀴즈 하나. 네 코너 중 아무 곳이나 눌러 오늘의 10분을 채워 보세요.</p>
+        <p class="daily-hub-desc">귀 트임 1분, 영상 한 편, 표현 하나, 퀴즈 하나. 네 코너 중 아무 곳이나 눌러 오늘의 10분을 채워 보세요.</p>
       </div>
     </header>
     <nav class="route-pills" aria-label="오늘도 10분! 바로가기">
       <div class="wrap route-pills-inner">
-        <a class="route-pill" href="#felix-episode" data-section="felix-episode" data-nav-for="daily" data-updated="2026-12-30">Felix Episode<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
         <a class="route-pill" href="#listening-section" data-section="listening" data-nav-for="daily" data-updated="2026-12-30">1분귀트임<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
+        <a class="route-pill" href="#felix-episode" data-section="felix-episode" data-nav-for="daily" data-updated="2026-12-30">Felix Episode<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
         <a class="route-pill" href="#today" data-section="today" data-nav-for="daily" data-updated="2026-12-30">오늘의표현<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
         <a class="route-pill" href="#quiz-section" data-section="quiz" data-nav-for="daily" data-updated="2026-12-30">1분퀴즈<span class="nav-new" aria-hidden="true" hidden>NEW</span></a>
       </div>
     </nav>
 
-  <!-- ============ FELIX EPISODE — 오늘도 10분! 코너 1 (v45 · v47 EP01부터 매일 순서대로) ============ -->
-  <!-- FELIX-EPISODE:START -->
-  <!-- v47 번호 규칙 (#9830): 게시하는 날마다 EP01 → EP02 → EP03 … 한 편씩 순서대로 (다음 편 = EP04 · data/felix-episodes.json 에는 승인된 편만).
-       본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다.
-       v68 — 카드 맨 아래 '지난 에피소드 보기' 아카이브(EP03·EP02·EP01)에서 지난 편을 제자리에서 다시 본다. -->
-  <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title" data-panel-for="daily" data-panel-id="felix-episode">
-    <div class="wrap">
-      <div class="ep-head">
-        <div>
-          <p class="ep-kicker">World Raw English</p>
-          <h2 class="ep-title" id="felix-episode-title">Felix Episode</h2>
-        </div>
-        <p class="ep-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-30">2026년 12월 30일 · 수요일</time></p>
-      </div>
-      <p class="ep-lead">호주와 카타르에서 보낸 날들을 한 편씩 옮겨 적은 이야기입니다. 오늘은 도하 금요일 아침 약속… ‘인샬라’ 한 마디에 두 시간이 사라졌던 그날을 꺼내 봅니다.</p>
-
-      <article class="ep-card" id="felix-episode-card" aria-label="Felix Episode EP03 — 인샬라, 내일!: 중동식 시간 감각">
-        <!-- v45 — 승인 영상 슬롯. data/felix-episodes.json 에 approved:true 인 편이 들어오면
-             JS 가 [data-episode-video] 를 열고 영상을 바인딩한다. 승인 전에는 hidden 그대로 (빈 박스·자리표시 없음). -->
-        <div class="ep-video-slot" data-episode-video hidden>
-          <div class="ep-video-top">
-            <span class="ep-video-badge" data-episode-video-badge>Felix Episode</span>
-            <span class="ep-video-meta" data-episode-video-meta></span>
-          </div>
-          <div class="ep-video-stage">
-            <video class="ep-video" id="felix-episode-video" controls playsinline preload="metadata" width="720" height="1280" aria-label="Felix Episode 영상">
-              <source id="felix-episode-video-src" type="video/mp4">
-            </video>
-          </div>
-        </div>
-
-        <header class="ep-story-head">
-          <p class="ep-ep">EP03 · 카타르 편</p>
-          <h3 class="ep-story-title" id="felix-episode-story-title">인샬라, 내일! — 중동식 시간 감각</h3>
-          <p class="ep-story-sub" lang="en">Inshallah, Tomorrow! — Middle Eastern Time</p>
-        </header>
-
-        <div class="ep-story">
-          <p class="ep-p">도하에 온 첫 주에 나는 동료들과 주말 약속을 잡았다. <strong>“Let’s meet for breakfast on Friday, inshallah”</strong> 하고 라시드가 말했고, 나는 고개를 끄덕였다. 금요일 아침 아홉 시. 나는 약속한 카페에 가서 두 시간을 앉아 있었다. 아무도 오지 않았다. 오후에 라시드에게 문자를 보내자 답장이 왔다. <strong>“Sorry, Felix. Tomorrow, inshallah!”</strong> … 그 ‘내일’이 또 이틀 뒤가 됐다.</p>
-          <p class="ep-p">나중에야 알았다. <strong>inshallah</strong>는 ‘신의 뜻이라면’이라는 뜻이지만, 일상에서는 미래의 일에 그냥 붙여 쓰는 말이다. 서류 처리, 회의 시작 시간, 택배 도착까지 전부 inshallah를 달고 다닌다. 그리고 그 말이 ‘된다면야 좋고’라는 여유가 돼서, 약속이 지켜지지 않아도 누구 하나 화내지 않는다. 한국에서라면 전화가 세 번은 왔을 일이다.</p>
-          <p class="ep-p">그렇게 사는 데는 리듬이 필요했다. 식당에서 자리가 나기를 기다리는 나에게 동료가 <strong>“Yalla, yalla, it’s fine”</strong> 하고 등을 톡 쳤고, 출발할 때는 기사가 <strong>“Yalla, get in!”</strong> 하고 문을 열어 줬다. 이 말이 그냥 ‘빨리’가 아니라 사람들의 기다림을 부드럽게 만드는 신호라는 걸 조금씩 느꼈다. 거리에서는 <strong>habibi</strong>가 쏟아졌다. 향료 가게 주인이 “Come in, habibi!” 하고 부르고, 택시 기사가 “Welcome, habibi” 하고 인사했다. 얼마 지나자 나도 “Shukran, habibi” 하고 답하게 됐다. 내가 ‘자기야’라고 부른 상대는 내 나이의 아들이나 다를 가게 주인이었다. 어쨌든 모두가 웃었다.</p>
-          <p class="ep-p">그 주말, 나는 동료들에게 <strong>“What time shall we meet on Friday?”</strong> 하고 물었다. 라시드가 <strong>“Ah, let’s play it by ear — we’ll see”</strong> 하고 대답했다. 이번엔 기다리지 않기로 했다. 금요일 열한 시에 전화를 걸어 “Yalla! Where are you?” 하고 물으니, <strong>“Five minutes, habibi, inshallah”</strong> … 실제로는 사십 분 만에 왔다.</p>
-          <p class="ep-p">그날 저녁 모두 모여 앉아 식사를 주문하자, 라시드가 <strong>“Mafi mushkila”</strong>를 세 번 연달아 말하고는 웃었다. 나는 ‘아직 주문도 안 했는데 뭐가 문제없다는 건지’ 궁금했지만 곧 알게 됐다. 그는 메뉴에 없는 메뉴를 시켰고, 가게 주인은 쿨하게 “Mafi mushkila”라고 답했다. 시간 약속도 마찬가지다. inshallah가 붙은 약속은 ‘될 수 있으면’의 여지를 남긴 약속이고, 사람들은 그 여지를 나쁘게 보지 않는다. 이 시간 감각을 게으름으로 읽으면 매일이 화가 되고, 리듬으로 읽으면 기다릴 줄 아는 법을 배우게 된다. … 다만 인샬라를 ‘내일 반드시’로 이해하면, 당신의 금요일 아침은 영원히 두 시간 일찍 시작된다. ㅋㅋ</p>
-        </div>
-
-        <div class="ep-expr" aria-label="오늘의 핵심 표현">
-          <p class="ep-expr-k">오늘의 핵심 표현</p>
-          <p class="ep-expr-term"><strong lang="en">Inshallah · Mafi mushkila</strong> <span class="ep-expr-alt" lang="en">(yalla · habibi · play it by ear)</span></p>
-          <p class="ep-expr-def">인샬라!(신의 뜻이라면) · 문제없어요! · 어서! · 자기야(친구야) · 그때그때 보아서 하다 — 아랍어 표현 콤보. inshallah는 ‘신의 뜻이라면’이지만 ‘되면 되고’의 여유이기도 해요!</p>
-        </div>
-
-        <!-- v55 — 좋아요 · 공유 (숫자 없음 · 집계는 관리자만) -->
-        <div class="react-bar" data-react role="group" data-react-item="felix-episode-ep03" aria-label="Felix Episode EP03 좋아요 · 공유하기">
-          <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
-          <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
-        </div>
-
-        <!-- v68 — 지난 에피소드 보기 (항상 펼침 · 제자리 교체 · data/felix-episodes.json) -->
-        <section class="ep-archive" id="felix-episode-archive" aria-labelledby="ep-archive-title">
-          <div class="ep-arch-head">
-            <div class="ep-arch-head-l">
-              <span class="ep-arch-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"></rect><path d="M10 9.3l5 2.7-5 2.7z" fill="currentColor" stroke="none"></path></svg></span>
-              <h4 class="ep-arch-title" id="ep-archive-title">지난 에피소드 보기</h4>
-            </div>
-            <span class="ep-arch-count" data-ep-count>총 3편</span>
-          </div>
-          <div class="ep-arch-list" role="group" aria-label="에피소드 선택" data-ep-archive>
-            <button type="button" class="ep-arch-btn is-active" data-ep-id="ep03" aria-pressed="true" aria-current="true" aria-label="EP03 · 카타르 편 — 인샬라, 내일! — 중동식 시간 감각 · 2026년 12월 30일 · 수요일">
-              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep03.webp?v=69" alt="EP03 인샬라, 내일! — 중동식 시간 감각 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
-              <span class="ep-arch-body">
-                <span class="ep-arch-top"><span class="ep-arch-no">EP03 · 카타르 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
-                <span class="ep-arch-t">인샬라, 내일! — 중동식 시간 감각</span>
-                <span class="ep-arch-s" lang="en">Inshallah · Mafi mushkila</span>
-              </span>
-            </button>
-            <button type="button" class="ep-arch-btn" data-ep-id="ep02" aria-pressed="false" aria-label="EP02 · 호주 편 — 브리즈번 상륙 — 호주 억양 충격 · 2026년 12월 29일 · 화요일">
-              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep02.webp?v=63" alt="EP02 브리즈번 상륙 — 호주 억양 충격 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
-              <span class="ep-arch-body">
-                <span class="ep-arch-top"><span class="ep-arch-no">EP02 · 호주 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
-                <span class="ep-arch-t">브리즈번 상륙 — 호주 억양 충격</span>
-                <span class="ep-arch-s" lang="en">G&#x27;day · No worries</span>
-              </span>
-            </button>
-            <button type="button" class="ep-arch-btn" data-ep-id="ep01" aria-pressed="false" aria-label="EP01 · 카타르 편 — 수수께끼의 인도식 고개 까딱임 · 2026년 12월 27일 · 일요일">
-              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep01.webp?v=58" alt="EP01 수수께끼의 인도식 고개 까딱임 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
-              <span class="ep-arch-body">
-                <span class="ep-arch-top"><span class="ep-arch-no">EP01 · 카타르 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
-                <span class="ep-arch-t">수수께끼의 인도식 고개 까딱임</span>
-                <span class="ep-arch-s" lang="en">Indian head bobble</span>
-              </span>
-            </button>
-          </div>
-        </section>
-      </article>
-    </div>
-  </section>
-  <!-- FELIX-EPISODE:END -->
-
-  <!-- ============ LISTENING — independent section (v10) ============ -->
-  <section class="section alt" id="listening-section" aria-label="1분귀트임" data-panel-for="daily" data-panel-id="listening" hidden>
+  <!-- ============ LISTENING — independent section (v10 · v71: 오늘도 10분! 코너 1 · 먼저 보이는 패널) ============ -->
+  <section class="section alt" id="listening-section" aria-label="1분귀트임" data-panel-for="daily" data-panel-id="listening">
     <div class="wrap">
       <div class="archive-ribbon" id="listening-archive-ribbon" hidden>
         <p class="archive-ribbon-label"><span class="archive-ribbon-ico" aria-hidden="true">📅</span><span class="archive-ribbon-text" data-archive-ribbon-text>지난 기록</span></p>
@@ -5387,6 +5289,104 @@ body.bgm-hidden #bgm-toggle {
       </section>
     </div>
   </section>
+
+  <!-- ============ FELIX EPISODE — 오늘도 10분! 코너 2 (v45 · v47 · v71: 1분귀트임 아래로 교체) ============ -->
+  <!-- FELIX-EPISODE:START -->
+  <!-- v47 번호 규칙 (#9830): 게시하는 날마다 EP01 → EP02 → EP03 … 한 편씩 순서대로 (다음 편 = EP04 · data/felix-episodes.json 에는 승인된 편만).
+       본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다.
+       v68 — 카드 맨 아래 '지난 에피소드 보기' 아카이브(EP03·EP02·EP01)에서 지난 편을 제자리에서 다시 본다. -->
+  <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title" data-panel-for="daily" data-panel-id="felix-episode" hidden>
+    <div class="wrap">
+      <div class="ep-head">
+        <div>
+          <p class="ep-kicker">World Raw English</p>
+          <h2 class="ep-title" id="felix-episode-title">Felix Episode</h2>
+        </div>
+        <p class="ep-date"><span class="dot" aria-hidden="true"></span><time datetime="2026-12-30">2026년 12월 30일 · 수요일</time></p>
+      </div>
+      <p class="ep-lead">호주와 카타르에서 보낸 날들을 한 편씩 옮겨 적은 이야기입니다. 오늘은 도하 금요일 아침 약속… ‘인샬라’ 한 마디에 두 시간이 사라졌던 그날을 꺼내 봅니다.</p>
+
+      <article class="ep-card" id="felix-episode-card" aria-label="Felix Episode EP03 — 인샬라, 내일!: 중동식 시간 감각">
+        <!-- v45 — 승인 영상 슬롯. data/felix-episodes.json 에 approved:true 인 편이 들어오면
+             JS 가 [data-episode-video] 를 열고 영상을 바인딩한다. 승인 전에는 hidden 그대로 (빈 박스·자리표시 없음). -->
+        <div class="ep-video-slot" data-episode-video hidden>
+          <div class="ep-video-top">
+            <span class="ep-video-badge" data-episode-video-badge>Felix Episode</span>
+            <span class="ep-video-meta" data-episode-video-meta></span>
+          </div>
+          <div class="ep-video-stage">
+            <video class="ep-video" id="felix-episode-video" controls playsinline preload="metadata" width="720" height="1280" aria-label="Felix Episode 영상">
+              <source id="felix-episode-video-src" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <header class="ep-story-head">
+          <p class="ep-ep">EP03 · 카타르 편</p>
+          <h3 class="ep-story-title" id="felix-episode-story-title">인샬라, 내일! — 중동식 시간 감각</h3>
+          <p class="ep-story-sub" lang="en">Inshallah, Tomorrow! — Middle Eastern Time</p>
+        </header>
+
+        <div class="ep-story">
+          <p class="ep-p">도하에 온 첫 주에 나는 동료들과 주말 약속을 잡았다. <strong>“Let’s meet for breakfast on Friday, inshallah”</strong> 하고 라시드가 말했고, 나는 고개를 끄덕였다. 금요일 아침 아홉 시. 나는 약속한 카페에 가서 두 시간을 앉아 있었다. 아무도 오지 않았다. 오후에 라시드에게 문자를 보내자 답장이 왔다. <strong>“Sorry, Felix. Tomorrow, inshallah!”</strong> … 그 ‘내일’이 또 이틀 뒤가 됐다.</p>
+          <p class="ep-p">나중에야 알았다. <strong>inshallah</strong>는 ‘신의 뜻이라면’이라는 뜻이지만, 일상에서는 미래의 일에 그냥 붙여 쓰는 말이다. 서류 처리, 회의 시작 시간, 택배 도착까지 전부 inshallah를 달고 다닌다. 그리고 그 말이 ‘된다면야 좋고’라는 여유가 돼서, 약속이 지켜지지 않아도 누구 하나 화내지 않는다. 한국에서라면 전화가 세 번은 왔을 일이다.</p>
+          <p class="ep-p">그렇게 사는 데는 리듬이 필요했다. 식당에서 자리가 나기를 기다리는 나에게 동료가 <strong>“Yalla, yalla, it’s fine”</strong> 하고 등을 톡 쳤고, 출발할 때는 기사가 <strong>“Yalla, get in!”</strong> 하고 문을 열어 줬다. 이 말이 그냥 ‘빨리’가 아니라 사람들의 기다림을 부드럽게 만드는 신호라는 걸 조금씩 느꼈다. 거리에서는 <strong>habibi</strong>가 쏟아졌다. 향료 가게 주인이 “Come in, habibi!” 하고 부르고, 택시 기사가 “Welcome, habibi” 하고 인사했다. 얼마 지나자 나도 “Shukran, habibi” 하고 답하게 됐다. 내가 ‘자기야’라고 부른 상대는 내 나이의 아들이나 다를 가게 주인이었다. 어쨌든 모두가 웃었다.</p>
+          <p class="ep-p">그 주말, 나는 동료들에게 <strong>“What time shall we meet on Friday?”</strong> 하고 물었다. 라시드가 <strong>“Ah, let’s play it by ear — we’ll see”</strong> 하고 대답했다. 이번엔 기다리지 않기로 했다. 금요일 열한 시에 전화를 걸어 “Yalla! Where are you?” 하고 물으니, <strong>“Five minutes, habibi, inshallah”</strong> … 실제로는 사십 분 만에 왔다.</p>
+          <p class="ep-p">그날 저녁 모두 모여 앉아 식사를 주문하자, 라시드가 <strong>“Mafi mushkila”</strong>를 세 번 연달아 말하고는 웃었다. 나는 ‘아직 주문도 안 했는데 뭐가 문제없다는 건지’ 궁금했지만 곧 알게 됐다. 그는 메뉴에 없는 메뉴를 시켰고, 가게 주인은 쿨하게 “Mafi mushkila”라고 답했다. 시간 약속도 마찬가지다. inshallah가 붙은 약속은 ‘될 수 있으면’의 여지를 남긴 약속이고, 사람들은 그 여지를 나쁘게 보지 않는다. 이 시간 감각을 게으름으로 읽으면 매일이 화가 되고, 리듬으로 읽으면 기다릴 줄 아는 법을 배우게 된다. … 다만 인샬라를 ‘내일 반드시’로 이해하면, 당신의 금요일 아침은 영원히 두 시간 일찍 시작된다. ㅋㅋ</p>
+        </div>
+
+        <div class="ep-expr" aria-label="오늘의 핵심 표현">
+          <p class="ep-expr-k">오늘의 핵심 표현</p>
+          <p class="ep-expr-term"><strong lang="en">Inshallah · Mafi mushkila</strong> <span class="ep-expr-alt" lang="en">(yalla · habibi · play it by ear)</span></p>
+          <p class="ep-expr-def">인샬라!(신의 뜻이라면) · 문제없어요! · 어서! · 자기야(친구야) · 그때그때 보아서 하다 — 아랍어 표현 콤보. inshallah는 ‘신의 뜻이라면’이지만 ‘되면 되고’의 여유이기도 해요!</p>
+        </div>
+
+        <!-- v55 — 좋아요 · 공유 (숫자 없음 · 집계는 관리자만) -->
+        <div class="react-bar" data-react role="group" data-react-item="felix-episode-ep03" aria-label="Felix Episode EP03 좋아요 · 공유하기">
+          <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
+          <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
+        </div>
+
+        <!-- v68 — 지난 에피소드 보기 (항상 펼침 · 제자리 교체 · data/felix-episodes.json) -->
+        <section class="ep-archive" id="felix-episode-archive" aria-labelledby="ep-archive-title">
+          <div class="ep-arch-head">
+            <div class="ep-arch-head-l">
+              <span class="ep-arch-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"></rect><path d="M10 9.3l5 2.7-5 2.7z" fill="currentColor" stroke="none"></path></svg></span>
+              <h4 class="ep-arch-title" id="ep-archive-title">지난 에피소드 보기</h4>
+            </div>
+            <span class="ep-arch-count" data-ep-count>총 3편</span>
+          </div>
+          <div class="ep-arch-list" role="group" aria-label="에피소드 선택" data-ep-archive>
+            <button type="button" class="ep-arch-btn is-active" data-ep-id="ep03" aria-pressed="true" aria-current="true" aria-label="EP03 · 카타르 편 — 인샬라, 내일! — 중동식 시간 감각 · 2026년 12월 30일 · 수요일">
+              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep03.webp?v=69" alt="EP03 인샬라, 내일! — 중동식 시간 감각 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
+              <span class="ep-arch-body">
+                <span class="ep-arch-top"><span class="ep-arch-no">EP03 · 카타르 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
+                <span class="ep-arch-t">인샬라, 내일! — 중동식 시간 감각</span>
+                <span class="ep-arch-s" lang="en">Inshallah · Mafi mushkila</span>
+              </span>
+            </button>
+            <button type="button" class="ep-arch-btn" data-ep-id="ep02" aria-pressed="false" aria-label="EP02 · 호주 편 — 브리즈번 상륙 — 호주 억양 충격 · 2026년 12월 29일 · 화요일">
+              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep02.webp?v=63" alt="EP02 브리즈번 상륙 — 호주 억양 충격 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
+              <span class="ep-arch-body">
+                <span class="ep-arch-top"><span class="ep-arch-no">EP02 · 호주 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
+                <span class="ep-arch-t">브리즈번 상륙 — 호주 억양 충격</span>
+                <span class="ep-arch-s" lang="en">G&#x27;day · No worries</span>
+              </span>
+            </button>
+            <button type="button" class="ep-arch-btn" data-ep-id="ep01" aria-pressed="false" aria-label="EP01 · 카타르 편 — 수수께끼의 인도식 고개 까딱임 · 2026년 12월 27일 · 일요일">
+              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep01.webp?v=58" alt="EP01 수수께끼의 인도식 고개 까딱임 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
+              <span class="ep-arch-body">
+                <span class="ep-arch-top"><span class="ep-arch-no">EP01 · 카타르 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
+                <span class="ep-arch-t">수수께끼의 인도식 고개 까딱임</span>
+                <span class="ep-arch-s" lang="en">Indian head bobble</span>
+              </span>
+            </button>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+  <!-- FELIX-EPISODE:END -->
 
   <!-- ============ TODAY'S STREET ENGLISH (refreshed daily) ============ -->
   <section class="today-band" id="today" aria-labelledby="today-title" data-panel-for="daily" data-panel-id="today" hidden>
@@ -10748,7 +10748,7 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
     var avg = doc.querySelector('.soomgo-avg');
     if (total) setHint('community', '실제 후기 ' + clean(total.textContent) + '개 · ★' + (avg ? clean(avg.textContent) : '4.9'));
     var expr = doc.querySelector('#today .today-expr');
-    if (expr) setHint('daily', 'Felix Episode · 1분귀트임 · ' + clean(expr.textContent) + ' · 1분퀴즈');
+    if (expr) setHint('daily', '1분귀트임 · Felix Episode · ' + clean(expr.textContent) + ' · 1분퀴즈');
     var nCards = doc.querySelectorAll('#news .news-card').length;
     var nTime = doc.querySelector('#news-section .sec-kicker time');
     var tko = doc.querySelector('#trend .trend-title-ko');
