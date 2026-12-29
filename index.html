@@ -4477,6 +4477,87 @@ body.bgm-hidden #bgm-toggle {
 .tm-learned-exko { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); word-break: keep-all; }
 /* === v67:END === */
 
+/* === v68:START === */
+/* ==========================================================================
+   v68 — Felix Episode '지난 에피소드 보기'  (2026-12-29 · Felix #14885 "지난에피소드 보기도 만들어 잘 보이게")
+   ① #felix-episode-card 맨 아래(좋아요·공유 아래) 항상 펼쳐진 아카이브 패널 — 접힘·숨김 없음
+   ② 9:16 포스터 썸네일 + EP 배지 + 제목 + 핵심 표현 + '현재 보는 중' (활성 카드 더스티 블루 테두리)
+   ③ 모바일 1열 → 560px 이상 2열 그리드 · 아이보리/네이비/더스티 블루 · 다크 모드 대응
+   ========================================================================== */
+.ep-archive {
+  --ep-arch-panel: #EEF3F8; --ep-arch-card: #FFFDF9; --ep-arch-ring: rgba(63, 98, 130, .13);
+  display: grid; gap: 11px; min-width: 0;
+  padding: 13px 12px 12px; border-radius: 17px;
+  background: var(--ep-arch-panel); border: 1px solid var(--ep-blue-line);
+}
+@media (prefers-color-scheme: dark) {
+  .ep-archive { --ep-arch-panel: rgba(143, 180, 214, .075); --ep-arch-card: #12253C; --ep-arch-ring: rgba(143, 180, 214, .16); }
+}
+:root[data-theme="dark"] .ep-archive { --ep-arch-panel: rgba(143, 180, 214, .075); --ep-arch-card: #12253C; --ep-arch-ring: rgba(143, 180, 214, .16); }
+.ep-arch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; min-width: 0; }
+.ep-arch-head-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ep-arch-ico {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border-radius: 10px; background: var(--paper); border: 1px solid var(--ep-blue-line); color: var(--ep-blue);
+}
+.ep-arch-title { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 17.5px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); word-break: keep-all; }
+.ep-arch-count {
+  flex: none; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--ep-blue-line); color: var(--ep-blue);
+  font-size: 11.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.55; white-space: nowrap;
+}
+.ep-arch-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+@media (min-width: 560px) { .ep-arch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.ep-arch-btn {
+  appearance: none; -webkit-appearance: none; position: relative; margin: 0; width: 100%; min-width: 0;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 8px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--ep-arch-card); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out, transform 100ms ease-out;
+}
+.ep-arch-btn:hover { border-color: var(--rule-strong); }
+.ep-arch-btn.is-active:hover { border-color: var(--ep-blue); }
+.ep-arch-btn:active { transform: scale(.985); }
+.ep-arch-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ep-arch-btn.is-active {
+  border-color: var(--ep-blue); background: var(--ep-blue-bg);
+  box-shadow: inset 0 0 0 1px var(--ep-blue), 0 6px 14px var(--ep-arch-ring);
+}
+.ep-arch-thumb {
+  display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 9px;
+  background: var(--ep-stage); box-shadow: 0 3px 8px rgba(23, 38, 60, .18);
+}
+.ep-arch-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-color-scheme: dark) { .ep-arch-thumb { box-shadow: none; } }
+:root[data-theme="dark"] .ep-arch-thumb { box-shadow: none; }
+.ep-arch-body { display: grid; gap: 3px; min-width: 0; align-content: center; }
+.ep-arch-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; min-width: 0; }
+.ep-arch-no {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--ep-blue-line); background: var(--paper); color: var(--ep-blue);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.7; white-space: nowrap;
+}
+.ep-arch-btn.is-active .ep-arch-no { background: var(--ep-blue); border-color: var(--ep-blue); color: var(--paper); }
+.ep-arch-cur {
+  display: none; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-size: 10px; font-weight: 800; letter-spacing: .01em; line-height: 1.8; white-space: nowrap;
+}
+.ep-arch-cur::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex: none; }
+.ep-arch-btn.is-active .ep-arch-cur { display: inline-flex; }
+.ep-arch-t { display: block; font-family: var(--serif); font-weight: 800; font-size: 14px; line-height: 1.4; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+.ep-arch-s { display: block; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 12.5px; line-height: 1.4; color: var(--ep-blue); overflow-wrap: break-word; }
+@media (max-width: 420px) {
+  .ep-archive { padding: 12px 10px 10px; border-radius: 15px; }
+  .ep-arch-title { font-size: 16.5px; }
+  .ep-arch-btn { grid-template-columns: 52px minmax(0, 1fr); gap: 9px; padding: 7px; border-radius: 13px; }
+  .ep-arch-t { font-size: 13.5px; }
+  .ep-arch-s { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ep-arch-btn { transition: none; } }
+/* === v68:END === */
+
 </style>
 </head>
 <body>
@@ -5072,7 +5153,8 @@ body.bgm-hidden #bgm-toggle {
   <!-- ============ FELIX EPISODE — 오늘도 10분! 코너 1 (v45 · v47 EP01부터 매일 순서대로) ============ -->
   <!-- FELIX-EPISODE:START -->
   <!-- v47 번호 규칙 (#9830): 게시하는 날마다 EP01 → EP02 → EP03 … 한 편씩 순서대로 (다음 편 = EP03 · data/felix-episodes.json 에는 승인된 편만).
-       본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다. -->
+       본문을 다음 편으로 교체할 때는 .ep-ep 배지의 EP 번호(+1)와 이 주석을 함께 올린다.
+       v68 — 카드 맨 아래 '지난 에피소드 보기' 아카이브(EP02·EP01)에서 지난 편을 제자리에서 다시 본다. -->
   <section class="section ep-band" id="felix-episode" aria-labelledby="felix-episode-title" data-panel-for="daily" data-panel-id="felix-episode">
     <div class="wrap">
       <div class="ep-head">
@@ -5126,6 +5208,35 @@ body.bgm-hidden #bgm-toggle {
           <button type="button" class="react-btn react-like" data-react-like aria-pressed="false" aria-label="좋아요"><span class="react-ico" aria-hidden="true">♡</span> <span class="react-txt">좋아요</span></button>
           <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
         </div>
+
+        <!-- v68 — 지난 에피소드 보기 (항상 펼침 · 제자리 교체 · data/felix-episodes.json) -->
+        <section class="ep-archive" id="felix-episode-archive" aria-labelledby="ep-archive-title">
+          <div class="ep-arch-head">
+            <div class="ep-arch-head-l">
+              <span class="ep-arch-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"></rect><path d="M10 9.3l5 2.7-5 2.7z" fill="currentColor" stroke="none"></path></svg></span>
+              <h4 class="ep-arch-title" id="ep-archive-title">지난 에피소드 보기</h4>
+            </div>
+            <span class="ep-arch-count" data-ep-count>총 2편</span>
+          </div>
+          <div class="ep-arch-list" role="group" aria-label="에피소드 선택" data-ep-archive>
+            <button type="button" class="ep-arch-btn is-active" data-ep-id="ep02" aria-pressed="true" aria-current="true" aria-label="EP02 · 호주 편 — 브리즈번 상륙 — 호주 억양 충격 · 2026년 12월 29일 · 화요일">
+              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep02.webp?v=63" alt="EP02 브리즈번 상륙 — 호주 억양 충격 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
+              <span class="ep-arch-body">
+                <span class="ep-arch-top"><span class="ep-arch-no">EP02 · 호주 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
+                <span class="ep-arch-t">브리즈번 상륙 — 호주 억양 충격</span>
+                <span class="ep-arch-s" lang="en">G&#x27;day · No worries</span>
+              </span>
+            </button>
+            <button type="button" class="ep-arch-btn" data-ep-id="ep01" aria-pressed="false" aria-label="EP01 · 카타르 편 — 수수께끼의 인도식 고개 까딱임 · 2026년 12월 27일 · 일요일">
+              <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep01.webp?v=58" alt="EP01 수수께끼의 인도식 고개 까딱임 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
+              <span class="ep-arch-body">
+                <span class="ep-arch-top"><span class="ep-arch-no">EP01 · 카타르 편</span><span class="ep-arch-cur">현재 보는 중</span></span>
+                <span class="ep-arch-t">수수께끼의 인도식 고개 까딱임</span>
+                <span class="ep-arch-s" lang="en">Indian head bobble</span>
+              </span>
+            </button>
+          </div>
+        </section>
       </article>
     </div>
   </section>
@@ -12841,5 +12952,166 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 </script>
 
 <!-- v61:JS:END -->
+<!-- v68:JS:START -->
+<script>
+/* v68 — Felix Episode 지난 에피소드 보기 (아카이브 · 제자리 교체)
+   · data/felix-episodes.json 의 승인 편 전체(epNo 내림차순)로 #felix-episode-archive 카드 목록을 그린다.
+   · 기본 = 최신 편(EP02). 카드를 누르면 영상·포스터·배지·제목·본문 전체·핵심 표현·좋아요 bar(item_id)를
+     제자리에서 바꾸고 #felix-episode-card 맨 위로 부드럽게 스크롤한다.
+   · 스토리 본문은 JSON 의 storyParagraphs(원문 HTML)를 그대로 넣는다 — 요약·변형 없음.
+   · JSON 을 못 불러오면 정적 HTML(EP02 + EP01 카드)만으로 그대로 보인다. */
+(function () {
+  'use strict';
+  var doc = document;
+  var DATA_URL = 'data/felix-episodes.json';
+  var list = null;
+  var activeId = '';
+
+  function pad2(n) { n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
+  function codeOf(ep) { return 'EP' + pad2(ep.epNo); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ymdKst() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+  }
+  function card() { return doc.getElementById('felix-episode-card'); }
+  function archiveBox() { return doc.querySelector('#felix-episode [data-ep-archive]'); }
+  function currentCode() {
+    var el = doc.querySelector('#felix-episode .ep-ep');
+    var m = el ? /EP(\d+)/.exec(el.textContent || '') : null;
+    return m ? 'EP' + (m[1].length < 2 ? '0' + m[1] : m[1]) : '';
+  }
+  function findById(id) {
+    for (var i = 0; list && i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function findByCode(code) {
+    for (var i = 0; list && i < list.length; i++) if (codeOf(list[i]) === code) return list[i];
+    return null;
+  }
+  function listHtml() {
+    return (list || []).map(function (ep) {
+      var code = codeOf(ep);
+      var on = ep.id === activeId;
+      var aria = (ep.badge || code) + ' — ' + (ep.titleKo || '') + (ep.dateLabel ? ' · ' + ep.dateLabel : '');
+      return '<button type="button" class="ep-arch-btn' + (on ? ' is-active' : '') + '" data-ep-id="' + esc(ep.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (on ? ' aria-current="true"' : '') + ' aria-label="' + esc(aria) + '">'
+        + '<span class="ep-arch-thumb"><img src="' + esc(ep.posterSrc || '') + '" alt="' + esc(code + ' ' + (ep.titleKo || '') + ' 포스터') + '" width="720" height="1280" loading="lazy" decoding="async"></span>'
+        + '<span class="ep-arch-body">'
+        + '<span class="ep-arch-top"><span class="ep-arch-no">' + esc(ep.badge || code) + '</span><span class="ep-arch-cur">현재 보는 중</span></span>'
+        + '<span class="ep-arch-t">' + esc(ep.titleKo || '') + '</span>'
+        + '<span class="ep-arch-s" lang="en">' + esc(ep.expression || ep.exprTerm || '') + '</span>'
+        + '</span></button>';
+    }).join('');
+  }
+  function paintArchive() {
+    var box = archiveBox();
+    if (!box || !list || !list.length) return;
+    box.innerHTML = listHtml();
+    var cnt = doc.querySelector('#felix-episode [data-ep-count]');
+    if (cnt) cnt.textContent = '총 ' + list.length + '편';
+  }
+  function syncButtons() {
+    Array.prototype.forEach.call(doc.querySelectorAll('#felix-episode .ep-arch-btn'), function (b) {
+      var on = b.getAttribute('data-ep-id') === activeId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function apply(ep, opts) {
+    var c = card();
+    if (!c || !ep) return;
+    opts = opts || {};
+    var code = codeOf(ep);
+    var slot = c.querySelector('[data-episode-video]');
+    var video = doc.getElementById('felix-episode-video');
+    var src = doc.getElementById('felix-episode-video-src');
+    var badge = slot ? slot.querySelector('[data-episode-video-badge]') : null;
+    var meta = slot ? slot.querySelector('[data-episode-video-meta]') : null;
+
+    if (video) {
+      try { video.pause(); } catch (e0) {}
+      if (opts.reset) { try { video.currentTime = 0; } catch (e1) {} }
+      video.setAttribute('poster', ep.posterSrc || '');
+      video.setAttribute('aria-label', code + ' · ' + (ep.titleKo || 'Felix Episode') + ' — Felix Episode 영상');
+    }
+    if (badge) badge.textContent = 'Felix Episode · ' + code;
+    if (meta) meta.textContent = ep.titleKo || '';
+    if (src && src.getAttribute('src') !== ep.videoSrc) {
+      src.setAttribute('src', ep.videoSrc);
+      src.setAttribute('type', 'video/mp4');
+      try { if (video) video.load(); } catch (e2) {}
+    }
+    if (slot) slot.hidden = false;
+
+    var epEl = c.querySelector('.ep-ep');
+    if (epEl) epEl.textContent = ep.badge || code;
+    var titleEl = c.querySelector('.ep-story-title');
+    if (titleEl) titleEl.textContent = ep.titleKo || '';
+    var subEl = c.querySelector('.ep-story-sub');
+    if (subEl) subEl.textContent = ep.titleEn || '';
+    var story = c.querySelector('.ep-story');
+    if (story) {
+      story.innerHTML = (ep.storyParagraphs || []).map(function (p) { return '<p class="ep-p">' + p + '</p>'; }).join('');
+    }
+    var term = c.querySelector('.ep-expr-term');
+    if (term) {
+      var alt = ep.exprAlt ? ' <span class="ep-expr-alt" lang="en">' + esc(ep.exprAlt) + '</span>' : '';
+      term.innerHTML = '<strong lang="en">' + esc(ep.exprTerm || ep.expression || '') + '</strong>' + alt;
+    }
+    var def = c.querySelector('.ep-expr-def');
+    if (def) def.textContent = ep.exprDef || '';
+    if (ep.ariaLabel) c.setAttribute('aria-label', ep.ariaLabel);
+
+    var bar = c.querySelector('.react-bar[data-react]');
+    if (bar) {
+      bar.setAttribute('data-react-item', ep.reactItem || ('felix-episode-' + code.toLowerCase()));
+      bar.setAttribute('aria-label', 'Felix Episode ' + code + ' 좋아요 · 공유하기');
+    }
+    activeId = ep.id;
+    syncButtons();
+    try { doc.dispatchEvent(new CustomEvent('felix:archive', { detail: { section: 'felix-episode', id: ep.id } })); } catch (e3) {}
+    if (opts.scroll) {
+      try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e4) { c.scrollIntoView(); }
+    }
+  }
+  function boot() {
+    if (typeof fetch !== 'function') return;
+    fetch(DATA_URL + '?d=' + ymdKst(), { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) {
+        var arr = Array.isArray(data) ? data : (data && Array.isArray(data.episodes) ? data.episodes : []);
+        arr = arr.filter(function (ep) { return ep && ep.approved === true && ep.videoSrc && ep.titleKo; });
+        if (!arr.length) return;
+        arr.sort(function (a, b) { return (Number(b.epNo) || 0) - (Number(a.epNo) || 0); });
+        list = arr;
+        var cur = findByCode(currentCode()) || arr[0];
+        activeId = cur.id;
+        paintArchive();
+        syncButtons();
+      })
+      .catch(function () { /* JSON 이 없으면 정적 HTML 카드 그대로 */ });
+  }
+  doc.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#felix-episode .ep-arch-btn') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-ep-id');
+    if (!id || id === activeId) return;
+    var ep = findById(id);
+    if (ep) apply(ep, { reset: true, scroll: true });
+  });
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script>
+<!-- v68:JS:END -->
 </body>
 </html>
