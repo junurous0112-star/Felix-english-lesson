@@ -1,5 +1,69 @@
 [
  {
+  "id": "ep04",
+  "epNo": 4,
+  "date": "2026-12-31",
+  "titleKo": "지각 식당",
+  "speakers": [
+   "DANNY",
+   "KATE"
+  ],
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep04.mp4?v=73",
+  "posterSrc": "assets/video/1min-guitim-ep04.webp?v=73",
+  "lines": [
+   {
+    "speaker": "DANNY",
+    "en": "Hey! Sorry I’m late, my bad!",
+    "ko": "야! 늦어서 미안, 내 잘못이야!",
+    "slang": [
+     "my bad"
+    ]
+   },
+   {
+    "speaker": "KATE",
+    "en": "Don’t talk yet. I’m officially hangry.",
+    "ko": "아직 말 하지 마. 난 공식적으로 배고파서 예민해!",
+    "slang": [
+     "hangry"
+    ]
+   },
+   {
+    "speaker": "DANNY",
+    "en": "Whoa, let’s order fries right now.",
+    "ko": "오, 일단 감자튀김부터 시키자, 바로!",
+    "slang": []
+   },
+   {
+    "speaker": "KATE",
+    "en": "Good call. Fries save friendships.",
+    "ko": "좋은 생각이야. 감자튀김은 우정을 구하지.",
+    "slang": []
+   }
+  ],
+  "expressions": [
+   {
+    "term": "hangry",
+    "color": "coral",
+    "enDef": "bad-tempered or angry because you are hungry",
+    "koDef": "배고파서 예민한, 배고파서 화가 난",
+    "nuance": "hungry(배고픈)와 angry(화난)를 합친 말이에요. 배가 고파서 누가 말만 걸어도 화낼 것 같은 상태를 웃기게 표현할 때 써요. “I’m officially hangry.”는 ‘나 지금 공식적으로 배고파서 예민해’라는 뜻으로, 친구끼리 장난스럽게 자주 던지는 말이에요.",
+    "exEn": "Feed me soon — I get hangry after five.",
+    "exKo": "빨리 밥 줘 — 다섯 시만 넘으면 배고파서 예민해져."
+   },
+   {
+    "term": "my bad",
+    "color": "blue",
+    "enDef": "my mistake; sorry about that",
+    "koDef": "내 실수야, 미안",
+    "nuance": "Sorry보다 훨씬 가볍게, 친구끼리 사과할 때 써요. 큰 잘못보다 ‘아, 내가 그랬네’ 정도의 느낌이에요.",
+    "exEn": "Oops, my bad — I sent it to the wrong group chat.",
+    "exKo": "앗, 내 실수야 — 잘못된 단체방에 보냈어."
+   }
+  ],
+  "speakPrompt": "당신이 ‘hangry’해질 때, “Sorry, my bad!”보다 먼저 필요한 음식은 뭐예요? 또 늦어서 ‘my bad’라고 말한 적이 있다면, 그때 친구 반응은 어땠나요?"
+ },
+ {
   "id": "ep03",
   "epNo": 3,
   "date": "2026-12-30",
