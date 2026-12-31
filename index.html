@@ -4494,7 +4494,7 @@ body.bgm-hidden #bgm-toggle {
    ========================================================================== */
 .ep-archive {
   --ep-arch-panel: #EEF3F8; --ep-arch-card: #FFFDF9; --ep-arch-ring: rgba(63, 98, 130, .13);
-  display: grid; gap: 11px; min-width: 0;
+  min-width: 0;
   padding: 13px 12px 12px; border-radius: 17px;
   background: var(--ep-arch-panel); border: 1px solid var(--ep-blue-line);
 }
@@ -4565,6 +4565,64 @@ body.bgm-hidden #bgm-toggle {
 }
 @media (prefers-reduced-motion: reduce) { .ep-arch-btn { transition: none; } }
 /* === v68:END === */
+
+/* === v77:START === */
+/* ==========================================================================
+   v77 — ① 수업 소개 영상 카드: 공지·소개(#route-info) 맨 위 · pill 아래 · #notice-section 위
+            합본 영상(토익 990 vs 커피 주문 → 영상 브로셔 v2 교재 포함 · 65.97초) 클릭 재생
+            poster assets/video/felix-intro-combined-v77.webp · 오픈카톡 CTA 없음 · 자동재생 없음
+        ② Felix Episode #felix-episode-archive — 접이식 <details> (기본 접힘 · 총 N편 + chevron)
+   ========================================================================== */
+.home-intro-band { padding-block: clamp(12px, 2vw, 20px) clamp(6px, 1.2vw, 12px); }
+.hi-card {
+  --hi-stage: #17263C;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0;
+  padding: clamp(15px, 2.4vw, 24px); border-radius: 22px;
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--slate);
+  box-shadow: var(--shadow-card);
+}
+.hi-copy { min-width: 0; }
+.hi-kicker {
+  margin: 0; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  background: var(--tint); color: var(--slate); font-size: 12px; font-weight: 800; letter-spacing: .01em; line-height: 1.5;
+}
+.hi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--new, var(--coral)); flex: none; }
+.hi-title { margin: 10px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.hi-desc { margin: 8px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--quiet); word-break: keep-all; }
+.hi-stage { width: min(100%, 268px); margin-inline: auto; border-radius: 18px; overflow: hidden; background: var(--hi-stage); box-shadow: 0 12px 28px rgba(23, 38, 60, .20); }
+.hi-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--hi-stage); }
+@media (min-width: 760px) {
+  .hi-card { grid-template-columns: minmax(0, 1fr) 268px; gap: 28px; padding: clamp(20px, 2.4vw, 28px) clamp(24px, 3vw, 34px); }
+  .hi-stage { margin-inline: 0 auto; }
+}
+@media (prefers-color-scheme: dark) { .hi-card { --hi-stage: #0C1726; } .hi-stage { box-shadow: none; } }
+:root[data-theme="dark"] .hi-card { --hi-stage: #0C1726; }
+:root[data-theme="dark"] .hi-stage { box-shadow: none; }
+
+/* ② 지난 에피소드 보기 — 접이식(기본 접힘) */
+details.ep-archive { display: block; }
+details.ep-archive > summary.ep-arch-head {
+  list-style: none; cursor: pointer; min-height: 40px; border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+details.ep-archive > summary.ep-arch-head::-webkit-details-marker { display: none; }
+details.ep-archive > summary.ep-arch-head:hover .ep-arch-title { color: var(--ep-blue); }
+details.ep-archive > summary.ep-arch-head:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ep-arch-side { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+.ep-arch-chev {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--ep-blue-line); color: var(--ep-blue);
+  transition: transform 170ms ease-out;
+}
+.ep-arch-chev svg { width: 14px; height: 14px; }
+details.ep-archive[open] .ep-arch-chev { transform: rotate(180deg); }
+details.ep-archive[open] .ep-arch-list { margin-top: 11px; animation: ep-arch-reveal 220ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes ep-arch-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  details.ep-archive[open] .ep-arch-list { animation: none; }
+  .ep-arch-chev { transition: none; }
+}
+/* === v77:END === */
 
 </style>
 </head>
@@ -4769,6 +4827,29 @@ body.bgm-hidden #bgm-toggle {
         <a class="route-pill" href="#about" data-section="about" data-nav-for="info">강사소개</a>
       </div>
     </nav>
+
+  <!-- ============ 수업 소개 영상 (v77 · Felix "공지사항에 올리자. 공지사항 들어가면 바로 나올수있게 영상으로") ============
+       공지·소개(#route-info) 맨 위 · pill 아래 · #notice-section 위 — 탭을 열면 첫 화면에 바로 보인다.
+       합본: 토익 990 vs 커피 주문(앞 31.30초 · 중복 엔딩 브랜드 카드 컷) + 영상 브로셔 v2 교재 포함(35초 전체)
+             → 0.35초 크로스페이드 · 65.97초 · 1080p 마스터는 downloads/Felix_English_홍보합본_토익990_브로셔v2_1080p.mp4.
+       자동재생 없음(클릭 재생) · 오픈카톡 CTA 없음 · poster = 토익 990 커피주문 썸네일. -->
+  <section class="home-intro-band" id="home-intro-video" aria-labelledby="home-intro-title">
+    <div class="wrap">
+      <div class="hi-card">
+        <div class="hi-copy">
+          <p class="hi-kicker"><span class="hi-dot" aria-hidden="true"></span>Felix English · 수업 소개</p>
+          <h2 class="hi-title" id="home-intro-title">1분 만에 보는 Felix English &amp; 직접 만든 교재</h2>
+          <p class="hi-desc">토익 990점도 막히는 진짜 영어, 4가지 학습 원리와 실제 교재로 해결합니다.</p>
+        </div>
+        <div class="hi-stage">
+          <video class="hi-video" id="home-intro-video-el" controls playsinline preload="metadata" poster="assets/video/felix-intro-combined-v77.webp?v=77" width="720" height="1280" aria-label="Felix English 수업 소개 영상 — 토익 990점 커피 주문 에피소드와 직접 만든 교재 소개 (약 1분)">
+            <source src="assets/video/felix-intro-combined-v77.mp4?v=77" type="video/mp4">
+            브라우저가 영상을 재생하지 못하면 <a href="assets/video/felix-intro-combined-v77.mp4?v=77">수업 소개 영상(MP4)</a>을 내려받아 보세요.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ NOTICE — 공지사항 전용 코너 (v18) ============ -->
   <section class="section" id="notice-section" aria-labelledby="notice-title" data-panel-for="info" data-panel-id="notice">
@@ -5357,15 +5438,18 @@ body.bgm-hidden #bgm-toggle {
           <button type="button" class="react-btn react-share" data-react-share aria-label="공유하기"><span class="react-ico" aria-hidden="true">↗</span> <span class="react-txt">공유</span></button>
         </div>
 
-        <!-- v68 — 지난 에피소드 보기 (항상 펼침 · 제자리 교체 · data/felix-episodes.json) -->
-        <section class="ep-archive" id="felix-episode-archive" aria-labelledby="ep-archive-title">
-          <div class="ep-arch-head">
-            <div class="ep-arch-head-l">
+        <!-- v68 · v77 — 지난 에피소드 보기 (접이식 <details> · 기본 접힘 · 제자리 교체 · data/felix-episodes.json) -->
+        <details class="ep-archive" id="felix-episode-archive" aria-labelledby="ep-archive-title">
+          <summary class="ep-arch-head">
+            <span class="ep-arch-head-l">
               <span class="ep-arch-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"></rect><path d="M10 9.3l5 2.7-5 2.7z" fill="currentColor" stroke="none"></path></svg></span>
-              <h4 class="ep-arch-title" id="ep-archive-title">지난 에피소드 보기</h4>
-            </div>
-            <span class="ep-arch-count" data-ep-count>총 5편</span>
-          </div>
+              <span class="ep-arch-title" id="ep-archive-title">지난 에피소드 보기</span>
+            </span>
+            <span class="ep-arch-side">
+              <span class="ep-arch-count" data-ep-count>총 5편</span>
+              <span class="ep-arch-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+            </span>
+          </summary>
           <div class="ep-arch-list" role="group" aria-label="에피소드 선택" data-ep-archive>
             <button type="button" class="ep-arch-btn is-active" data-ep-id="ep05" aria-pressed="true" aria-current="true" aria-label="EP05 · 카타르 편 — 남아시아 이메일 클래식 · 2027년 1월 1일 · 금요일">
               <span class="ep-arch-thumb"><img src="assets/video/felix-episode-ep05.webp?v=74" alt="EP05 남아시아 이메일 클래식 포스터" width="720" height="1280" loading="lazy" decoding="async"></span>
@@ -5408,7 +5492,7 @@ body.bgm-hidden #bgm-toggle {
               </span>
             </button>
           </div>
-        </section>
+        </details>
       </article>
     </div>
   </section>
