@@ -1,5 +1,36 @@
 [
   {
+    "id": "ep05",
+    "epNo": 5,
+    "approved": true,
+    "badge": "EP05 · 카타르 편",
+    "region": "카타르 편",
+    "titleKo": "남아시아 이메일 클래식",
+    "titleEn": "South Asian Email Classics",
+    "expression": "Kindly · Please advise · Out of station",
+    "teaser": "도하 본사, ‘kindly’와 ‘please advise’가 가득한 팀장의 이메일 앞에서 삼십 분을 씨름하고 ‘a bit bare’라는 평을 들었던 그날을 꺼내 봅니다.",
+    "duration": 29.9167,
+    "durationLabel": "0:29",
+    "date": "2027-01-01",
+    "dateLabel": "2027년 1월 1일 · 금요일",
+    "videoSrc": "assets/video/felix-episode-ep05.mp4?v=74",
+    "posterSrc": "assets/video/felix-episode-ep05.webp?v=74",
+    "reactItem": "felix-episode-ep05",
+    "ariaLabel": "Felix Episode EP05 — 남아시아 이메일 클래식",
+    "exprTerm": "Kindly · Please advise · Out of station",
+    "exprAlt": "(a bit bare · as discussed · do the needful)",
+    "exprDef": "공손한 부탁! · 알려 주세요! · 출장 중! · 좀 밋밋한 · 논의한 대로 — 남아시아 이메일 표현 콤보. kindly는 ‘친절하게’가 아니라 ‘부디’라는 공손한 부탁이고, please advise는 ‘어떻게 할지 알려 주세요’, out of station은 ‘역 밖’이 아니라 ‘출장 중’이에요!",
+    "storyParagraphs": [
+      "도하 본사에서 일한 지 얼마 안 됐을 때, 나는 인도인 팀장 라제시에게서 이런 이메일을 받았다. <strong>“Kindly find the attached report and do the needful. Please advise if anything is not up to the mark.”</strong> 나는 ‘up to the mark’라는 말을 몰라서, 보고서의 표시(mark)를 찾아 헤맸다. ... 표시는 없었다. 대신 보고서 구석에 벤치마크가 하나 빠져 있었다. 그게 ‘기준에 못 미치는’ 부분이었다.",
+      "첫 회신을 보내기까지 나는 삼십 분이 걸렸다. <strong>“Dear Rajesh, Here is the file. I will check it.”</strong> 이게 전부였다. 그런데 점심시간에 라제시가 내 자리로 와서, 웃으면서 말했다. <strong>“Felix, your email is a bit... bare. Next time, add kindly and please advise. Then I know you’re on the same page.”</strong> 나는 고개를 끄덕였다. 이메일에도 예절의 형식이 있다는 걸 그날 처음 알았다.",
+      "그 뒤로 우리 팀 이메일을 자세히 읽어 보았다. <strong>“Kindly revert,” “Please do the needful,” “as discussed, kindly see attached.”</strong> 다섯 줄짜리 메일에도 kindly가 두 번, please가 세 번 들어갔다. 나는 ‘이렇게까지 공손할 필요가 있나’ 싶었지만, 한 주만 지켜보니 이 메일들은 서로의 감정을 상하게 하지 않는 완충 장치였다. 일이 늦어도 화를 내지 않고, 다시 부탁하기가 어렵지 않게 하는.",
+      "입사 넉 달째 되던 날, 담당자가 자리에 없다는 메일을 받았다. <strong>“Mr. Rahman is out of station until Monday. Kindly contact Ms. D’Souza.”</strong> 나는 ‘out of station’을 ‘역 밖으로 나갔다’로 읽고, 혹시 기차역에 있나 하고 찾을 뻔했다. ... 곧 알았다. 인도에서 station은 ‘역’이 아니라 ‘근무지’이기도 하다는 걸. 그 사람은 출장 중이었다.",
+      "그해 말, 나는 결산 보고서를 보내며 드디어 제대로 된 이메일을 써 보았다. <strong>“Dear Rajesh, As discussed, please find the summary attached. Kindly review and advise if it is up to the mark.”</strong> 답장이 왔다. <strong>“Very good, Felix! Basis (see attached) is also noted.”</strong> ... 나는 그 답장을 삼 일 동안 열어 보았다. ‘<strong>As discussed</strong>’라는 문구 하나에 괜히 뿌듯했기 때문이다."
+    ],
+    "ep": "EP05",
+    "unit": 18
+  },
+  {
     "id": "ep04",
     "epNo": 4,
     "approved": true,

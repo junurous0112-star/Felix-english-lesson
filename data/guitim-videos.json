@@ -1,5 +1,69 @@
 [
  {
+  "id": "ep05",
+  "epNo": 5,
+  "date": "2027-01-01",
+  "titleKo": "금요일 퇴근",
+  "speakers": [
+   "NOAH",
+   "BEN"
+  ],
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep05.mp4?v=74",
+  "posterSrc": "assets/video/1min-guitim-ep05.webp?v=74",
+  "lines": [
+   {
+    "speaker": "NOAH",
+    "en": "Almost five! Ready to wrap up?",
+    "ko": "거의 다섯 시야! 마무리할 준비 됐어?",
+    "slang": [
+     "wrap up"
+    ]
+   },
+   {
+    "speaker": "BEN",
+    "en": "I’ve been ready since noon. Let’s bounce.",
+    "ko": "난 정오부터 준비됐어. 이제 뜨자.",
+    "slang": [
+     "bounce"
+    ]
+   },
+   {
+    "speaker": "NOAH",
+    "en": "Wait, pizza first or straight home?",
+    "ko": "잠깐, 피자 먼저? 아니면 바로 집에?",
+    "slang": []
+   },
+   {
+    "speaker": "BEN",
+    "en": "Pizza! I’m starving right now.",
+    "ko": "피자! 나 지금 배고파 죽겠어!",
+    "slang": []
+   }
+  ],
+  "expressions": [
+   {
+    "term": "bounce",
+    "color": "coral",
+    "enDef": "to leave a place, especially quickly or casually",
+    "koDef": "슬쩍 자리를 뜨다, 가다",
+    "nuance": "문을 열고 나가는 게 아니라 ‘이제 가자’를 가볍게 던지는 친구끼리의 말이에요. 금요일 퇴근길에 “Let’s bounce.”라고 하면 ‘이제 뜨자!’는 뜻이에요. 공처럼 튀어 오르는 뜻이 아니라, 자리를 ‘튀듯이’ 빠져나간다는 느낌이에요.",
+    "exEn": "This party is getting slow — ready to bounce?",
+    "exKo": "이 파티 좀 늘어지는데, 이제 갈까?"
+   },
+   {
+    "term": "wrap up",
+    "color": "blue",
+    "enDef": "to finish a job, meeting, or activity",
+    "koDef": "마무리하다",
+    "nuance": "일이나 회의를 ‘끝낸다’보다 부드럽게 말할 때 써요. 금요일 오후에 “Ready to wrap up?” 하면 ‘마무리할 준비 됐어?’란 뜻이에요.",
+    "exEn": "Let’s wrap up the meeting before lunch.",
+    "exKo": "점심 전에 회의 마무리하시죠."
+   }
+  ],
+  "speakPrompt": "금요일 퇴근길에 친구에게 “Let’s bounce!”라고 말해 본 적 있나요? 오늘 가장 먼저 wrap up하고 싶은 일은 뭐예요?"
+ },
+ {
   "id": "ep04",
   "epNo": 4,
   "date": "2026-12-31",
