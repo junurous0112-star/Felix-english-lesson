@@ -1,5 +1,36 @@
 [
   {
+    "id": "ep06",
+    "epNo": 6,
+    "approved": true,
+    "badge": "EP06 · 호주 편",
+    "region": "호주 편",
+    "titleKo": "첫 셰어하우스, 반쯤 엉망으로 시작하다",
+    "titleEn": "First Sharehouse & Homestay Chaos",
+    "expression": "Keen · Dodgy · Mate's rates",
+    "teaser": "브리즈번에서 두 번째 집을 구하던 날, ‘You keen?’ 한마디에 ‘I’m not keen, but I’m fine’이라고 답했던 셰어하우스 투어를 꺼내 봅니다.",
+    "duration": 27.4167,
+    "durationLabel": "0:27",
+    "date": "2027-01-02",
+    "dateLabel": "2027년 1월 2일 · 토요일",
+    "videoSrc": "assets/video/felix-episode-ep06.mp4?v=82",
+    "posterSrc": "assets/video/felix-episode-ep06.webp?v=82",
+    "reactItem": "felix-episode-ep06",
+    "ariaLabel": "Felix Episode EP06 — 첫 셰어하우스, 반쯤 엉망으로 시작하다",
+    "exprTerm": "Keen · Dodgy · Mate's rates",
+    "exprAlt": "(fair enough · heaps)",
+    "exprDef": "하고 싶은! · 엉성한! · 친구 가격! · 그렇겠네요 · 엄청 많이 — 호주 셰어하우스 표현 콤보. keen은 ‘예민한’이 아니라 ‘할 생각 있어요?’라는 물음이고, dodgy는 사람이면 미덥지 않고 물건이면 언제 고장 날지 모른다는 뜻, mate’s rates는 친한 친구에게만 주는 값이에요!",
+    "storyParagraphs": [
+      "브리즈번에서 두 번째 집을 구할 때였다. 첫 숙소가 너무 비싸서 일주일 만에 나와야 했고, 인터넷 광고에 올라온 셰어하우스를 보러 갔다. 문을 열어 준 건 나보다 서너 살 어려워 보이는 호주 녀석이었다. 녀석은 <strong>“You must be Felix. Come in, mate. You keen?”</strong>이라고 묻고는 내 대답도 듣기 전에 부엌으로 들어갔다. keen을 ‘예민한’으로만 알고 있던 나는 <strong>“I’m not keen, but I’m fine”</strong>이라고 답했다. 녀석이 잠깐 나를 보다가 <strong>“Fair enough”</strong> 하고 웃었다.",
+      "집은 생각보다 괜찮았다. 방도 밝고 부엌도 넓고, 거실에는 낡은 소파 하나가 외로이 놓여 있었다. 녀석은 부엌 서랍을 열어 보이며 <strong>“The washing machine is a bit dodgy, and the wifi drops heaps”</strong>라고 말했다. dodgy가 뭔지 몰라 나는 세탁기를 두드려 보았다. 녀석이 덧붙였다. <strong>“But there are heaps of cafés nearby. And I’m not a dodgy guy, I promise.”</strong>",
+      "방세 이야기가 나왔다. <strong>“Two hundred twenty a week. That’s already mate’s rates, by the way.”</strong> 이번에도 나는 그 말이 정확히 무슨 뜻인지 몰랐다. 친구 가격이라니, 나는 아직 이 집을 보러 온 사람일 뿐인데. 녀석은 <strong>“Like, a discount for a mate. You seem alright”</strong> 하고, 내 이름을 발음했다가 두 번이나 고쳐 불렀다.",
+      "계약서 같은 건 없었다. 녀석은 노트에 <strong>“$220 a week, bond $440”</strong>만 적어 넘겨주고는 <strong>“So... are you keen or not?”</strong> 하고 물었다. 나는 그동안의 모든 대화를 머릿속에서 빠르게 되감아 보았다. dodgy한 세탁기, heaps한 와이파이, mate’s rates, 그리고 아까 내가 무슨 말을 했든 Fair enough로 넘어갔던 녀석. 나는 <strong>“Yeah. I’m keen”</strong>이라고 말했다.",
+      "이사한 첫날, 세탁기는 정말로 돌아가는 소리만 내고 멈춰 버렸다. 녀석이 어깨를 으쓱하며 <strong>“I told you it was dodgy”</strong> 하고 말했고, 나는 이번에는 웃으면서 <strong>“Fair enough”</strong>라고 답했다. 거실에 새 텔레비전이 생긴 건 그로부터 한 달 뒤였고, 그 텔레비전이 <strong>mate’s rates</strong>로 왔다던 말은 안 믿기로 했다."
+    ],
+    "ep": "EP06",
+    "unit": 3
+  },
+  {
     "id": "ep05",
     "epNo": 5,
     "approved": true,

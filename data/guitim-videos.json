@@ -1,5 +1,68 @@
 [
  {
+  "id": "ep06",
+  "epNo": 6,
+  "date": "2027-01-02",
+  "titleKo": "헬스장 패스",
+  "speakers": [
+   "EMMA",
+   "SOPHIE"
+  ],
+  "duration": "0:20",
+  "videoSrc": "assets/video/1min-guitim-ep06.mp4?v=82",
+  "posterSrc": "assets/video/1min-guitim-ep06.webp?v=82",
+  "lines": [
+   {
+    "speaker": "EMMA",
+    "en": "Hey, we still going to the gym?",
+    "ko": "야, 우리 아직 헬스장 가는 거지?",
+    "slang": []
+   },
+   {
+    "speaker": "SOPHIE",
+    "en": "Honestly, let’s ditch it and just chill.",
+    "ko": "솔직히, 그냥 헬스장 빼고 편하게 쉬자.",
+    "slang": [
+     "ditch",
+     "chill"
+    ]
+   },
+   {
+    "speaker": "EMMA",
+    "en": "Shouldn’t we feel bad about that?",
+    "ko": "그럼 우리 좀 죄책감 느껴야 하는 거 아냐?",
+    "slang": []
+   },
+   {
+    "speaker": "SOPHIE",
+    "en": "Nope! Resting is a workout too.",
+    "ko": "아니! 쉬는 것도 운동이거든.",
+    "slang": []
+   }
+  ],
+  "expressions": [
+   {
+    "term": "ditch",
+    "color": "coral",
+    "enDef": "to skip or give up something that was planned",
+    "koDef": "빼다, 패스하다",
+    "nuance": "하기로 한 계획이나 약속을 ‘그냥 안 하기로’ 정할 때 친구끼리 쓰는 말이에요. 무언가를 없애는 게 아니라 가볍게 ‘패스’하는 느낌이에요. 명사로 쓰면 ‘도랑’이지만, “Let’s ditch it.”은 ‘도랑에 버리자’가 아니라 ‘그냥 빼자, 패스하자!’라는 뜻이에요.",
+    "exEn": "We ditched the gym and grabbed coffee instead.",
+    "exKo": "우리는 헬스장은 패스하고 대신 커피를 마셨어."
+   },
+   {
+    "term": "chill",
+    "color": "blue",
+    "enDef": "to relax and do nothing stressful",
+    "koDef": "편하게 쉬다",
+    "nuance": "소파에 기대 아무것도 안 하고 쉬는 거예요. “Let’s just chill.”은 ‘그냥 편하게 쉬자’라는 뜻이고, “That’s chill.”처럼 ‘괜찮다’는 뜻으로도 써요.",
+    "exEn": "We’re just going to chill at home tonight.",
+    "exKo": "오늘 밤엔 그냥 집에서 편하게 쉴 거야."
+   }
+  ],
+  "speakPrompt": "오늘 ditch하고 싶은 계획 하나와, 대신 집에서 chill하며 보내고 싶은 시간은 언제예요?"
+ },
+ {
   "id": "ep05",
   "epNo": 5,
   "date": "2027-01-01",
