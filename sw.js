@@ -8,7 +8,7 @@
    HTTPS 또는 localhost에서만 등록됩니다.
    ========================================================================== */
 
-const CACHE_NAME = 'felix-english-v80';
+const CACHE_NAME = 'felix-english-v81';
 const PRECACHE = [
   './',
   './index.html',

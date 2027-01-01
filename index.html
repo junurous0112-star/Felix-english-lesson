@@ -4138,12 +4138,41 @@ body.bgm-hidden #bgm-toggle {
   box-shadow: 0 6px 16px rgba(63, 98, 130, .22);
 }
 .hg-cta:hover { background: var(--accent-hover); }
-.hg-stage { width: min(100%, 268px); margin-inline: auto; border-radius: 18px; overflow: hidden; background: var(--hg-stage); box-shadow: 0 12px 28px rgba(23, 38, 60, .20); }
+/* v81 — 홈 1분귀트임 카드 버튼 묶음 + YouTube 채널 보조 버튼 */
+.hg-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.hg-actions .hg-cta { margin-top: 0; }
+.hg-yt {
+  width: 100%; max-width: 330px; min-height: 50px; padding: 0 20px;
+  background: var(--tint); color: var(--ink); font-weight: 700; font-size: 14.5px;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.hg-yt:hover { background: var(--paper-2); }
+.hg-yt-ico { width: 18px; height: 18px; flex: none; }
+.hg-yt-arrow { color: var(--quiet); font-size: 14px; line-height: 1; }
+.hg-stage-col { width: min(100%, 268px); margin-inline: auto; min-width: 0; }
+.hg-stage { width: 100%; margin-inline: 0; border-radius: 18px; overflow: hidden; background: var(--hg-stage); box-shadow: 0 12px 28px rgba(23, 38, 60, .20); }
+/* v81 — 영상이 끝났을 때만 나타나는 YouTube 몰아보기 안내 바 (홈·오늘도 10분 공용) */
+.yt-after {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; max-width: 320px; margin: 10px auto 0; padding: 9px 10px; border-radius: 12px;
+  background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 12.5px; font-weight: 700; line-height: 1.35; text-decoration: none;
+  transition: background-color 160ms ease-out, transform 120ms ease-out;
+}
+.yt-after:hover { background: var(--paper-2); }
+.yt-after:active { transform: scale(.98); }
+.yt-after-ico { width: 16px; height: 16px; flex: none; }
+.yt-after-arrow { color: var(--quiet); font-size: 12px; line-height: 1; flex: none; }
+.hg-stage-col .yt-after { max-width: none; font-size: 11.5px; padding: 8px 8px; gap: 5px; margin-top: 8px; border-radius: 11px; }
+.gt-hero > .yt-after { margin-top: 0; }
 .hg-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--hg-stage); }
 @media (min-width: 760px) {
   .hg-card { grid-template-columns: minmax(0, 1fr) 268px; gap: 28px; padding: clamp(22px, 2.4vw, 30px) clamp(24px, 3vw, 36px); }
-  .hg-stage { margin-inline: 0 auto; }
+  .hg-stage-col { margin-inline: 0 auto; }
   .hg-cta { margin-top: 18px; }
+  .hg-actions { margin-top: 18px; }
+  .hg-actions .hg-cta { margin-top: 0; }
+  .hg-yt { width: auto; max-width: none; }
 }
 @media (prefers-color-scheme: dark) {
   .home-guitim-band { --hg-stage: #0C1726; }
@@ -4725,13 +4754,19 @@ details.ep-archive[open] .ep-arch-list { margin-top: 11px; animation: ep-arch-re
           <h2 class="hg-title" id="home-guitim-title" data-hg="title">하루 10분, 실제 영어 대화로 귀부터 열어 보세요.</h2>
           <p class="hg-desc" data-hg="desc">하루 10분만 투자해도 귀랑 입이 훨씬 가벼워집니다. 오늘은 금요일 퇴근길에 벌어지는 20초 영상(끝에 3초 퀴즈 포함)으로 <strong lang="en">bounce</strong> · <strong lang="en">wrap up</strong> 두 표현을 귀에 붙여 보세요. 영상 가볍게 보고 오늘도 10분! 코너에서 표현·퀴즈까지 같이 챙겨 보세요.</p>
           <p class="hg-words" data-hg="words"><span lang="en">bounce</span><span class="hg-sep" aria-hidden="true"> · </span><span lang="en">wrap up</span></p>
-          <a class="btn hg-cta" href="#listening" data-hg="cta">오늘도 10분! 보러 가기 <span aria-hidden="true">→</span></a>
+          <div class="hg-actions">
+            <a class="btn hg-cta" href="#listening" data-hg="cta">오늘도 10분! 보러 가기 <span aria-hidden="true">→</span></a>
+            <a class="btn hg-yt" href="https://www.youtube.com/@FelixEnglishLesson" target="_blank" rel="noopener noreferrer"><svg class="hg-yt-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#E53935"/><path d="M10 8.6v6.8l6-3.4-6-3.4Z" fill="#FFFFFF"/></svg>더 많은 에피소드 · YouTube <span class="hg-yt-arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="hg-stage">
-          <video class="hg-video" id="home-guitim-video" controls playsinline preload="metadata" poster="assets/video/1min-guitim-ep05.webp?v=74" width="720" height="1280" aria-label="EP05 · 금요일 퇴근 — 1분귀트임 대화 영상">
-            <source id="home-guitim-video-src" src="assets/video/1min-guitim-ep05.mp4?v=74" type="video/mp4">
-            브라우저가 영상을 재생하지 못하면 <a data-hg="fallback" href="assets/video/1min-guitim-ep05.mp4?v=74">EP05 영상(MP4)</a>을 내려받아 보세요.
-          </video>
+        <div class="hg-stage-col">
+          <div class="hg-stage">
+            <video class="hg-video" id="home-guitim-video" controls playsinline preload="metadata" poster="assets/video/1min-guitim-ep05.webp?v=74" width="720" height="1280" aria-label="EP05 · 금요일 퇴근 — 1분귀트임 대화 영상">
+              <source id="home-guitim-video-src" src="assets/video/1min-guitim-ep05.mp4?v=74" type="video/mp4">
+              브라우저가 영상을 재생하지 못하면 <a data-hg="fallback" href="assets/video/1min-guitim-ep05.mp4?v=74">EP05 영상(MP4)</a>을 내려받아 보세요.
+            </video>
+          </div>
+          <a class="yt-after" id="home-guitim-yt-after" data-yt-after href="https://www.youtube.com/@FelixEnglishLesson" target="_blank" rel="noopener noreferrer" hidden><svg class="yt-after-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#E53935"/><path d="M10 8.6v6.8l6-3.4-6-3.4Z" fill="#FFFFFF"/></svg><span>지난 에피소드는 YouTube에서 몰아보기</span> <span class="yt-after-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -5273,6 +5308,7 @@ details.ep-archive[open] .ep-arch-list { margin-top: 11px; animation: ep-arch-re
                 브라우저가 영상을 재생하지 못하면 <a data-gt="fallback" href="assets/video/1min-guitim-ep05.mp4?v=74">EP05 영상(MP4)</a>을 내려받아 보세요.
               </video>
             </div>
+            <a class="yt-after" id="guitim-yt-after" data-yt-after href="https://www.youtube.com/@FelixEnglishLesson" target="_blank" rel="noopener noreferrer" hidden><svg class="yt-after-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#E53935"/><path d="M10 8.6v6.8l6-3.4-6-3.4Z" fill="#FFFFFF"/></svg><span>지난 에피소드는 YouTube에서 몰아보기</span> <span class="yt-after-arrow" aria-hidden="true">↗</span></a>
           </div>
 
           <!-- ② 스크립트 보기 (기본 접힘) -->
@@ -12158,6 +12194,30 @@ IM2가 목표였는데 더 높은점수인 IM3 받게해주셔서 너무 감사�
 })();
 </script>
 <!-- v44:JS:END -->
+<!-- v81:JS:START -->
+<script>
+/* v81 — 1분귀트임 영상이 끝났을 때만 YouTube 몰아보기 안내 바를 조용히 보여 준다.
+   · 대상: 홈 대표 영상 #home-guitim-video · 오늘도 10분! 1분귀트임 #guitim-video
+   · 로딩·재생 중에는 hidden (영상 아래 여분 공간·문구 없음)
+   · ended → 표시 / 다시 보기(play, currentTime < 1)·새 영상 로드(loadstart·emptied) → 다시 숨김 */
+(function () {
+  'use strict';
+  var doc = document;
+  /* 미디어 이벤트는 버블하지 않으므로 캡처 단계로 문서에서 받는다 → 지난 기록 스위처가
+     슬롯 innerHTML 을 되돌려도 다시 바인딩할 필요 없이 그대로 동작한다. */
+  function barFor(target) {
+    if (!target || target.tagName !== 'VIDEO') return null;
+    if (target.id !== 'home-guitim-video' && target.id !== 'guitim-video') return null;
+    var host = target.closest('.hg-stage-col') || target.closest('.gt-hero');
+    return host ? host.querySelector('[data-yt-after]') : null;
+  }
+  doc.addEventListener('ended', function (e) { var bar = barFor(e.target); if (bar) bar.hidden = false; }, true);
+  doc.addEventListener('play', function (e) { var bar = barFor(e.target); if (bar && e.target.currentTime < 1) bar.hidden = true; }, true);
+  doc.addEventListener('loadstart', function (e) { var bar = barFor(e.target); if (bar) bar.hidden = true; }, true);
+  doc.addEventListener('emptied', function (e) { var bar = barFor(e.target); if (bar) bar.hidden = true; }, true);
+})();
+</script>
+<!-- v81:JS:END -->
 <!-- v45:JS:START -->
 <script>
 /* v45 — Felix Episode 승인 영상 훅 (data/felix-episodes.json · optional array)
